@@ -18,7 +18,7 @@
     <RepositoryUrl>https://github.com/anionDevelopment/ConSurv.git</RepositoryUrl>
     <RootNamespace>ConSurvBackend.Core</RootNamespace>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-    <Nullable>disable</Nullable>
+    <Nullable>enable</Nullable>
     <Configurations>Development;QualityCheck;Productive</Configurations>
     <IsTestProject>false</IsTestProject>
     <LangVersion>11.0</LangVersion>
