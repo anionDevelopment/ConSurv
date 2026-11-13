@@ -27,6 +27,7 @@ namespace ConSurvBackend.Core.BackgroundServices
         private readonly ITimeService _TimeService;
         private readonly IRuntimeData _RuntimeData;
         private readonly IAuditLog _AuditLog;
+        private readonly IBusinessMetrics _BusinessMetrics;
         private readonly IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> _Configuration;
         private readonly IDictionary<string/*camera-id*/, DateTime> _LastUsedScreenshotsForMotionDetection = new Dictionary<string, DateTime>();
         /// <summary>
@@ -40,12 +41,14 @@ namespace ConSurvBackend.Core.BackgroundServices
         /// <param name="runtimeData">Shared in-memory runtime state (previews, fallback picture, etc.).</param>
         /// <param name="config">Persisted configuration containing retention and motion-detection settings.</param>
         /// <param name="auditLog">Audit log used to record detected motion events.</param>
-        public HousekeepingService(IApplicationConstants constants, IHousekeepingServiceLog logger, ITimeService timeService, IInitializationService<CommandlineParameter> initializationService, IBusinessLogicService cameraService, IRuntimeData runtimeData, IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> config, IAuditLog auditLog) : base(constants.ExecutionMode, logger.Logger)
+        /// <param name="businessMetrics">Business-level metrics used to count detected motion events.</param>
+        public HousekeepingService(IApplicationConstants constants, IHousekeepingServiceLog logger, ITimeService timeService, IInitializationService<CommandlineParameter> initializationService, IBusinessLogicService cameraService, IRuntimeData runtimeData, IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> config, IAuditLog auditLog, IBusinessMetrics businessMetrics) : base(constants.ExecutionMode, logger.Logger)
         {
             this._Constants = constants;
             this._CameraService = cameraService;
             this._Configuration = config;
             this._AuditLog = auditLog;
+            this._BusinessMetrics = businessMetrics;
             this._TimeService = timeService;
             this._InitializationService = initializationService;
             this.Enabled = true;
@@ -109,6 +112,7 @@ namespace ConSurvBackend.Core.BackgroundServices
                         if (this.ImagesAreDifferent(screenshot1, screenshot2))
                         {
                             this._AuditLog.Logger.Log($"Motion detected for camera '{camera.Name}'. (Camera-id: {camera.Id})");
+                            this._BusinessMetrics.RegisterMotionEvent(camera);
                             //TODO raise event
                         }
                     }

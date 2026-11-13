@@ -9,7 +9,12 @@ namespace ConSurvBackend.Core.Constants
         public const string RolenameUsers = "Users";
         public const string WebControllerRoute = "Web";
         public const string BusinessMetricsPrefix = $"{GeneralConstants.CodeUnitName}_Business";
-        public const string MetricsNameAvailableCamerasRate = $"{BusinessMetricsPrefix}_AvailableCamerasRate";
+        public const string MetricsNameDefinedCameras = $"{BusinessMetricsPrefix}_DefinedCameras";
+        public const string MetricsNameStreamingCameras = $"{BusinessMetricsPrefix}_StreamingCameras";
+        public const string MetricsNameMotionEvents = $"{BusinessMetricsPrefix}_MotionEvents_total";
+        public const string MetricsNameRecordingsSize = $"{BusinessMetricsPrefix}_RecordingsSize_bytes";
+        public const string MetricsLabelCameraId = "camera_id";
+        public const string MetricsLabelCameraName = "camera_name";
 
         /// <summary>Key of the user-setting which holds the color-scheme the user chose.</summary>
         public const string UserSettingKeyTheme = "Theme";

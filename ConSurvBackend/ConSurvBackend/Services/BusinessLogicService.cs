@@ -275,19 +275,39 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public double GetRateOfAvailableCameras() => Semaphore(_Semaphore, this.GetRateOfAvailableCamerasCore);
-        private double GetRateOfAvailableCamerasCore()
+        public int GetAmountOfStreamingCameras() => Semaphore(_Semaphore, this.GetAmountOfStreamingCamerasCore);
+        private int GetAmountOfStreamingCamerasCore()
         {
-            IDictionary<string, Camera> cameras = this.GetAllCamerasCore();
-            if (cameras.Count == 0)
+            // The runtime-data is used here (and not IsAvailableCore), because it is the state which the
+            // camera-management-service really determined for each camera. Only defined cameras are counted, so that
+            // the runtime-state of a camera which was removed in the meantime is not considered.
+            ICollection<string> definedCameraIds = this.GetAllCamerasCore().Keys;
+            return this._RuntimeData.GetCameraInternals()
+                .Where(kvp => definedCameraIds.Contains(kvp.Key) && kvp.Value is Available)
+                .Count();
+        }
+
+        /// <inheritdoc />
+        public long GetSizeOfAllRecordingsInBytes() => Semaphore(_Semaphore, this.GetSizeOfAllRecordingsInBytesCore);
+        private long GetSizeOfAllRecordingsInBytesCore()
+        {
+            string cameraDataFolder = Path.Combine(this._Constants.GetDataFolder(), "CameraData");
+            if (!Directory.Exists(cameraDataFolder))
             {
                 return 0;
             }
-            else
+            long result = 0;
+            foreach (string folder in Directory.GetDirectories(cameraDataFolder))
             {
-                int amountOfAvailableCameras = cameras.Where(kvp => this.IsAvailableCore(kvp.Value).Item1).Count();
-                return (double)amountOfAvailableCameras / cameras.Count;
+                // The recordings-folder only exists for cameras which are (or were) recording, so its absence is a
+                // regular state.
+                string recordingsFolder = Path.Combine(folder, "Recordings");
+                if (Directory.Exists(recordingsFolder))
+                {
+                    result += new DirectoryInfo(recordingsFolder).EnumerateFiles("*", SearchOption.AllDirectories).Sum(file => file.Length);
+                }
             }
+            return result;
         }
 
         /// <inheritdoc />

@@ -72,10 +72,16 @@ namespace ConSurvBackend.Core.Services
         public Camera GetCameraById(string cameraId);
 
         /// <summary>
-        /// Returns the fraction of all registered cameras that are currently available.
+        /// Returns the amount of defined cameras which currently provide a stream.
         /// </summary>
-        /// <returns>A value between 0.0 and 1.0, where 1.0 means all cameras are available. Returns 0 if no cameras are registered.</returns>
-        public double GetRateOfAvailableCameras();
+        /// <returns>The amount of defined cameras whose runtime-state is <see cref="Model.Internals.Available"/>.</returns>
+        public int GetAmountOfStreamingCameras();
+
+        /// <summary>
+        /// Returns the disk-space which is used by the recordings of all cameras.
+        /// </summary>
+        /// <returns>The sum of the sizes of all files in the recordings-folders of all cameras in bytes.</returns>
+        public long GetSizeOfAllRecordingsInBytes();
 
         /// <summary>
         /// Registers a new user with the given credentials.
