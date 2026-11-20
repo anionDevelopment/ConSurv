@@ -3,9 +3,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <RuntimeIdentifiers>win-x64;linux-x64;linux-arm64</RuntimeIdentifiers>
     <Authors>Marius Göcke</Authors>
-    <Version>3.0.40</Version>
-    <AssemblyVersion>3.0.40</AssemblyVersion>
-    <FileVersion>3.0.40</FileVersion>
+    <Version>3.0.41</Version>
+    <AssemblyVersion>3.0.41</AssemblyVersion>
+    <FileVersion>3.0.41</FileVersion>
     <SelfContained>false</SelfContained>
     <IsPackable>false</IsPackable>
     <PreserveCompilationContext>false</PreserveCompilationContext>
@@ -18,7 +18,7 @@
     <RepositoryUrl>https://github.com/anionDevelopment/ConSurv.git</RepositoryUrl>
     <RootNamespace>ConSurvBackend.Core</RootNamespace>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-    <Nullable>disable</Nullable>
+    <Nullable>enable</Nullable>
     <Configurations>Development;QualityCheck;Productive</Configurations>
     <IsTestProject>false</IsTestProject>
     <LangVersion>11.0</LangVersion>
