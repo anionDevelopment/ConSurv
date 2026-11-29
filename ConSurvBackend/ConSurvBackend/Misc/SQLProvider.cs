@@ -99,6 +99,12 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("GetUserByName");
         }
 
+        /// <inheritdoc />
+        public string GetScriptGetUserByExternalLogin()
+        {
+            return this.LoadSQLScript("GetUserByExternalLogin");
+        }
+
         public string GetScriptGetUserSetting()
         {
             return this.LoadSQLScript("GetUserSetting");

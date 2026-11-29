@@ -4,8 +4,10 @@ using ConSurvBackend.Core.Model.RecordStates;
 using ConSurvBackend.Core.Model.SpecialFunctions.ONVIF.Commands;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using System;
 using System.Collections.Generic;
+using System.Net;
 
 namespace ConSurvBackend.Core.Services
 {
@@ -130,9 +132,10 @@ namespace ConSurvBackend.Core.Services
         /// </summary>
         /// <param name="name">The username.</param>
         /// <param name="v">The plain-text password.</param>
+        /// <param name="clientIPAddress">The IP address of the client which performs the login, or null if unknown.</param>
         /// <returns>A valid <see cref="AccessToken"/> for the authenticated user.</returns>
         /// <exception cref="GRYLibrary.Core.Exceptions.InvalidCredentialsException">Thrown when the credentials are invalid.</exception>
-        public AccessToken Login(string name, string v);
+        public AccessToken Login(string name, string v, IPAddress? clientIPAddress);
 
         /// <summary>
         /// Retrieves a user by their id.

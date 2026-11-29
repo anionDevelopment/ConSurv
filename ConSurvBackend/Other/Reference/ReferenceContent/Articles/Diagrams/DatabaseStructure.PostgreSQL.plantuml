@@ -58,6 +58,8 @@ entity "Users" {
   * Id : character varying <<PK>>
   --
   EMailAddress : character varying
+  ExternalLoginProvider : character varying
+  ExternalLoginSubject : character varying
   Name : character varying <<NOT NULL>>
   PasswordHash : character varying
   RegistrationMoment : timestamp with time zone <<NOT NULL>>

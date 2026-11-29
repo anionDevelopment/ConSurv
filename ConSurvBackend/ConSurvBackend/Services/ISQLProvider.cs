@@ -33,6 +33,9 @@ namespace ConSurvBackend.Core.Services
         /// <summary>Returns the SQL script that retrieves a user by their username.</summary>
         string GetScriptGetUserByName();
 
+        /// <summary>Returns the SQL script that retrieves a user by the provider and the subject of an external login.</summary>
+        string GetScriptGetUserByExternalLogin();
+
         /// <summary>Returns the SQL script that inserts a new role record.</summary>
         string GetScriptInsertRole();
 

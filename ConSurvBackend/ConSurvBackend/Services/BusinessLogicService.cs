@@ -8,6 +8,7 @@ using ConSurvBackend.Core.Model.RecordStates;
 using ConSurvBackend.Core.Model.SpecialFunctions.ONVIF.Commands;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.Logger;
 using GRYLibrary.Core.APIServer.Settings;
@@ -20,6 +21,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Globalization;
 using System.Threading;
 
@@ -324,7 +326,7 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new BadRequestException($"The username '{username}' is already taken.");
             }
-            User newUser = User.CreateNewUser(username, this._AuthenticationService.Hash(password), this._TimeService);
+            User newUser = User.Create(username, this._AuthenticationService.Hash(password), this._TimeService);
             this._AuthenticationService.AddUserTyped(newUser);
             this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) registered.", LogLevel.Information);
             return newUser.Id;
@@ -385,10 +387,10 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public AccessToken Login(string username, string password) => Semaphore(_Semaphore, () => this.LoginCore(username, password));
-        private AccessToken LoginCore(string username, string password)
+        public AccessToken Login(string username, string password, IPAddress? clientIPAddress) => Semaphore(_Semaphore, () => this.LoginCore(username, password, clientIPAddress));
+        private AccessToken LoginCore(string username, string password, IPAddress? clientIPAddress)
         {
-            return this._AuthenticationService.Login(username, password);
+            return this._AuthenticationService.Login(username, password, clientIPAddress);
         }
 
         /// <inheritdoc />

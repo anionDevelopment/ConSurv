@@ -6,6 +6,7 @@ using ConSurvBackend.Core.Services;
 using ConSurvBackend.Tests.TestUtilities;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Auth.R;
 using GRYLibrary.Core.APIServer.Services.Init;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
@@ -163,8 +164,8 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
         /// <summary>Does the same authorization-check as the authorization-middleware: the user is resolved by their access-token from the persistence and their roles are compared with the authorized groups.</summary>
         private static bool IsAuthorized(IAuthenticationService<User> authenticationService, IRoleBasedAuthorizationService authorizationService, string userName, string password, ISet<string> authorizedGroups)
         {
-            AccessToken accessToken = authenticationService.Login(userName, password);
-            User user = authenticationService.GetUserByAccessToken(accessToken.Value);
+            AccessToken accessToken = authenticationService.Login(userName, password, null);
+            GRYLibrary.Core.APIServer.CommonDBTypes.User user = authenticationService.GetUserByAccessToken(accessToken.Value);
             return authorizationService.IsAuthorized(user.GetAllRoles().Select(role => role.Name).ToHashSet(), authorizedGroups);
         }
     }

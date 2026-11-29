@@ -64,7 +64,7 @@
     <PackageReference Include="CommandLineParser" Version="[2.9.1]" />
     <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="[8.16.0]" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="[8.16.0]" />
-    <PackageReference Include="GRYLibrary" Version="[2.1.9]" />
+    <PackageReference Include="GRYLibrary" Version="[2.1.13]" />
     <PackageReference Include="Onvif.Core" Version="[3.0.0]" />
     <PackageReference Include="ExtendedXmlSerializer" Version="[3.10.0]" />
     <PackageReference Include="FFmpeg.AutoGen" Version="[8.0.0.1]" />
@@ -78,9 +78,9 @@
     <PackageReference Include="OpenCvSharp4.Extensions" Version="[4.13.0.20260308]" />
     <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="[4.13.0.20260308]" />
     <PackageReference Include="OpenCvSharp4.runtime.win" Version="[4.13.0.20260302]" />
-    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="[9.0.0]" />
     <PackageReference Include="prometheus-net" Version="[8.2.1]" />
     <PackageReference Include="Microsoft.Extensions.Logging.EventLog" Version="[10.0.10]" />
+    <PackageReference Include="MySqlConnector" Version="[2.6.2]" />
     <PackageReference Include="Npgsql" Version="[10.0.1]" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="[10.0.0]" />
     <PackageReference Include="SixLabors.ImageSharp" Version="[3.1.12]" />

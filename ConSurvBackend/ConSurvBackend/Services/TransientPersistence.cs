@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.Model.Base;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Trans;
 using System;
 using System.Collections.Generic;
@@ -198,6 +199,25 @@ namespace ConSurvBackend.Core.Services
         public Role GetRoleById(string roleId)
         {
             throw new NotImplementedException();
+        }
+
+        /// <inheritdoc />
+        public User? GetUserByExternalLogin(string providerId, string subject)
+        {
+            foreach (User user in this._TransientAuthenticationServicePersistence.GetAllUsers().Values)
+            {
+                if (user.ExternalLoginProvider == providerId && user.ExternalLoginSubject == subject)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
+
+        /// <inheritdoc />
+        public bool UserWithExternalLoginExists(string providerId, string subject)
+        {
+            return this.GetUserByExternalLogin(providerId, subject) != null;
         }
     }
 }

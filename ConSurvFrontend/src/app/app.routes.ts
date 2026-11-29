@@ -10,9 +10,11 @@ import { CamerasListComponent } from './modules/user-area/cameras-list/cameras-l
 import { UsersListComponent } from './modules/admin-area/users-list/users-list.component';
 import { UserComponent } from './modules/admin-area/user/user.component';
 import { AdminSettingsComponent } from './modules/admin-area/admin-settings/admin-settings.component';
+import { OidcCallbackComponent } from './modules/home-page/oidc-callback/oidc-callback.component';
 
 export const routes: Routes = [
     { path: '', component: HomePageComponent },
+    { path: 'oidc-callback', component: OidcCallbackComponent },
     { path: 'admin/dashboard', component: AdminDashboardComponent, canActivate: [authenticationCheckGuard] },
     { path: 'admin/settings', component: AdminSettingsComponent, canActivate: [authenticationCheckGuard] },
     { path: 'admin/users', component: UsersListComponent, canActivate: [authenticationCheckGuard] },

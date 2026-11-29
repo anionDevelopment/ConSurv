@@ -13,6 +13,7 @@ using GRYLibrary.Core.Logging.GeneralPurposeLogger;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Net;
 using IAuthenticationService = GRYLibrary.Core.APIServer.Services.Interfaces.IAuthenticationService;
 
 namespace ConSurvBackend.Core.Controller
@@ -77,6 +78,8 @@ namespace ConSurvBackend.Core.Controller
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AccessToken))]
         [Route(nameof(Login))]
+        [PreventRequestBodyLog]
+        [PreventResponseBodyLog]
         public IActionResult Login([FromHeader(Name = "x-user")] string? user, [FromHeader(Name = "x-password")] string? password)
         {
             try
@@ -89,7 +92,7 @@ namespace ConSurvBackend.Core.Controller
                 {
                     return this.BadRequest("password not given");
                 }
-                return this.Ok(this._AuthenticationService.Login(user, password));
+                return this.Ok(this._AuthenticationService.Login(user, password, (IPAddress?)this.HttpContext.Items["ClientIPAddress"]));
             }
             catch (Exception e)
             {
@@ -112,7 +115,7 @@ namespace ConSurvBackend.Core.Controller
         [Route(nameof(CreateUser))]
         public IActionResult CreateUser([FromHeader] string user, [FromHeader] string password)
         {
-            User typedUser = GRYLibrary.Core.APIServer.CommonDBTypes.User.CreateNewUser(user, this._AuthenticationService.Hash(password), this._TimeService);
+            Model.BusinessTypes.User typedUser = Model.BusinessTypes.User.Create(user, this._AuthenticationService.Hash(password), this._TimeService);
             this._AuthenticationService.AddUser(typedUser);
             this._AuthenticationService.EnsureUserHasRole(typedUser.Id, this._AuthenticationService.GetRoleByName(CodeUnitSpecificConstants.RolenameAdmins).Id);
             return this.Ok();

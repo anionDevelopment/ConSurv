@@ -1,5 +1,6 @@
 using ConSurvBackend.Core.Model.Base;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services;
 using GRYLibrary.Core.APIServer.Services.Trans;
 using System.Collections.Generic;
@@ -59,6 +60,15 @@ namespace ConSurvBackend.Core.Services
         /// <param name="id">The id to check.</param>
         /// <returns><c>true</c> if the id belongs to a camera; otherwise <c>false</c>.</returns>
         public bool IsCamera(string id);
+
+        /// <summary>
+        /// Returns the user that is linked to the given external OIDC provider and subject.
+        /// Returns <see langword="null"/> if no such user exists.
+        /// </summary>
+        public User? GetUserByExternalLogin(string providerId, string subject);
+
+        /// <summary>Returns whether a user with the given external login exists.</summary>
+        public bool UserWithExternalLoginExists(string providerId, string subject);
 
     }
 }

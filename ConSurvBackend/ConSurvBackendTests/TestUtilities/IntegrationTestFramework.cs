@@ -1,6 +1,7 @@
 using ConSurvBackend.Core;
 using ConSurvBackend.Core.Services;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Settings.Configuration;
 using GRYLibrary.Core.Exceptions;
 using GRYLibrary.Core.Logging.GRYLogger;
@@ -144,7 +145,7 @@ namespace ConSurvBackend.Tests.TestUtilities
             HttpClient result = new HttpClient();
             if (user != null)
             {
-                result.DefaultRequestHeaders.Add("X-Accesstoken", this.RunningBusinessLogicService.Login(user.Name, this._UserPasswords[user]).Value);
+                result.DefaultRequestHeaders.Add("X-Accesstoken", this.RunningBusinessLogicService.Login(user.Name, this._UserPasswords[user], null).Value);
             }
             return result;
         }

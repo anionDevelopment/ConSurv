@@ -58,6 +58,8 @@ entity "Users" {
   * Id : varchar <<PK>>
   --
   EMailAddress : varchar
+  ExternalLoginProvider : varchar
+  ExternalLoginSubject : varchar
   Name : varchar <<NOT NULL>>
   PasswordHash : varchar
   RegistrationMoment : datetime <<NOT NULL>>

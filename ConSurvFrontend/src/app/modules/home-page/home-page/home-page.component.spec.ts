@@ -9,7 +9,9 @@ import { MatCardModule } from '@angular/material/card';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { UserService } from '../../../generated/con-surv-backend';
+import { OIDCService, UserService } from '../../../generated/con-surv-backend';
+import { MatSelectModule } from '@angular/material/select';
+import { of } from 'rxjs';
 import { FrameWorkComponent } from '../frame-work/frame-work.component';
 import { LoginFormComponent } from '../login-form/login-form.component';
 import { FooterComponent } from '../footer/footer.component';
@@ -28,6 +30,7 @@ describe('HomePageComponent', () => {
         MatFormFieldModule,
         MatCardModule,
         MatInputModule,
+        MatSelectModule,
         MatButtonModule,
         MatIconModule,
       ],
@@ -41,6 +44,10 @@ describe('HomePageComponent', () => {
         {
           provide: UserService,
           useValue: {}
+        },
+        {
+          provide: OIDCService,
+          useValue: { aPIV3OIDCControllerGetOIDCProvidersGet: () => of([]) }
         }
       ]
     })
