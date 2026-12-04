@@ -35,6 +35,18 @@ Apart from the transient-mode the supported values for `DatabaseType` are:
 
 To reset all your local backend-configuration-values etc. to a plain state you can simply remove the entire `<repository-root>\ConSurvBackend\Other\Workspace`-folder.
 
+## Motion-detection
+
+The algorithm for motion-detection is chosen only by the type of the element `MotionDetector` in `Configuration.xml`.
+Available types (each with its own tunable properties, which appear in the generated file):
+
+- `FrameDifferencingMotionDetector` (default): compares downscaled gray-frames (decoded by an FFmpeg-process).
+- `MotionVectorMotionDetector`: reads the motion-vectors of the H.264/H.265-stream in-process. Needs the native FFmpeg-libraries (libavcodec etc.) on the host/container; `FFmpegLibraryFolder` can point to them.
+- `FFmpegFilterMotionDetector`: uses the scene-score of the FFmpeg-filters (decoded by an FFmpeg-process).
+
+The types using an FFmpeg-process need `ffmpeg` in the `PATH` (or `FFmpegExecutable` set).
+To switch, set the type of `MotionDetector` to one of the types above (the exact XML-form is visible in the generated `Configuration.xml` after serializing, e. g. `<MotionDetector exs:type="FFmpegFilterMotionDetector" />`). Removed: `MotionDetectionThreshold`.
+
 ## Windows-specific hints
 
 ### Database-port cannot be bound (e. g. "ports are not available ... bind: An attempt was made to access a socket in a way forbidden by its access permissions")

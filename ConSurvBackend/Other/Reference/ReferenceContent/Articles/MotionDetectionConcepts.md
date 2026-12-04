@@ -7,21 +7,16 @@ motion-detection is currently disabled in the code (see the feature `feat-3` in 
 
 ## Current state
 
-- `HousekeepingService.DoMotionDetection` contains a first approach, which returns immediately, because OpenCV is
-  currently not loadable on Linux. It compares the two newest preview-screenshots of a camera with a perceptual hash
-  (`Utilities.CalculateImageSimilarity`, PHash of OpenCV) and treats a similarity below
-  `MotionDetectionThreshold` (default `0.95`) as motion.
-- `MotionDetectionService` exists as a background-service which iterates over the cameras, but it does not analyze
-  anything yet.
-- Nothing consumes a detected motion yet: the first approach only writes a line into the audit-log.
+Concepts 1, 3 and 4 are implemented as subtypes of `IMotionDetector` (namespace `ConSurvBackend.Core.MotionDetection`):
 
-The first approach has two weaknesses which are independent of the problem with OpenCV:
+- `FrameDifferencingMotionDetector` (concept 1)
+- `MotionVectorMotionDetector` (concept 3)
+- `FFmpegFilterMotionDetector` (concept 4)
 
-- A perceptual hash describes the whole image with 64 bits. It is made to recognize the same image again, so a
-  small object which moves through a big image (a person in the distance) barely changes the hash, while a
-  change of the exposure of the whole image changes it a lot.
-- The preview-screenshots are only created every few seconds, so a short movement between two screenshots is
-  not seen at all.
+`MotionDetectionService` starts one detection per available camera on the configured detector and writes
+an audit-log-entry and a business-metric when motion starts/ends. The old approach based on a perceptual hash was removed.
+The choice of the detector is done only by the config-value `MotionDetector` (see `Hints.md`).
+A detected motion does not trigger a recording yet.
 
 ## Requirements for a concept
 
@@ -125,14 +120,14 @@ images of the stream. An event is created for a detected object instead of for a
 
 ## Comparison
 
-| Concept                    | Sensitivity for small objects | Robustness against light and noise | Load on the server | New dependency          | Decoding inside of the backend | Position of the motion |
-| -------------------------- | ----------------------------- | ---------------------------------- | ------------------ | ----------------------- | ------------------------------ | ---------------------- |
-| 1: Frame-differencing      | mid                           | low to mid                         | low                | none                    | no (raw frames from FFmpeg)    | yes                    |
-| 2: Background-model        | high                          | mid                                | low to mid         | none or OpenCV          | no (raw frames from FFmpeg)    | yes                    |
-| 3: Motion-vectors          | mid                           | mid                                | very low           | none                    | yes                            | yes                    |
-| 4: Filters of FFmpeg       | low                           | low                                | low                | none                    | no                             | no                     |
-| 5: Events of the camera    | depends on the camera         | depends on the camera              | none               | ONVIF-client            | no                             | depends on the camera  |
-| 6: Object-detection        | high                          | high                               | high               | model and ONNX Runtime  | no (raw frames from FFmpeg)    | yes                    |
+| Concept                    | Sensitivity for small objects | Robustness against light and noise | Load on the server | New dependency          | Decoding inside of the backend | Position of the motion | Per-camera sensitivity setting feasible within the implementation scope |
+| -------------------------- | ----------------------------- | ---------------------------------- | ------------------ | ----------------------- | ------------------------------ | ---------------------- | ----------------------------------------------------------------------- |
+| 1: Frame-differencing      | mid                           | low to mid                         | low                | none                    | no (raw frames from FFmpeg)    | yes                    | yes: pixel-threshold and share of changed blocks are plain numbers      |
+| 2: Background-model        | high                          | mid                                | low to mid         | none or OpenCV          | no (raw frames from FFmpeg)    | yes                    | yes: threshold in units of the variance (and the adaptation-rate)       |
+| 3: Motion-vectors          | mid                           | mid                                | very low           | none                    | yes                            | yes                    | yes: minimal vector-length and minimal amount of blocks                 |
+| 4: Filters of FFmpeg       | low                           | low                                | low                | none                    | no                             | no                     | yes: threshold of the `scene`-score, but a change needs a restart of the FFmpeg-process |
+| 5: Events of the camera    | depends on the camera         | depends on the camera              | none               | ONVIF-client            | no                             | depends on the camera  | limited: only if the camera exposes the sensitivity through ONVIF; otherwise it is set in the camera |
+| 6: Object-detection        | high                          | high                               | high               | model and ONNX Runtime  | no (raw frames from FFmpeg)    | yes                    | yes: minimal confidence of the detector (and optionally the object-classes) |
 
 The values are estimations from the properties of the concepts. None of them was measured with ConSurv.
 
