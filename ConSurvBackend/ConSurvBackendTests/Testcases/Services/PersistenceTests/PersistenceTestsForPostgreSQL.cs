@@ -63,6 +63,13 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.Reset();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest()
+        {
+            this.NameOfPersonOfExternalUserIsStoredTrimmedAndLoaded();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(UserCanNotDoAdministratorOnlyActionTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
         public override void UserCanNotDoAdministratorOnlyActionTest()

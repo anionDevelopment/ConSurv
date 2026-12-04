@@ -317,6 +317,8 @@ namespace ConSurvBackend.Core.Services
                 command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("TOTPSecretKey", user.TOTP?.SecretKey, typeof(string)));
                 command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExternalLoginProvider", user.ExternalLoginProvider, typeof(string)));
                 command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExternalLoginSubject", user.ExternalLoginSubject, typeof(string)));
+                command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("GivenName", user.GivenName, typeof(string)));
+                command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("FamilyName", user.FamilyName, typeof(string)));
                 command.ExecuteNonQuery();
             });
         }
@@ -388,6 +390,8 @@ namespace ConSurvBackend.Core.Services
                     user.RegistrationMoment = reader.GetDateTime(6);
                     user.ExternalLoginProvider = DBUtilities.GetNullableValue<string>(reader, 9);
                     user.ExternalLoginSubject = DBUtilities.GetNullableValue<string>(reader, 10);
+                    user.GivenName = DBUtilities.GetNullableValue<string>(reader, 11);
+                    user.FamilyName = DBUtilities.GetNullableValue<string>(reader, 12);
                     return user;
                 }
                 else
@@ -485,6 +489,8 @@ namespace ConSurvBackend.Core.Services
                     user.RegistrationMoment = reader.GetDateTime(6);
                     user.ExternalLoginProvider = DBUtilities.GetNullableValue<string>(reader, 9);
                     user.ExternalLoginSubject = DBUtilities.GetNullableValue<string>(reader, 10);
+                    user.GivenName = DBUtilities.GetNullableValue<string>(reader, 11);
+                    user.FamilyName = DBUtilities.GetNullableValue<string>(reader, 12);
                     return user;
                 }
                 else
@@ -496,6 +502,19 @@ namespace ConSurvBackend.Core.Services
             this.EnrichWithAccessToken(result);
             this.EnrichWithTOTPToken(result);
             return result;
+        }
+
+        /// <inheritdoc />
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName)
+        {
+            this.RunTransaction(nameof(SetNameOfPersonOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetNameOfPersonOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("GivenName", givenName, typeof(string)));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("FamilyName", familyName, typeof(string)));
+                cmd.ExecuteNonQuery();
+            });
         }
 
         /// <inheritdoc />
@@ -520,6 +539,8 @@ namespace ConSurvBackend.Core.Services
                     user.RegistrationMoment = reader.GetDateTime(6);
                     user.ExternalLoginProvider = DBUtilities.GetNullableValue<string>(reader, 9);
                     user.ExternalLoginSubject = DBUtilities.GetNullableValue<string>(reader, 10);
+                    user.GivenName = DBUtilities.GetNullableValue<string>(reader, 11);
+                    user.FamilyName = DBUtilities.GetNullableValue<string>(reader, 12);
                     return user;
                 }
                 return null;

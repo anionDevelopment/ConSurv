@@ -84,6 +84,22 @@ describe('StorageService', () => {
     });
   });
 
+  describe('name of the person', () => {
+    it('should return the given name and the family name which were set before', () => {
+      service.setUserGivenName('Alice');
+      service.setUserFamilyName('Example');
+      expect(service.getUserGivenName()).toBe('Alice');
+      expect(service.getUserFamilyName()).toBe('Example');
+    });
+
+    it('should return null for the given name and the family name when they were never set or removed', () => {
+      expect(service.getUserGivenName()).toBeNull();
+      service.setUserFamilyName('Example');
+      service.setUserFamilyName(null);
+      expect(service.getUserFamilyName()).toBeNull();
+    });
+  });
+
   describe('user id', () => {
     it('should store the user id', () => {
       service.setUserId('user-42');

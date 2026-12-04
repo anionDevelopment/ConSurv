@@ -202,6 +202,14 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName)
+        {
+            User user = this._TransientAuthenticationServicePersistence.GetAllUsers()[userId];
+            user.GivenName = givenName;
+            user.FamilyName = familyName;
+        }
+
+        /// <inheritdoc />
         public User? GetUserByExternalLogin(string providerId, string subject)
         {
             foreach (User user in this._TransientAuthenticationServicePersistence.GetAllUsers().Values)

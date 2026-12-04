@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UserIconComponent } from './user-icon.component';
+import { UserDisplayNameComponent } from '../user-display-name/user-display-name.component';
 import { UserDataService } from '../../../services/user-data.service';
 import { UserService } from '../../../generated/con-surv-backend';
 import { of } from 'rxjs';
@@ -21,6 +22,7 @@ describe('UserIconComponent', () => {
       ],
       declarations: [
         UserIconComponent,
+        UserDisplayNameComponent,
       ],
       providers: [
         {
@@ -28,6 +30,7 @@ describe('UserIconComponent', () => {
           useValue: {
             getUserId: () => of("1"),
             getUserName: () => of("username"),
+            getNamesOfUser: () => of({ name: "username" }),
           }
         },
         {

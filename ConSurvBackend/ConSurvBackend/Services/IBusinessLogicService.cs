@@ -105,6 +105,15 @@ namespace ConSurvBackend.Core.Services
         public Model.BusinessTypes.User RegisterExternalUser(string username, string providerId, string subject, string? emailAddress);
 
         /// <summary>
+        /// Stores the given name and the family name of the person the given user belongs to.
+        /// A name without a printable character is treated as not given.
+        /// </summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="givenName">The given name.</param>
+        /// <param name="familyName">The family name.</param>
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName);
+
+        /// <summary>
         /// Checks whether a user with the given username already exists.
         /// </summary>
         /// <param name="username">The username to check.</param>

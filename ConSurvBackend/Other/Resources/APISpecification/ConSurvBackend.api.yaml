@@ -176,6 +176,16 @@ components:
 
         a logged-in user to the client.'
       properties:
+        familyName:
+          description: The family name of the person the user belongs to. Only available
+            for a user of an external login-provider which reported one.
+          nullable: true
+          type: string
+        givenName:
+          description: The given name of the person the user belongs to. Only available
+            for a user of an external login-provider which reported one.
+          nullable: true
+          type: string
         id:
           nullable: true
           type: string

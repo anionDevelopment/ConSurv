@@ -135,6 +135,37 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             }
         }
 
+        public abstract void NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest();
+        public void NameOfPersonOfExternalUserIsStoredTrimmedAndLoaded()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                ServicesForTests.CreateServices(persistenceD.Persistence, new TimeService(), true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _);
+                initializationService.Initialize(new CommandlineParameter());
+                string subject = Guid.NewGuid().ToString();
+                User user = businessLogicService.RegisterExternalUser($"external-{Guid.NewGuid()}", "exampleprovider", subject, null);
+                Assert.IsNull(persistenceD.Persistence.GetUserById(user.Id).GivenName);
+                Assert.IsNull(persistenceD.Persistence.GetUserById(user.Id).FamilyName);
+
+                //act: a name without a printable character is treated as not given.
+                businessLogicService.SetNameOfPersonOfUser(user.Id, " Example ", "   ");
+
+                //assert: every way of loading a user returns the stored name.
+                foreach (User loadedUser in new User[] { persistenceD.Persistence.GetUserById(user.Id), persistenceD.Persistence.GetUserByName(user.Name), persistenceD.Persistence.GetUserByExternalLogin("exampleprovider", subject)! })
+                {
+                    Assert.AreEqual("Example", loadedUser.GivenName);
+                    Assert.IsNull(loadedUser.FamilyName);
+                }
+
+                //act & assert: a later login replaces the stored name.
+                businessLogicService.SetNameOfPersonOfUser(user.Id, null, "User");
+                Assert.IsNull(persistenceD.Persistence.GetUserById(user.Id).GivenName);
+                Assert.AreEqual("User", persistenceD.Persistence.GetUserById(user.Id).FamilyName);
+            }
+        }
+
         public abstract void UserCanNotDoAdministratorOnlyActionTest();
         public void UserCanNotDoAdministratorOnlyAction()
         {

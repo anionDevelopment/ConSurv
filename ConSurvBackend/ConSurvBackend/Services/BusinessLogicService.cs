@@ -337,6 +337,18 @@ namespace ConSurvBackend.Core.Services
             return newUser;
         }
 
+        /// <inheritdoc />
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName) => Semaphore(_Semaphore, () => this.SetNameOfPersonOfUserCore(userId, givenName, familyName));
+        private void SetNameOfPersonOfUserCore(string userId, string? givenName, string? familyName)
+        {
+            this._Persistence.SetNameOfPersonOfUser(userId, NormalizeNameOfPerson(givenName), NormalizeNameOfPerson(familyName));
+        }
+
+        private static string? NormalizeNameOfPerson(string? name)
+        {
+            return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+        }
+
         /// <summary>Checks the rules which a username has to meet. Every way of creating an account has to use this function, so that the same rules apply to all of them.</summary>
         private void EnsureUsernameIsUsableForNewUser(string username)
         {

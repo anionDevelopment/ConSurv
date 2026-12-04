@@ -183,7 +183,7 @@ namespace ConSurvBackend.Core.Controller
         [Route(nameof(GetUserInformation))]
         public IActionResult GetUserInformation()
         {
-            return this.Ok(Utilities.GetUserInformation(this.GetUser()));
+            return this.Ok(Utilities.GetUserInformation(this._BusinessLogicService.GetUser(this.GetUser().Id)));
         }
 
         //TODO there must be functions for an admin to grant the read-right (=>role: user) or the update-right (=>role: moderator) to certain cameras only.

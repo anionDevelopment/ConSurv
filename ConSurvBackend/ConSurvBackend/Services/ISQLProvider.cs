@@ -27,6 +27,9 @@ namespace ConSurvBackend.Core.Services
         /// <summary>Returns the SQL script that inserts or updates the value of a setting of a single user.</summary>
         string GetScriptSetUserSetting();
 
+        /// <summary>Returns the SQL script that sets the given name and the family name of the person a user belongs to.</summary>
+        string GetScriptSetNameOfPersonOfUser();
+
         /// <summary>Returns the SQL script that retrieves a role by its name.</summary>
         string GetScriptGetRoleByName();
 

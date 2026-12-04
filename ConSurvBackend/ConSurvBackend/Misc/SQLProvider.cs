@@ -115,6 +115,11 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("SetUserSetting");
         }
 
+        public string GetScriptSetNameOfPersonOfUser()
+        {
+            return this.LoadSQLScript("SetNameOfPersonOfUser");
+        }
+
         public string GetScriptInsertRole()
         {
             return this.LoadSQLScript("InsertRole");

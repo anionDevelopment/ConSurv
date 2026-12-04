@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UserDashboardComponent } from './user-dashboard.component';
+import { UserDisplayNameComponent } from '../user-display-name/user-display-name.component';
 import { UserDataService } from '../../../services/user-data.service';
 import { of } from 'rxjs';
 import { HomePageModule } from '../../home-page/home-page.module';
@@ -26,12 +27,14 @@ describe('UserDashboardComponent', () => {
       declarations: [
         MockUserAreaContainerComponent,
         UserDashboardComponent,
+        UserDisplayNameComponent,
       ],
       providers: [
         {
           provide: UserDataService,
           useValue: {
             getUserName: () => of("username"),
+            getNamesOfUser: () => of({ name: "username" }),
           }
         }
       ]
