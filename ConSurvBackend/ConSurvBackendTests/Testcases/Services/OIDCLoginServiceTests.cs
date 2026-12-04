@@ -80,7 +80,7 @@ namespace ConSurvBackend.Tests.Testcases.Services
                 configuration,
                 oidcService,
                 new Mock<IPersistence>(MockBehavior.Strict).Object,
-                new Mock<IAuthenticationService<ConSurvBackend.Core.Model.BusinessTypes.User>>(MockBehavior.Strict).Object,
+                new Mock<IBusinessLogicService>(MockBehavior.Strict).Object,
                 new TimeService());
         }
     }

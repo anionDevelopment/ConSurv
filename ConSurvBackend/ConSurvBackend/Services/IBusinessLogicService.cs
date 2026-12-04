@@ -94,6 +94,17 @@ namespace ConSurvBackend.Core.Services
         public string Register(string username, string password);
 
         /// <summary>
+        /// Creates the account of a user who logged in through an external login-provider for the first time.
+        /// The same rules as for <see cref="Register"/> apply to the username.
+        /// </summary>
+        /// <param name="username">The desired username.</param>
+        /// <param name="providerId">The id of the configured external login-provider the user belongs to.</param>
+        /// <param name="subject">The identifier of the user at the external login-provider.</param>
+        /// <param name="emailAddress">The email-address of the user, if the external login-provider provided one.</param>
+        /// <returns>The newly created user.</returns>
+        public Model.BusinessTypes.User RegisterExternalUser(string username, string providerId, string subject, string? emailAddress);
+
+        /// <summary>
         /// Checks whether a user with the given username already exists.
         /// </summary>
         /// <param name="username">The username to check.</param>

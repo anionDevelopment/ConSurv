@@ -1,6 +1,8 @@
+using System.Text.RegularExpressions;
+
 namespace ConSurvBackend.Core.Constants
 {
-    public class CodeUnitSpecificConstants
+    public partial class CodeUnitSpecificConstants
     {
         public const string ProductName = "ConSurv";
         public const string UsernameAdmin = "admin";
@@ -30,5 +32,9 @@ namespace ConSurvBackend.Core.Constants
 
         /// <summary>All values which are accepted as color-scheme of a user.</summary>
         public static readonly System.Collections.Generic.ISet<string> Themes = new System.Collections.Generic.HashSet<string>() { ThemeSystem, ThemeLight, ThemeDark };
+
+        /// <summary>A username has to begin and to end with a printable character, which means neither with a whitespace nor with a control- or format-character. The characters in between are not restricted.</summary>
+        [GeneratedRegex(@"\A[^\s\p{Cc}\p{Cf}]([\s\S]*[^\s\p{Cc}\p{Cf}])?\z")]
+        public static partial Regex UserNameRegex();
     }
 }

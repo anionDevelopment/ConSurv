@@ -316,6 +316,34 @@ namespace ConSurvBackend.Core.Services
         public string Register(string username, string password) => Semaphore(_Semaphore, () => this.RegisterCore(username, password));
         private string RegisterCore(string username, string password)
         {
+            this.EnsureUsernameIsUsableForNewUser(username);
+            User newUser = User.Create(username, this._AuthenticationService.Hash(password), this._TimeService);
+            this._AuthenticationService.AddUserTyped(newUser);
+            this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) registered.", LogLevel.Information);
+            return newUser.Id;
+        }
+
+        /// <inheritdoc />
+        public User RegisterExternalUser(string username, string providerId, string subject, string? emailAddress) => Semaphore(_Semaphore, () => this.RegisterExternalUserCore(username, providerId, subject, emailAddress));
+        private User RegisterExternalUserCore(string username, string providerId, string subject, string? emailAddress)
+        {
+            this.EnsureUsernameIsUsableForNewUser(username);
+            User newUser = User.CreateExternalUser(username, providerId, subject, this._TimeService);
+            newUser.EMailAddress = emailAddress;
+            this._AuthenticationService.AddUserTyped(newUser);
+            Role userRole = this._AuthenticationService.GetRoleByName(Constants.CodeUnitSpecificConstants.RolenameUsers);
+            this._AuthenticationService.EnsureUserHasRole(newUser.Id, userRole.Id);
+            this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) created on the first login through the external login-provider \"{providerId}\".", LogLevel.Information);
+            return newUser;
+        }
+
+        /// <summary>Checks the rules which a username has to meet. Every way of creating an account has to use this function, so that the same rules apply to all of them.</summary>
+        private void EnsureUsernameIsUsableForNewUser(string username)
+        {
+            if (username == null || !Constants.CodeUnitSpecificConstants.UserNameRegex().IsMatch(username))
+            {
+                throw new BadRequestException("The username is not valid: it must begin and end with a printable character.");
+            }
             // Reject a name which is already taken. The database enforces this as well (the unique-constraint on
             // Users.Name), but only the check here can answer with a usable error instead of letting a
             // constraint-violation surface as an internal error. It also covers the transient persistence, which
@@ -326,10 +354,6 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new BadRequestException($"The username '{username}' is already taken.");
             }
-            User newUser = User.Create(username, this._AuthenticationService.Hash(password), this._TimeService);
-            this._AuthenticationService.AddUserTyped(newUser);
-            this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) registered.", LogLevel.Information);
-            return newUser.Id;
         }
 
         /// <inheritdoc />
