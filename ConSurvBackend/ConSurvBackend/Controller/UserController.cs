@@ -66,6 +66,34 @@ namespace ConSurvBackend.Core.Controller
         }
 
         /// <summary>
+        /// Returns the preferences which the currently authenticated user chose for themselves.
+        /// </summary>
+        /// <returns>200 OK with a <see cref="UserPreferencesDTO"/>. A user who did not choose a time-format gets "Iso8601".</returns>
+        [Authenticate]
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UserPreferencesDTO))]
+        [Route(nameof(GetUserPreferences))]
+        public IActionResult GetUserPreferences()
+        {
+            return this.Ok(new UserPreferencesDTO(this._BusinessLogicService.GetTimeFormatOfUser(this.GetUser().Id).ToString()));
+        }
+
+        /// <summary>
+        /// Sets the preferences of the currently authenticated user.
+        /// </summary>
+        /// <param name="preferences">The preferences to store. The time-format is "Iso8601", "American" or "European".</param>
+        /// <returns>200 OK if the preferences were stored.</returns>
+        [Authenticate]
+        [HttpPut]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [Route(nameof(SetUserPreferences))]
+        public IActionResult SetUserPreferences([FromBody] UserPreferencesDTO preferences)
+        {
+            this._BusinessLogicService.SetTimeFormatOfUser(this.GetUser().Id, preferences.TimeFormat);
+            return this.Ok();
+        }
+
+        /// <summary>
         /// Authenticates a user with the supplied credentials and returns a new access token on success.
         /// </summary>
         /// <param name="user">The username, provided via the <c>x-user</c> HTTP header.</param>

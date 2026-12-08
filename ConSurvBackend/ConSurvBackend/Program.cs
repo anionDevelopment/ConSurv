@@ -282,7 +282,9 @@ namespace ConSurvBackend.Core
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<ISQLProvider, SQLProviderMariaDB>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMetricsService, MetricsService>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IBusinessMetrics, BusinessMetrics>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IGravatarClient, GravatarClient>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IBusinessLogicService, BusinessLogicService>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IProfilePictureService, ProfilePictureService>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IOIDCService, OIDCService>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IOIDCLoginService, OIDCLoginService>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IHeaderServiceConfiguration>(functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.HeaderServiceConfiguration);

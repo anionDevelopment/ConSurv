@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 
 import { CamerasListComponent } from './cameras-list.component';
 import { CameraService, UserService } from '../../../generated/con-surv-backend';
@@ -20,7 +21,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { MatMenuModule } from '@angular/material/menu';
-import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatTooltip, MatTooltipModule } from '@angular/material/tooltip';
 import { MatInputModule } from '@angular/material/input';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
@@ -104,5 +105,13 @@ describe('CamerasListComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should name the action of every icon-button in a tooltip', () => {
+    // act
+    const tooltips: string[] = fixture.debugElement.queryAll(By.css('button')).map(button => button.injector.get(MatTooltip).message);
+
+    // assert
+    expect(tooltips).toEqual(['Add camera']);
   });
 });

@@ -826,6 +826,128 @@
         }
       }
     },
+    "/API/v3/ProfilePictureController/GetProfilePicture": {
+      "get": {
+        "tags": [
+          "ProfilePicture"
+        ],
+        "summary": "Returns the profile-picture of the given user.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "The id of the user whose profile-picture is requested.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfilePictureDTO"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfilePictureDTO"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfilePictureDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/ProfilePictureController/GetProfilePicturesFromGravatarAreEnabled": {
+      "get": {
+        "tags": [
+          "ProfilePicture"
+        ],
+        "summary": "Returns whether the profile-pictures of the users are retrieved from Gravatar. Requires administrator privileges.",
+        "parameters": [
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/ProfilePictureController/SetProfilePicturesFromGravatarAreEnabled": {
+      "put": {
+        "tags": [
+          "ProfilePicture"
+        ],
+        "summary": "Enables or disables that the profile-pictures of the users are retrieved from Gravatar. Requires administrator privileges.",
+        "parameters": [
+          {
+            "name": "enabled",
+            "in": "header",
+            "description": "Whether the profile-pictures should be retrieved from Gravatar.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/API/v3/StreamingController/Stream/{streamId}/{filename}": {
       "get": {
         "tags": [
@@ -942,6 +1064,91 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/StringValueDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/API/v3/UserController/GetUserPreferences": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Returns the preferences which the currently authenticated user chose for themselves.",
+        "parameters": [
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPreferencesDTO"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPreferencesDTO"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPreferencesDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/UserController/SetUserPreferences": {
+      "put": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Sets the preferences of the currently authenticated user.",
+        "parameters": [
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\".",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDTO"
               }
             }
           }
@@ -1339,6 +1546,23 @@
         },
         "additionalProperties": {}
       },
+      "ProfilePictureDTO": {
+        "type": "object",
+        "properties": {
+          "pictureAsBase64": {
+            "type": "string",
+            "description": "The base64-encoded picture, or null if no picture is available for the user.",
+            "nullable": true
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "The MIME-type of the picture, or null if no picture is available for the user.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data transfer object for the profile-picture of a user."
+      },
       "RecordModeDTO": {
         "type": "object",
         "properties": {
@@ -1425,6 +1649,18 @@
         "additionalProperties": false,
         "description": "Data transfer object that exposes basic identity and role information about\na logged-in user to the client."
       },
+      "UserPreferencesDTO": {
+        "type": "object",
+        "properties": {
+          "timeFormat": {
+            "type": "string",
+            "description": "The format in which timestamps are shown: \"Iso8601\", \"American\" or \"European\".",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data transfer object for the preferences which a user chose for themselves."
+      },
       "VideoInformationDTO": {
         "type": "object",
         "properties": {
@@ -1468,6 +1704,9 @@
     },
     {
       "name": "OIDC"
+    },
+    {
+      "name": "ProfilePicture"
     },
     {
       "name": "Streaming"

@@ -1,4 +1,5 @@
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
 using User = ConSurvBackend.Core.Model.BusinessTypes.User;
@@ -12,7 +13,10 @@ namespace ConSurvBackend.Core.Services
     public sealed class TransientPersistence : IPersistence
     {
         private readonly IDictionary<string, Camera> _Cameras = new Dictionary<string, Camera>();
-        private readonly IDictionary<(string/*userid*/, string/*key*/), string/*value*/> _UserSettings = new Dictionary<(string, string), string>();
+        private readonly IDictionary<string/*userid*/, string/*theme*/> _ThemesOfUsers = new Dictionary<string, string>();
+        private readonly IDictionary<string/*userid*/, TimeFormat> _TimeFormatsOfUsers = new Dictionary<string, TimeFormat>();
+        private readonly IDictionary<string/*key*/, string/*value*/> _Settings = new Dictionary<string, string>();
+        private readonly IDictionary<string/*userid*/, ProfilePicture> _ProfilePicturesOfUsers = new Dictionary<string, ProfilePicture>();
         private readonly IAuthenticationServicePersistence<User> _TransientAuthenticationServicePersistence;
 
         public TransientPersistence(IAuthenticationServicePersistence<User> transientAuthenticationServicePersistence)
@@ -30,19 +34,58 @@ namespace ConSurvBackend.Core.Services
         public void Reset()
         {
             this._Cameras.Clear();
-            this._UserSettings.Clear();
+            this._ThemesOfUsers.Clear();
+            this._TimeFormatsOfUsers.Clear();
+            this._Settings.Clear();
+            this._ProfilePicturesOfUsers.Clear();
         }
 
         /// <inheritdoc />
-        public string? GetUserSetting(string userId, string key)
+        public string? GetThemeOfUser(string userId)
         {
-            return this._UserSettings.TryGetValue((userId, key), out string? value) ? value : null;
+            return this._ThemesOfUsers.TryGetValue(userId, out string? theme) ? theme : null;
         }
 
         /// <inheritdoc />
-        public void SetUserSetting(string userId, string key, string value)
+        public void SetThemeOfUser(string userId, string theme)
         {
-            this._UserSettings[(userId, key)] = value;
+            this._ThemesOfUsers[userId] = theme;
+        }
+
+        /// <inheritdoc />
+        public TimeFormat? GetTimeFormatOfUser(string userId)
+        {
+            return this._TimeFormatsOfUsers.TryGetValue(userId, out TimeFormat timeFormat) ? timeFormat : null;
+        }
+
+        /// <inheritdoc />
+        public void SetTimeFormatOfUser(string userId, TimeFormat timeFormat)
+        {
+            this._TimeFormatsOfUsers[userId] = timeFormat;
+        }
+
+        /// <inheritdoc />
+        public string? GetSetting(string key)
+        {
+            return this._Settings.TryGetValue(key, out string? value) ? value : null;
+        }
+
+        /// <inheritdoc />
+        public void SetSetting(string key, string value)
+        {
+            this._Settings[key] = value;
+        }
+
+        /// <inheritdoc />
+        public ProfilePicture? GetProfilePictureOfUser(string userId)
+        {
+            return this._ProfilePicturesOfUsers.TryGetValue(userId, out ProfilePicture? profilePicture) ? profilePicture : null;
+        }
+
+        /// <inheritdoc />
+        public void SetProfilePictureOfUser(ProfilePicture profilePicture)
+        {
+            this._ProfilePicturesOfUsers[profilePicture.UserId] = profilePicture;
         }
 
         public void CreateCamera(Camera camera)

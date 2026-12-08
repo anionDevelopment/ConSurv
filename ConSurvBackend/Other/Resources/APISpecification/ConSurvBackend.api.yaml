@@ -121,6 +121,21 @@ components:
           nullable: true
           type: string
       type: object
+    ProfilePictureDTO:
+      additionalProperties: false
+      description: Data transfer object for the profile-picture of a user.
+      properties:
+        mimeType:
+          description: The MIME-type of the picture, or null if no picture is available
+            for the user.
+          nullable: true
+          type: string
+        pictureAsBase64:
+          description: The base64-encoded picture, or null if no picture is available
+            for the user.
+          nullable: true
+          type: string
+      type: object
     RecordModeDTO:
       additionalProperties: false
       description: 'Data transfer object that encodes a ConSurvBackend.Core.Model.RecordModes.RecordMode
@@ -194,6 +209,17 @@ components:
         isModerator:
           type: boolean
         name:
+          nullable: true
+          type: string
+      type: object
+    UserPreferencesDTO:
+      additionalProperties: false
+      description: Data transfer object for the preferences which a user chose for
+        themselves.
+      properties:
+        timeFormat:
+          description: 'The format in which timestamps are shown: "Iso8601", "American"
+            or "European".'
           nullable: true
           type: string
       type: object
@@ -742,6 +768,83 @@ paths:
         URL to redirect the user to.
       tags:
       - OIDC
+  /API/v3/ProfilePictureController/GetProfilePicture:
+    get:
+      parameters:
+      - description: The id of the user whose profile-picture is requested.
+        in: query
+        name: userId
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfilePictureDTO'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProfilePictureDTO'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProfilePictureDTO'
+          description: OK
+      summary: Returns the profile-picture of the given user.
+      tags:
+      - ProfilePicture
+  /API/v3/ProfilePictureController/GetProfilePicturesFromGravatarAreEnabled:
+    get:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: boolean
+            text/json:
+              schema:
+                type: boolean
+            text/plain:
+              schema:
+                type: boolean
+          description: OK
+      summary: Returns whether the profile-pictures of the users are retrieved from
+        Gravatar. Requires administrator privileges.
+      tags:
+      - ProfilePicture
+  /API/v3/ProfilePictureController/SetProfilePicturesFromGravatarAreEnabled:
+    put:
+      parameters:
+      - description: Whether the profile-pictures should be retrieved from Gravatar.
+        in: header
+        name: enabled
+        schema:
+          type: boolean
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+      summary: Enables or disables that the profile-pictures of the users are retrieved
+        from Gravatar. Requires administrator privileges.
+      tags:
+      - ProfilePicture
   /API/v3/StreamingController/Stream/{streamId}/{filename}:
     get:
       parameters:
@@ -890,6 +993,32 @@ paths:
         authenticated user.
       tags:
       - User
+  /API/v3/UserController/GetUserPreferences:
+    get:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesDTO'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesDTO'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesDTO'
+          description: OK
+      summary: Returns the preferences which the currently authenticated user chose
+        for themselves.
+      tags:
+      - User
   /API/v3/UserController/Login:
     put:
       parameters:
@@ -964,6 +1093,34 @@ paths:
         the choice is available again on another device and after a new login.
       tags:
       - User
+  /API/v3/UserController/SetUserPreferences:
+    put:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesDTO'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesDTO'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesDTO'
+        description: The preferences to store. The time-format is "Iso8601", "American"
+          or "European".
+      responses:
+        '200':
+          description: OK
+      summary: Sets the preferences of the currently authenticated user.
+      tags:
+      - User
   /API/v3/UserController/TokenIsValid:
     get:
       parameters:
@@ -995,5 +1152,6 @@ tags:
 - name: Insights
 - name: MaintenanceRoutes
 - name: OIDC
+- name: ProfilePicture
 - name: Streaming
 - name: User

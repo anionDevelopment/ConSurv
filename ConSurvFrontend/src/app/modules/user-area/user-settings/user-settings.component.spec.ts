@@ -1,4 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ProfilePictureComponent } from '../profile-picture/profile-picture.component';
+import { UserProfilePictureService } from '../../../services/user-profile-picture.service';
+import type { Mock } from 'vitest';
+import { TimestampComponent } from '../timestamp/timestamp.component';
+import { UserPreferencesService, defaultUserPreferences } from '../../../services/user-preferences.service';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 import { UserSettingsComponent } from './user-settings.component';
 import { CommonModule } from '@angular/common';
@@ -28,6 +35,8 @@ describe('UserSettingsComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
+        MatSelectModule,
+        MatFormFieldModule,
         CommonModule,
         MatDividerModule,
         MatMenuModule,
@@ -41,12 +50,21 @@ describe('UserSettingsComponent', () => {
         NgxCultureSelectorComponent,
       ],
       declarations: [
+        TimestampComponent,
         UserIconComponent,
+        ProfilePictureComponent,
         UserDisplayNameComponent,
         UserAreaContainerComponent,
         UserSettingsComponent,
       ],
       providers: [
+        { provide: UserProfilePictureService, useValue: { getProfilePicture: () => of(null) } },
+        {
+          provide: UserPreferencesService,
+          useValue: {
+            getPreferences: () => of(defaultUserPreferences),
+          }
+        },
         {
           provide: StorageService,
           useValue: {
@@ -81,5 +99,18 @@ describe('UserSettingsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should store the chosen time-format', () => {
+    // arrange
+    const userPreferencesService = TestBed.inject(UserPreferencesService) as unknown as { setPreferences: Mock };
+    userPreferencesService.setPreferences = vi.fn().mockReturnValue(of(void 0));
+    component.preferences = { timeFormat: 'Iso8601' };
+
+    // act
+    component.timeFormatSelected('European');
+
+    // assert
+    expect(userPreferencesService.setPreferences).toHaveBeenCalledExactlyOnceWith({ timeFormat: 'European' });
   });
 });

@@ -1,4 +1,5 @@
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Model.RecordStates;
 using ConSurvBackend.Core.Model.SpecialFunctions.ONVIF.Commands;
@@ -22,6 +23,16 @@ namespace ConSurvBackend.Core.Services
         /// <param name="userId">The id of the user.</param>
         /// <param name="theme">"system", "light" or "dark".</param>
         public void SetThemeOfUser(string userId, string theme);
+
+        /// <summary>Returns the format in which the given user wants timestamps to be shown.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The chosen time-format. A user who did not choose one gets <see cref="TimeFormat.Iso8601"/>.</returns>
+        public TimeFormat GetTimeFormatOfUser(string userId);
+
+        /// <summary>Sets the format in which the given user wants timestamps to be shown.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="timeFormat">The name of a value of <see cref="TimeFormat"/>: "Iso8601", "American" or "European".</param>
+        public void SetTimeFormatOfUser(string userId, string timeFormat);
 
         /// <summary>
         /// Creates a new camera with the given name and stream URL.
@@ -119,6 +130,13 @@ namespace ConSurvBackend.Core.Services
         /// <param name="username">The username to check.</param>
         /// <returns><c>true</c> if a user with that name exists; otherwise <c>false</c>.</returns>
         public bool UserWithNameExists(string username);
+
+        /// <summary>
+        /// Checks whether the given user is an administrator.
+        /// </summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns><c>true</c> if the user has the role of the administrators; otherwise <c>false</c>.</returns>
+        public bool UserIsAdministrator(string userId);
 
         /// <summary>
         /// Returns all cameras registered in the system.

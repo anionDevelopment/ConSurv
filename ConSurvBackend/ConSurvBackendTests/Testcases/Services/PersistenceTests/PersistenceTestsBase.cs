@@ -2,6 +2,7 @@ using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Constants;
 using ConSurvBackend.Core.Controller;
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Services;
 using ConSurvBackend.Tests.TestUtilities;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
@@ -12,6 +13,7 @@ using GRYLibrary.Core.APIServer.Services.Init;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.OtherServices;
 using GRYLibrary.Core.APIServer.Utilities;
+using GRYLibrary.Core.Exceptions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
@@ -163,6 +165,110 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
                 businessLogicService.SetNameOfPersonOfUser(user.Id, null, "User");
                 Assert.IsNull(persistenceD.Persistence.GetUserById(user.Id).GivenName);
                 Assert.AreEqual("User", persistenceD.Persistence.GetUserById(user.Id).FamilyName);
+            }
+        }
+
+        public abstract void ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest();
+        public void ThemeOfUserIsStoredAndOnlyAcceptsColorSchemes()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                ServicesForTests.CreateServices(persistenceD.Persistence, new TimeService(), true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _);
+                initializationService.Initialize(new CommandlineParameter());
+                string userId = businessLogicService.Register($"user-{Guid.NewGuid()}", "password");
+                //a user who did not choose a color-scheme gets the default.
+                Assert.AreEqual("system", businessLogicService.GetThemeOfUser(userId));
+
+                //act
+                businessLogicService.SetThemeOfUser(userId, "light");
+                businessLogicService.SetThemeOfUser(userId, "dark");
+
+                //assert: the last choice replaced the former one, and a value which is not a color-scheme is refused without changing the stored one.
+                Assert.AreEqual("dark", businessLogicService.GetThemeOfUser(userId));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.SetThemeOfUser(userId, "blue"));
+                Assert.AreEqual("dark", businessLogicService.GetThemeOfUser(userId));
+            }
+        }
+
+        public abstract void TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest();
+        public void TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormats()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                ServicesForTests.CreateServices(persistenceD.Persistence, new TimeService(), true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _);
+                initializationService.Initialize(new CommandlineParameter());
+                string userId = businessLogicService.Register($"user-{Guid.NewGuid()}", "password");
+                //a user who did not choose a time-format gets the default.
+                Assert.AreEqual(TimeFormat.Iso8601, businessLogicService.GetTimeFormatOfUser(userId));
+
+                //act
+                businessLogicService.SetTimeFormatOfUser(userId, nameof(TimeFormat.American));
+                businessLogicService.SetTimeFormatOfUser(userId, nameof(TimeFormat.European));
+
+                //assert: the last choice replaced the former one, and a value which is not the name of a time-format is refused without changing the stored one.
+                Assert.AreEqual(TimeFormat.European, businessLogicService.GetTimeFormatOfUser(userId));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.SetTimeFormatOfUser(userId, "Unknown"));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.SetTimeFormatOfUser(userId, "1"));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.SetTimeFormatOfUser(userId, "european"));
+                Assert.AreEqual(TimeFormat.European, businessLogicService.GetTimeFormatOfUser(userId));
+            }
+        }
+
+        public abstract void SettingIsStoredAndReplacedTest();
+        public void SettingIsStoredAndReplaced()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                string key = $"setting-{Guid.NewGuid()}";
+                //a setting which was never set has no value.
+                Assert.IsNull(persistenceD.Persistence.GetSetting(key));
+
+                //act
+                persistenceD.Persistence.SetSetting(key, "first value");
+                persistenceD.Persistence.SetSetting(key, "second value");
+
+                //assert: the last value replaced the former one (a setting has at most one entry).
+                Assert.AreEqual("second value", persistenceD.Persistence.GetSetting(key));
+            }
+        }
+
+        public abstract void ProfilePictureOfUserIsStoredAndReplacedTest();
+        public void ProfilePictureOfUserIsStoredAndReplaced()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                ServicesForTests.CreateServices(persistenceD.Persistence, new TimeService(), true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _);
+                initializationService.Initialize(new CommandlineParameter());
+                string userId = businessLogicService.Register($"user-{Guid.NewGuid()}", "password");
+                DateTimeOffset firstMoment = new DateTimeOffset(2026, 12, 7, 12, 0, 0, TimeSpan.Zero);
+                DateTimeOffset secondMoment = new DateTimeOffset(2026, 12, 8, 13, 30, 15, TimeSpan.Zero);
+                //the profile-picture-provider was never asked for the picture of a new user.
+                Assert.IsNull(persistenceD.Persistence.GetProfilePictureOfUser(userId));
+
+                //act & assert: a picture is stored.
+                persistenceD.Persistence.SetProfilePictureOfUser(new ProfilePicture(userId, "cGljdHVyZTE=", "image/png", firstMoment));
+                ProfilePicture? storedPicture = persistenceD.Persistence.GetProfilePictureOfUser(userId);
+                Assert.IsNotNull(storedPicture);
+                Assert.AreEqual(userId, storedPicture.UserId);
+                Assert.AreEqual("cGljdHVyZTE=", storedPicture.PictureAsBase64);
+                Assert.AreEqual("image/png", storedPicture.MimeType);
+                Assert.AreEqual(firstMoment, storedPicture.LastRetrievalMoment);
+
+                //act & assert: the information that the provider has no picture replaces it (a user has at most one entry).
+                persistenceD.Persistence.SetProfilePictureOfUser(new ProfilePicture(userId, null, null, secondMoment));
+                storedPicture = persistenceD.Persistence.GetProfilePictureOfUser(userId);
+                Assert.IsNotNull(storedPicture);
+                Assert.IsNull(storedPicture.PictureAsBase64);
+                Assert.IsNull(storedPicture.MimeType);
+                Assert.AreEqual(secondMoment, storedPicture.LastRetrievalMoment);
             }
         }
 

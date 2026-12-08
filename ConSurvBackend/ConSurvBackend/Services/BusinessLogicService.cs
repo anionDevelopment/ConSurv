@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Model.Internals;
 using ConSurvBackend.Core.Model.RecordModes;
@@ -45,7 +46,7 @@ namespace ConSurvBackend.Core.Services
         {
             // A value which is not stored (or which is not valid anymore because the set of the accepted values
             // changed) is treated as the default, so that the user-interface never has to deal with an unknown value.
-            string? value = this._Persistence.GetUserSetting(userId, Constants.CodeUnitSpecificConstants.UserSettingKeyTheme);
+            string? value = this._Persistence.GetThemeOfUser(userId);
             if (value == null || !Constants.CodeUnitSpecificConstants.Themes.Contains(value))
             {
                 return Constants.CodeUnitSpecificConstants.ThemeSystem;
@@ -60,7 +61,24 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new BadRequestException($"'{theme}' is not a valid color-scheme. Valid are: {string.Join(", ", Constants.CodeUnitSpecificConstants.Themes)}.");
             }
-            this._Persistence.SetUserSetting(userId, Constants.CodeUnitSpecificConstants.UserSettingKeyTheme, theme);
+            this._Persistence.SetThemeOfUser(userId, theme);
+        }
+
+        /// <inheritdoc />
+        public TimeFormat GetTimeFormatOfUser(string userId)
+        {
+            return this._Persistence.GetTimeFormatOfUser(userId) ?? TimeFormat.Iso8601;
+        }
+
+        /// <inheritdoc />
+        public void SetTimeFormatOfUser(string userId, string timeFormat)
+        {
+            //the check for a defined name is required additionally, because the name of a number (for example "7") would be parsed too.
+            if (!Enum.TryParse(timeFormat, false, out TimeFormat parsedTimeFormat) || !Enum.IsDefined(parsedTimeFormat) || parsedTimeFormat.ToString() != timeFormat)
+            {
+                throw new BadRequestException($"'{timeFormat}' is not a valid time-format. Valid are: {string.Join(", ", Enum.GetNames<TimeFormat>())}.");
+            }
+            this._Persistence.SetTimeFormatOfUser(userId, parsedTimeFormat);
         }
 
         public BusinessLogicService(IPersistence persistence, IServerLog log, ITimeService timeService, IAuthenticationService<User> authenticationService, IRandomnessProvider randomnessProvider, IAuditLog auditLog, IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> codeUnitSpecificConfiguration, IRuntimeData runtimeData, IApplicationConstants<Constants.CodeUnitSpecificConstants> constants)
@@ -373,6 +391,13 @@ namespace ConSurvBackend.Core.Services
         private bool UserWithNameExistsCore(string username)
         {
             return this._Persistence.UserWithNameExists(username);
+        }
+
+        /// <inheritdoc />
+        public bool UserIsAdministrator(string userId) => Semaphore(_Semaphore, () => this.UserIsAdministratorCore(userId));
+        private bool UserIsAdministratorCore(string userId)
+        {
+            return this._AuthenticationService.GetUserTyped(userId).GetAllRoles().Where(role => role.Name == Constants.CodeUnitSpecificConstants.RolenameAdmins).Any();
         }
 
         /// <inheritdoc />

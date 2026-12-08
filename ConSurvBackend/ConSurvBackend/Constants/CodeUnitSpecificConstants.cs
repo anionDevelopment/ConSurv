@@ -18,8 +18,8 @@ namespace ConSurvBackend.Core.Constants
         public const string MetricsLabelCameraId = "camera_id";
         public const string MetricsLabelCameraName = "camera_name";
 
-        /// <summary>Key of the user-setting which holds the color-scheme the user chose.</summary>
-        public const string UserSettingKeyTheme = "Theme";
+        /// <summary>Key of the setting which controls whether the profile-pictures of the users are retrieved from Gravatar.</summary>
+        internal const string SettingKeyProfilePicturesFromGravatarAreEnabled = "ProfilePicturesFromGravatarAreEnabled";
 
         /// <summary>The color-scheme of a user who did not choose one. It follows the setting of the operating-system of that user.</summary>
         public const string ThemeSystem = "system";
