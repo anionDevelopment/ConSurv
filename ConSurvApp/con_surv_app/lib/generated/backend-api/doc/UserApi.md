@@ -13,9 +13,11 @@ Method | HTTP request | Description
 [**aPIV3UserControllerGetRolesPut**](UserApi.md#apiv3usercontrollergetrolesput) | **PUT** /API/v3/UserController/GetRoles | Returns the list of role names assigned to the currently authenticated user.
 [**aPIV3UserControllerGetThemeGet**](UserApi.md#apiv3usercontrollergetthemeget) | **GET** /API/v3/UserController/GetTheme | Returns the color-scheme which the currently authenticated user chose.
 [**aPIV3UserControllerGetUserInformationGet**](UserApi.md#apiv3usercontrollergetuserinformationget) | **GET** /API/v3/UserController/GetUserInformation | Returns profile information (e.g., username, roles) for the currently authenticated user.
+[**aPIV3UserControllerGetUserPreferencesGet**](UserApi.md#apiv3usercontrollergetuserpreferencesget) | **GET** /API/v3/UserController/GetUserPreferences | Returns the preferences which the currently authenticated user chose for themselves.
 [**aPIV3UserControllerLoginPut**](UserApi.md#apiv3usercontrollerloginput) | **PUT** /API/v3/UserController/Login | Authenticates a user with the supplied credentials and returns a new access token on success.
 [**aPIV3UserControllerLogoutPut**](UserApi.md#apiv3usercontrollerlogoutput) | **PUT** /API/v3/UserController/Logout | Invalidates the access token of the currently authenticated user, effectively logging them out.
 [**aPIV3UserControllerSetThemePut**](UserApi.md#apiv3usercontrollersetthemeput) | **PUT** /API/v3/UserController/SetTheme | Sets the color-scheme of the currently authenticated user, so that the choice is available again on another device and after a new login.
+[**aPIV3UserControllerSetUserPreferencesPut**](UserApi.md#apiv3usercontrollersetuserpreferencesput) | **PUT** /API/v3/UserController/SetUserPreferences | Sets the preferences of the currently authenticated user.
 [**aPIV3UserControllerTokenIsValidGet**](UserApi.md#apiv3usercontrollertokenisvalidget) | **GET** /API/v3/UserController/TokenIsValid | Checks whether the supplied access token is still valid (not expired and not revoked).
 
 
@@ -186,6 +188,47 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **aPIV3UserControllerGetUserPreferencesGet**
+> UserPreferencesDTO aPIV3UserControllerGetUserPreferencesGet(xAccessToken)
+
+Returns the preferences which the currently authenticated user chose for themselves.
+
+### Example
+```dart
+import 'package:openapi/api.dart';
+
+final api_instance = UserApi();
+final xAccessToken = xAccessToken_example; // String | Access Token
+
+try {
+    final result = api_instance.aPIV3UserControllerGetUserPreferencesGet(xAccessToken);
+    print(result);
+} catch (e) {
+    print('Exception when calling UserApi->aPIV3UserControllerGetUserPreferencesGet: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xAccessToken** | **String**| Access Token | 
+
+### Return type
+
+[**UserPreferencesDTO**](UserPreferencesDTO.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: text/plain, application/json, text/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **aPIV3UserControllerLoginPut**
 > AccessToken aPIV3UserControllerLoginPut(xUser, xPassword)
 
@@ -295,6 +338,48 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **xAccessToken** | **String**| Access Token | 
  **stringValueDTO** | [**StringValueDTO**](StringValueDTO.md)| The color-scheme to store: \"system\", \"light\" or \"dark\". | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, text/json, application/*+json
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **aPIV3UserControllerSetUserPreferencesPut**
+> aPIV3UserControllerSetUserPreferencesPut(xAccessToken, userPreferencesDTO)
+
+Sets the preferences of the currently authenticated user.
+
+### Example
+```dart
+import 'package:openapi/api.dart';
+
+final api_instance = UserApi();
+final xAccessToken = xAccessToken_example; // String | Access Token
+final userPreferencesDTO = UserPreferencesDTO(); // UserPreferencesDTO | The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\".
+
+try {
+    api_instance.aPIV3UserControllerSetUserPreferencesPut(xAccessToken, userPreferencesDTO);
+} catch (e) {
+    print('Exception when calling UserApi->aPIV3UserControllerSetUserPreferencesPut: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **xAccessToken** | **String**| Access Token | 
+ **userPreferencesDTO** | [**UserPreferencesDTO**](UserPreferencesDTO.md)| The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\". | [optional] 
 
 ### Return type
 

@@ -26,6 +26,18 @@ void main() {
       // TODO
     });
 
+    // The given name of the person the user belongs to. Only available for a user of an external login-provider which reported one.
+    // String givenName
+    test('to test the property `givenName`', () async {
+      // TODO
+    });
+
+    // The family name of the person the user belongs to. Only available for a user of an external login-provider which reported one.
+    // String familyName
+    test('to test the property `familyName`', () async {
+      // TODO
+    });
+
     // bool isAdmin
     test('to test the property `isAdmin`', () async {
       // TODO

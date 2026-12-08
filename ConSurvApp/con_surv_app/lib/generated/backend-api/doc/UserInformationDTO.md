@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | [optional] 
 **name** | **String** |  | [optional] 
+**givenName** | **String** | The given name of the person the user belongs to. Only available for a user of an external login-provider which reported one. | [optional] 
+**familyName** | **String** | The family name of the person the user belongs to. Only available for a user of an external login-provider which reported one. | [optional] 
 **isAdmin** | **bool** |  | [optional] 
 **isModerator** | **bool** |  | [optional] 
 

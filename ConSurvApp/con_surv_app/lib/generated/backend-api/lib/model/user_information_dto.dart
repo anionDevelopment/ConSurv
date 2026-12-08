@@ -15,6 +15,8 @@ class UserInformationDTO {
   UserInformationDTO({
     this.id,
     this.name,
+    this.givenName,
+    this.familyName,
     this.isAdmin,
     this.isModerator,
   });
@@ -22,6 +24,12 @@ class UserInformationDTO {
   String? id;
 
   String? name;
+
+  /// The given name of the person the user belongs to. Only available for a user of an external login-provider which reported one.
+  String? givenName;
+
+  /// The family name of the person the user belongs to. Only available for a user of an external login-provider which reported one.
+  String? familyName;
 
   ///
   /// Please note: This property should have been non-nullable! Since the specification file
@@ -43,6 +51,8 @@ class UserInformationDTO {
   bool operator ==(Object other) => identical(this, other) || other is UserInformationDTO &&
     other.id == id &&
     other.name == name &&
+    other.givenName == givenName &&
+    other.familyName == familyName &&
     other.isAdmin == isAdmin &&
     other.isModerator == isModerator;
 
@@ -51,11 +61,13 @@ class UserInformationDTO {
     // ignore: unnecessary_parenthesis
     (id == null ? 0 : id!.hashCode) +
     (name == null ? 0 : name!.hashCode) +
+    (givenName == null ? 0 : givenName!.hashCode) +
+    (familyName == null ? 0 : familyName!.hashCode) +
     (isAdmin == null ? 0 : isAdmin!.hashCode) +
     (isModerator == null ? 0 : isModerator!.hashCode);
 
   @override
-  String toString() => 'UserInformationDTO[id=$id, name=$name, isAdmin=$isAdmin, isModerator=$isModerator]';
+  String toString() => 'UserInformationDTO[id=$id, name=$name, givenName=$givenName, familyName=$familyName, isAdmin=$isAdmin, isModerator=$isModerator]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -68,6 +80,16 @@ class UserInformationDTO {
       json[r'name'] = this.name;
     } else {
       json[r'name'] = null;
+    }
+    if (this.givenName != null) {
+      json[r'givenName'] = this.givenName;
+    } else {
+      json[r'givenName'] = null;
+    }
+    if (this.familyName != null) {
+      json[r'familyName'] = this.familyName;
+    } else {
+      json[r'familyName'] = null;
     }
     if (this.isAdmin != null) {
       json[r'isAdmin'] = this.isAdmin;
@@ -99,6 +121,8 @@ class UserInformationDTO {
       return UserInformationDTO(
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
+        givenName: mapValueOfType<String>(json, r'givenName'),
+        familyName: mapValueOfType<String>(json, r'familyName'),
         isAdmin: mapValueOfType<bool>(json, r'isAdmin'),
         isModerator: mapValueOfType<bool>(json, r'isModerator'),
       );

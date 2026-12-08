@@ -45,6 +45,13 @@ void main() {
       // TODO
     });
 
+    // Returns the preferences which the currently authenticated user chose for themselves.
+    //
+    //Future<UserPreferencesDTO> aPIV3UserControllerGetUserPreferencesGet(String xAccessToken) async
+    test('test aPIV3UserControllerGetUserPreferencesGet', () async {
+      // TODO
+    });
+
     // Authenticates a user with the supplied credentials and returns a new access token on success.
     //
     //Future<AccessToken> aPIV3UserControllerLoginPut({ String xUser, String xPassword }) async
@@ -63,6 +70,13 @@ void main() {
     //
     //Future aPIV3UserControllerSetThemePut(String xAccessToken, { StringValueDTO stringValueDTO }) async
     test('test aPIV3UserControllerSetThemePut', () async {
+      // TODO
+    });
+
+    // Sets the preferences of the currently authenticated user.
+    //
+    //Future aPIV3UserControllerSetUserPreferencesPut(String xAccessToken, { UserPreferencesDTO userPreferencesDTO }) async
+    test('test aPIV3UserControllerSetUserPreferencesPut', () async {
       // TODO
     });
 

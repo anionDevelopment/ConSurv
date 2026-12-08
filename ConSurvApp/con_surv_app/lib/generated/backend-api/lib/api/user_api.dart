@@ -257,6 +257,63 @@ class UserApi {
     return null;
   }
 
+  /// Returns the preferences which the currently authenticated user chose for themselves.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] xAccessToken (required):
+  ///   Access Token
+  Future<Response> aPIV3UserControllerGetUserPreferencesGetWithHttpInfo(String xAccessToken, { Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/API/v3/UserController/GetUserPreferences';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    headerParams[r'X-AccessToken'] = parameterToString(xAccessToken);
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Returns the preferences which the currently authenticated user chose for themselves.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] xAccessToken (required):
+  ///   Access Token
+  Future<UserPreferencesDTO?> aPIV3UserControllerGetUserPreferencesGet(String xAccessToken, { Future<void>? abortTrigger, }) async {
+    final response = await aPIV3UserControllerGetUserPreferencesGetWithHttpInfo(xAccessToken, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UserPreferencesDTO',) as UserPreferencesDTO;
+    
+    }
+    return null;
+  }
+
   /// Authenticates a user with the supplied credentials and returns a new access token on success.
   ///
   /// Note: This method returns the HTTP [Response].
@@ -424,6 +481,61 @@ class UserApi {
   ///   The color-scheme to store: \"system\", \"light\" or \"dark\".
   Future<void> aPIV3UserControllerSetThemePut(String xAccessToken, { StringValueDTO? stringValueDTO, Future<void>? abortTrigger, }) async {
     final response = await aPIV3UserControllerSetThemePutWithHttpInfo(xAccessToken, stringValueDTO: stringValueDTO, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+  }
+
+  /// Sets the preferences of the currently authenticated user.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] xAccessToken (required):
+  ///   Access Token
+  ///
+  /// * [UserPreferencesDTO] userPreferencesDTO:
+  ///   The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\".
+  Future<Response> aPIV3UserControllerSetUserPreferencesPutWithHttpInfo(String xAccessToken, { UserPreferencesDTO? userPreferencesDTO, Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/API/v3/UserController/SetUserPreferences';
+
+    // ignore: prefer_final_locals
+    Object? postBody = userPreferencesDTO;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    headerParams[r'X-AccessToken'] = parameterToString(xAccessToken);
+
+    const contentTypes = <String>['application/json', 'text/json', 'application/*+json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Sets the preferences of the currently authenticated user.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] xAccessToken (required):
+  ///   Access Token
+  ///
+  /// * [UserPreferencesDTO] userPreferencesDTO:
+  ///   The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\".
+  Future<void> aPIV3UserControllerSetUserPreferencesPut(String xAccessToken, { UserPreferencesDTO? userPreferencesDTO, Future<void>? abortTrigger, }) async {
+    final response = await aPIV3UserControllerSetUserPreferencesPutWithHttpInfo(xAccessToken, userPreferencesDTO: userPreferencesDTO, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }

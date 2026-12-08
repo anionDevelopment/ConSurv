@@ -51,7 +51,18 @@ const int _baselineJpegQuality = 92;
 /// ([ThemeMode.system]), exactly as the real app does, so a visual-regression-test can cover [child] in both the
 /// light- and the dark-theme by switching the platform-brightness (see [expectAppToLookLikeBaseline]).
 Widget wrapWithApp(Widget child) {
+  return _buildApp(child, true);
+}
+
+/// Wraps [child] like [wrapWithApp], but without the "DEBUG"-banner which flutter shows in a debug-build (and therefore
+/// in every test), because a screenshot for the store-listings has to look like the released app.
+Widget wrapWithAppForStoreScreenshot(Widget child) {
+  return _buildApp(child, false);
+}
+
+Widget _buildApp(Widget child, bool showDebugBanner) {
   return MaterialApp(
+    debugShowCheckedModeBanner: showDebugBanner,
     theme: buildThemeOfTheApp(Brightness.light),
     darkTheme: buildThemeOfTheApp(Brightness.dark),
     themeMode: ThemeMode.system,
@@ -89,25 +100,51 @@ Future<void> expectAppToLookLikeBaseline(
   String baselineName, {
   Size surfaceSize = const Size(1000, 1200),
 }) async {
-  await _expectAppToLookLikeBaselineInTheme(tester, app, baselineName, Brightness.light, surfaceSize);
-  await _expectAppToLookLikeBaselineInTheme(tester, app, baselineName, Brightness.dark, surfaceSize);
+  await _expectAppToLookLikeBaselineInTheme(tester, app, 'light-$baselineName', Brightness.light, surfaceSize, 1.0);
+  await _expectAppToLookLikeBaselineInTheme(tester, app, 'dark-$baselineName', Brightness.dark, surfaceSize, 1.0);
+}
+
+/// The prefix of the filename of every screenshot for the store-listings of the app. At the end of the build the
+/// baselines whose names start with it are copied into the artifact "PlayStore" and into the fastlane-metadata which
+/// F-Droid uses (see "Other/OnBuildingFinished.py").
+const String storeScreenshotPrefix = 'playstore-screenshot-';
+
+/// The screen of a common phone: 360x640 logical pixels at 3 physical pixels per logical pixel, so a store-screenshot
+/// has 1080x1920 physical pixels, which is a size Google Play and F-Droid both accept for phone-screenshots.
+const Size _storeScreenshotLogicalSize = Size(360, 640);
+const double _storeScreenshotDevicePixelRatio = 3.0;
+
+/// Pumps and settles [app], then asserts that it looks like the screenshot for the store-listings named
+/// `playstore-screenshot-<screenshotName>`.
+///
+/// A store-screenshot is a visual-regression-test like [expectAppToLookLikeBaseline] (so it is verified in every
+/// build), but it is made for the store: it has the size of a common phone-screen and is rendered only in the
+/// light-theme, because a store-listing shows one screenshot per page.
+Future<void> expectAppToLookLikeStoreScreenshot(WidgetTester tester, Widget app, String screenshotName) async {
+  await _expectAppToLookLikeBaselineInTheme(
+    tester,
+    app,
+    '$storeScreenshotPrefix$screenshotName',
+    Brightness.light,
+    _storeScreenshotLogicalSize * _storeScreenshotDevicePixelRatio,
+    _storeScreenshotDevicePixelRatio,
+  );
 }
 
 Future<void> _expectAppToLookLikeBaselineInTheme(
   WidgetTester tester,
   Widget app,
-  String baselineName,
+  String themedBaselineName,
   Brightness brightness,
-  Size surfaceSize,
+  Size physicalSize,
+  double devicePixelRatio,
 ) async {
-  final String themedBaselineName = '${brightness == Brightness.light ? 'light' : 'dark'}-$baselineName';
-
   // The theme [wrapWithApp] shows follows the platform-brightness ([ThemeMode.system]), so setting it here is what
   // selects the light- or the dark-theme for this render.
   tester.platformDispatcher.platformBrightnessTestValue = brightness;
   addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-  tester.view.physicalSize = surfaceSize;
-  tester.view.devicePixelRatio = 1.0;
+  tester.view.physicalSize = physicalSize;
+  tester.view.devicePixelRatio = devicePixelRatio;
   addTearDown(tester.view.reset);
 
   await tester.pumpWidget(app);
