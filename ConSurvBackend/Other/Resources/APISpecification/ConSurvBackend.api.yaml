@@ -34,6 +34,57 @@ components:
         videoInformationDTO:
           $ref: '#/components/schemas/VideoInformationDTO'
       type: object
+    OIDCCallbackRequestDTO:
+      additionalProperties: false
+      description: Sent by the frontend to exchange an OIDC authorization code for
+        a ConSurv access token.
+      properties:
+        code:
+          description: The authorization code received from the OIDC provider callback.
+          nullable: true
+          type: string
+        providerId:
+          description: The provider id that initiated the flow (e.g. "keycloak-1").
+          nullable: true
+          type: string
+        state:
+          description: The state value from the callback, used to look up the stored
+            code verifier.
+          nullable: true
+          type: string
+      type: object
+    OIDCInitiationDTO:
+      additionalProperties: false
+      description: Returned when initiating an OIDC login; the frontend redirects
+        the user to ConSurvBackend.Core.Model.DTOs.OIDCInitiationDTO.AuthorizationUrl.
+      properties:
+        authorizationUrl:
+          description: The full URL to redirect the user's browser to at the OIDC
+            provider.
+          nullable: true
+          type: string
+        state:
+          description: 'The OIDC state value. The frontend must store this and verify
+            it matches what comes back
+
+            in the callback query parameter before calling ExchangeOIDCCode.'
+          nullable: true
+          type: string
+      type: object
+    OIDCProviderDTO:
+      additionalProperties: false
+      description: Public representation of a configured OIDC provider, returned to
+        the frontend.
+      properties:
+        displayName:
+          description: The human-readable label for the login button.
+          nullable: true
+          type: string
+        id:
+          description: The unique provider id (e.g. "keycloak-1").
+          nullable: true
+          type: string
+      type: object
     ONVIFCommandDTO:
       additionalProperties: false
       description: 'Data transfer object used to deserialize an ONVIF PTZ command
@@ -67,6 +118,21 @@ components:
           nullable: true
           type: string
         type:
+          nullable: true
+          type: string
+      type: object
+    ProfilePictureDTO:
+      additionalProperties: false
+      description: Data transfer object for the profile-picture of a user.
+      properties:
+        mimeType:
+          description: The MIME-type of the picture, or null if no picture is available
+            for the user.
+          nullable: true
+          type: string
+        pictureAsBase64:
+          description: The base64-encoded picture, or null if no picture is available
+            for the user.
           nullable: true
           type: string
       type: object
@@ -125,6 +191,16 @@ components:
 
         a logged-in user to the client.'
       properties:
+        familyName:
+          description: The family name of the person the user belongs to. Only available
+            for a user of an external login-provider which reported one.
+          nullable: true
+          type: string
+        givenName:
+          description: The given name of the person the user belongs to. Only available
+            for a user of an external login-provider which reported one.
+          nullable: true
+          type: string
         id:
           nullable: true
           type: string
@@ -133,6 +209,17 @@ components:
         isModerator:
           type: boolean
         name:
+          nullable: true
+          type: string
+      type: object
+    UserPreferencesDTO:
+      additionalProperties: false
+      description: Data transfer object for the preferences which a user chose for
+        themselves.
+      properties:
+        timeFormat:
+          description: 'The format in which timestamps are shown: "Iso8601", "American"
+            or "European".'
           nullable: true
           type: string
       type: object
@@ -166,8 +253,8 @@ info:
     name: License
     url: https://consurvbackend.test.local:443/API/Other/Resources/Information/License
   termsOfService: https://consurvbackend.test.local:443/API/Other/Resources/Information/TermsOfService
-  title: ConSurvBackend v3.0.40 API documentation
-  version: v3.0.40
+  title: ConSurvBackend v3.0.41 API documentation
+  version: v3.0.41
 openapi: 3.0.4
 paths:
   /API/Other/Maintenance/AvailabilityCheck:
@@ -576,6 +663,188 @@ paths:
         and monitored by the application.
       tags:
       - Insights
+  /API/v3/OIDCController/ExchangeOIDCCode:
+    post:
+      requestBody:
+        content:
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/OIDCCallbackRequestDTO'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OIDCCallbackRequestDTO'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/OIDCCallbackRequestDTO'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/AccessToken'
+          description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Bad Request
+      summary: 'Exchanges the OIDC authorization code for a ConSurv access token.
+
+        Creates a new ConSurv account for the user on their first login via this provider.'
+      tags:
+      - OIDC
+  /API/v3/OIDCController/GetOIDCProviders:
+    get:
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/OIDCProviderDTO'
+                type: array
+            text/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/OIDCProviderDTO'
+                type: array
+            text/plain:
+              schema:
+                items:
+                  $ref: '#/components/schemas/OIDCProviderDTO'
+                type: array
+          description: OK
+      summary: Returns the list of configured OIDC providers. An empty list means
+        OIDC login is not available.
+      tags:
+      - OIDC
+  /API/v3/OIDCController/InitiateOIDCLogin:
+    get:
+      parameters:
+      - description: The id of the OIDC provider (e.g. "keycloak-1").
+        in: query
+        name: providerId
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OIDCInitiationDTO'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/OIDCInitiationDTO'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/OIDCInitiationDTO'
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Initiates an OIDC login for the specified provider. Returns the authorization
+        URL to redirect the user to.
+      tags:
+      - OIDC
+  /API/v3/ProfilePictureController/GetProfilePicture:
+    get:
+      parameters:
+      - description: The id of the user whose profile-picture is requested.
+        in: query
+        name: userId
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfilePictureDTO'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProfilePictureDTO'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProfilePictureDTO'
+          description: OK
+      summary: Returns the profile-picture of the given user.
+      tags:
+      - ProfilePicture
+  /API/v3/ProfilePictureController/GetProfilePicturesFromGravatarAreEnabled:
+    get:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: boolean
+            text/json:
+              schema:
+                type: boolean
+            text/plain:
+              schema:
+                type: boolean
+          description: OK
+      summary: Returns whether the profile-pictures of the users are retrieved from
+        Gravatar. Requires administrator privileges.
+      tags:
+      - ProfilePicture
+  /API/v3/ProfilePictureController/SetProfilePicturesFromGravatarAreEnabled:
+    put:
+      parameters:
+      - description: Whether the profile-pictures should be retrieved from Gravatar.
+        in: header
+        name: enabled
+        schema:
+          type: boolean
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+      summary: Enables or disables that the profile-pictures of the users are retrieved
+        from Gravatar. Requires administrator privileges.
+      tags:
+      - ProfilePicture
   /API/v3/StreamingController/Stream/{streamId}/{filename}:
     get:
       parameters:
@@ -724,6 +993,32 @@ paths:
         authenticated user.
       tags:
       - User
+  /API/v3/UserController/GetUserPreferences:
+    get:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesDTO'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesDTO'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/UserPreferencesDTO'
+          description: OK
+      summary: Returns the preferences which the currently authenticated user chose
+        for themselves.
+      tags:
+      - User
   /API/v3/UserController/Login:
     put:
       parameters:
@@ -798,6 +1093,34 @@ paths:
         the choice is available again on another device and after a new login.
       tags:
       - User
+  /API/v3/UserController/SetUserPreferences:
+    put:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesDTO'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesDTO'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesDTO'
+        description: The preferences to store. The time-format is "Iso8601", "American"
+          or "European".
+      responses:
+        '200':
+          description: OK
+      summary: Sets the preferences of the currently authenticated user.
+      tags:
+      - User
   /API/v3/UserController/TokenIsValid:
     get:
       parameters:
@@ -828,5 +1151,7 @@ tags:
 - name: CommonRoutes
 - name: Insights
 - name: MaintenanceRoutes
+- name: OIDC
+- name: ProfilePicture
 - name: Streaming
 - name: User

@@ -1,5 +1,6 @@
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.Logger;
 using GRYLibrary.Core.APIServer.Services.Trans;
@@ -8,6 +9,7 @@ using GRYLibrary.Core.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Security.Claims;
 using GUtilities = GRYLibrary.Core.Misc.Utilities;
 
@@ -146,7 +148,7 @@ namespace ConSurvBackend.Core.Services
             return result;
         }
 
-        public AccessToken Login(string userName, string password)
+        public AccessToken Login(string userName, string password, IPAddress? clientIPAddress)
         {
             if (!this._Persistence.UserWithNameExists(userName))
             {
@@ -234,6 +236,31 @@ namespace ConSurvBackend.Core.Services
         public ClaimsPrincipal GetPrincipal(string accessToken)
         {
             throw new NotImplementedException();
+        }
+
+        void IAuthenticationService.AddUser(GRYLibrary.Core.APIServer.CommonDBTypes.User user)
+        {
+            this.AddUser((User)user);
+        }
+
+        ISet<GRYLibrary.Core.APIServer.CommonDBTypes.User> IAuthenticationService.GetAllUser()
+        {
+            return this.GetAllUser().Select(user => (GRYLibrary.Core.APIServer.CommonDBTypes.User)user).ToHashSet();
+        }
+
+        GRYLibrary.Core.APIServer.CommonDBTypes.User IAuthenticationService.GetUser(string userId)
+        {
+            return this.GetUser(userId);
+        }
+
+        GRYLibrary.Core.APIServer.CommonDBTypes.User IAuthenticationService.GetUserByName(string userName)
+        {
+            return this.GetUserByName(userName);
+        }
+
+        GRYLibrary.Core.APIServer.CommonDBTypes.User IAuthenticationService.GetUserByAccessToken(string accessToken)
+        {
+            return this.GetUserByAccessToken(accessToken);
         }
     }
 }

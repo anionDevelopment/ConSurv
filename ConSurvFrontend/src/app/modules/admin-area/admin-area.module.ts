@@ -15,6 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 
 
@@ -35,6 +36,7 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatSidenavModule,
     MatButtonModule,
     MatTabsModule,
+    MatCheckboxModule,
     HomePageModule,
     UserAreaModule,
   ]

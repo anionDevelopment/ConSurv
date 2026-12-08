@@ -99,14 +99,55 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("GetUserByName");
         }
 
-        public string GetScriptGetUserSetting()
+        /// <inheritdoc />
+        public string GetScriptGetUserByExternalLogin()
         {
-            return this.LoadSQLScript("GetUserSetting");
+            return this.LoadSQLScript("GetUserByExternalLogin");
         }
 
-        public string GetScriptSetUserSetting()
+        public string GetScriptGetThemeOfUser()
         {
-            return this.LoadSQLScript("SetUserSetting");
+            return this.LoadSQLScript("GetThemeOfUser");
+        }
+
+        public string GetScriptSetThemeOfUser()
+        {
+            return this.LoadSQLScript("SetThemeOfUser");
+        }
+
+        public string GetScriptGetTimeFormatOfUser()
+        {
+            return this.LoadSQLScript("GetTimeFormatOfUser");
+        }
+
+        public string GetScriptSetTimeFormatOfUser()
+        {
+            return this.LoadSQLScript("SetTimeFormatOfUser");
+        }
+
+        public string GetScriptGetSetting()
+        {
+            return this.LoadSQLScript("GetSetting");
+        }
+
+        public string GetScriptSetSetting()
+        {
+            return this.LoadSQLScript("SetSetting");
+        }
+
+        public string GetScriptGetProfilePictureOfUser()
+        {
+            return this.LoadSQLScript("GetProfilePictureOfUser");
+        }
+
+        public string GetScriptSetProfilePictureOfUser()
+        {
+            return this.LoadSQLScript("SetProfilePictureOfUser");
+        }
+
+        public string GetScriptSetNameOfPersonOfUser()
+        {
+            return this.LoadSQLScript("SetNameOfPersonOfUser");
         }
 
         public string GetScriptInsertRole()

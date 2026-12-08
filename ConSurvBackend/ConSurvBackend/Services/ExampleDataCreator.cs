@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Constants;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.Logger;
 using GRYLibrary.Core.APIServer.Settings;

@@ -6,6 +6,7 @@ using ConSurvBackend.Core.Misc.Logger;
 using ConSurvBackend.Core.Services;
 using GRYLibrary.Core.APIServer.BaseServices;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.CommonRoutes;
 using GRYLibrary.Core.APIServer.ConcreteEnvironments;
 using GRYLibrary.Core.APIServer.ExecutionModes;
@@ -24,6 +25,8 @@ using GRYLibrary.Core.APIServer.Services.Database;
 using GRYLibrary.Core.APIServer.Services.Init;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.Logger;
+using GRYLibrary.Core.APIServer.Services.LoginThrottling;
+using GRYLibrary.Core.APIServer.Services.OIDC;
 using GRYLibrary.Core.APIServer.Services.OtherServices;
 using GRYLibrary.Core.APIServer.Services.Res;
 using GRYLibrary.Core.APIServer.Services.Trans;
@@ -138,6 +141,7 @@ namespace ConSurvBackend.Core
                             @$"^/API/Other/Resources/APISpecification/*",
                             @$"^/API/Other/Maintenance/Metrics$",
                             @$"^/API/Other/Maintenance/HealthCheck$",
+                            @$"^/API/v{GeneralConstants.CodeUnitMajorVersion}/OIDCController/.*$",
                         },
                     };
                     initializationInformation.InitialApplicationConfiguration.ServerConfiguration.Protocol = new HTTP();
@@ -168,10 +172,6 @@ namespace ConSurvBackend.Core
                         },
                         MaximalLengthOfRequestBodies = 500,
                         MaximalLengthOfResponseBodies = 500,
-                        RoutesWhereResponseBodyIsNotLogged = new HashSet<string>()
-                        {
-                            @"^/API/v\d+/UserController/Login$",
-                        },
                     };
                     initializationInformation.InitialApplicationConfiguration.ServerConfiguration.HostAPISpecificationForInNonDevelopmentEnvironment = true;
                     initializationInformation.InitialApplicationConfiguration.ServerConfiguration.DevelopmentCertificatePasswordHex = GeneralConstants.DevelopmentCertificatePasswordHex;
@@ -267,6 +267,8 @@ namespace ConSurvBackend.Core
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IGeneralResourceLoader, Misc.GeneralResourceLoader>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IAuthenticationConfiguration>(functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.AuthenticationConfiguration);
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IAuthenticationServiceSettings>(functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.AuthenticationServiceSettings);
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<ILoginThrottlingConfiguration>(new LoginThrottlingConfiguration());
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<ILoginThrottlingService, LoginThrottlingService>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IAuthenticationService>(sp => sp.GetRequiredService<IAuthenticationService<User>>());
 
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IRoleBasedAuthorizationService, StaticRoleBasedUserAuthorizationService<User>>();
@@ -279,7 +281,12 @@ namespace ConSurvBackend.Core
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IHealthCheck, HealthCheck>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<ISQLProvider, SQLProviderMariaDB>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMetricsService, MetricsService>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IBusinessMetrics, BusinessMetrics>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IGravatarClient, GravatarClient>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IBusinessLogicService, BusinessLogicService>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IProfilePictureService, ProfilePictureService>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IOIDCService, OIDCService>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IOIDCLoginService, OIDCLoginService>();
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IHeaderServiceConfiguration>(functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.HeaderServiceConfiguration);
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<ICommonRoutesInformation>(functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.CommonRoutesInformation);
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMaintenanceRoutesInformation>(functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.MaintenanceRoutesInformation);

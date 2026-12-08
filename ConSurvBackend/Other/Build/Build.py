@@ -16,7 +16,7 @@ def build():
             Platform.Linux_ARM64,
     ]
     tf:TFCPS_CodeUnitSpecific_DotNet_Functions=TFCPS_CodeUnitSpecific_DotNet_CLI.parse(__file__)
-    tf.build(True)
+    tf.build(True, False)
     codeunit_folder: str = tf.get_codeunit_folder()
     resources_folder: str = os.path.join(codeunit_folder, "Other", "Resources")
     artifacts_folder: str = os.path.join(codeunit_folder, "Other", "Artifacts")

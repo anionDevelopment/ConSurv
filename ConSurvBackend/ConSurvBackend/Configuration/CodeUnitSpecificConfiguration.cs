@@ -1,3 +1,4 @@
+using ConSurvBackend.Core.MotionDetection;
 using GRYLibrary.Core.APIServer.CommonRoutes;
 using GRYLibrary.Core.APIServer.MaintenanceRoutes;
 using GRYLibrary.Core.APIServer.Mid.AuthS;
@@ -12,6 +13,7 @@ using GRYLibrary.Core.APIServer.Services.Database;
 using GRYLibrary.Core.APIServer.Services.Trans;
 using GRYLibrary.Core.Logging.GRYLogger;
 using System;
+using System.Collections.Generic;
 
 namespace ConSurvBackend.Core.Configuration
 {
@@ -19,10 +21,19 @@ namespace ConSurvBackend.Core.Configuration
     {
         public bool RegistrationIsEnabled { get; set; }
         public bool LoginIsEnabled { get; set; }
+
         /// <summary>
-        /// When 2 consecutive images from a camera have a similarity above this threshold, the camera is considered to be currently showing no motion. The similarity is calculated by OpenCV's PHash algorithm and is a value between 0 and 1, where 1 means identical images and 0 means completely different images.
+        /// List of configured OpenID Connect providers.
+        /// Add one entry per provider (e.g. Keycloak realm) to enable OIDC login for it.
+        /// Leave empty to disable OIDC login entirely.
         /// </summary>
-        public double MotionDetectionThreshold { get; set; } = 0.95;
+        public IList<OIDCProviderEntry> OIDCProviders { get; set; } = new List<OIDCProviderEntry>();
+        /// <summary>
+        /// The motion-detector which is used for all cameras. The way how motion is detected is chosen by the type of this value
+        /// (<see cref="FrameDifferencingMotionDetector"/>, <see cref="MotionVectorMotionDetector"/> or <see cref="FFmpegFilterMotionDetector"/>);
+        /// the properties of the chosen type are the parameters of the detection.
+        /// </summary>
+        public IMotionDetector MotionDetector { get; set; } = new FrameDifferencingMotionDetector();
         public TimeSpan VideoRetentionPeriod { get; set; } = TimeSpan.FromDays(7 * 5);
         public TimeSpan VideoLength { get; set; }
         public bool TimeInUTC { get; set; }

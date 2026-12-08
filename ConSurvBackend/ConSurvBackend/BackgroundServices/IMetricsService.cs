@@ -4,7 +4,7 @@ namespace ConSurvBackend.Core.BackgroundServices
 {
     /// <summary>
     /// Marker interface for the metrics background service.
-    /// Implementations periodically update Prometheus gauges with business-level camera metrics.
+    /// Implementations periodically update the gauges of <see cref="Services.IBusinessMetrics"/>.
     /// </summary>
     public interface IMetricsService : IIteratingBackgroundService
     {

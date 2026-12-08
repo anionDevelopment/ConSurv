@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Model.Internals;
 using ConSurvBackend.Core.Model.RecordModes;
@@ -8,6 +9,7 @@ using ConSurvBackend.Core.Model.RecordStates;
 using ConSurvBackend.Core.Model.SpecialFunctions.ONVIF.Commands;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.Logger;
 using GRYLibrary.Core.APIServer.Settings;
@@ -20,6 +22,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Globalization;
 using System.Threading;
 
@@ -43,7 +46,7 @@ namespace ConSurvBackend.Core.Services
         {
             // A value which is not stored (or which is not valid anymore because the set of the accepted values
             // changed) is treated as the default, so that the user-interface never has to deal with an unknown value.
-            string? value = this._Persistence.GetUserSetting(userId, Constants.CodeUnitSpecificConstants.UserSettingKeyTheme);
+            string? value = this._Persistence.GetThemeOfUser(userId);
             if (value == null || !Constants.CodeUnitSpecificConstants.Themes.Contains(value))
             {
                 return Constants.CodeUnitSpecificConstants.ThemeSystem;
@@ -58,7 +61,24 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new BadRequestException($"'{theme}' is not a valid color-scheme. Valid are: {string.Join(", ", Constants.CodeUnitSpecificConstants.Themes)}.");
             }
-            this._Persistence.SetUserSetting(userId, Constants.CodeUnitSpecificConstants.UserSettingKeyTheme, theme);
+            this._Persistence.SetThemeOfUser(userId, theme);
+        }
+
+        /// <inheritdoc />
+        public TimeFormat GetTimeFormatOfUser(string userId)
+        {
+            return this._Persistence.GetTimeFormatOfUser(userId) ?? TimeFormat.Iso8601;
+        }
+
+        /// <inheritdoc />
+        public void SetTimeFormatOfUser(string userId, string timeFormat)
+        {
+            //the check for a defined name is required additionally, because the name of a number (for example "7") would be parsed too.
+            if (!Enum.TryParse(timeFormat, false, out TimeFormat parsedTimeFormat) || !Enum.IsDefined(parsedTimeFormat) || parsedTimeFormat.ToString() != timeFormat)
+            {
+                throw new BadRequestException($"'{timeFormat}' is not a valid time-format. Valid are: {string.Join(", ", Enum.GetNames<TimeFormat>())}.");
+            }
+            this._Persistence.SetTimeFormatOfUser(userId, parsedTimeFormat);
         }
 
         public BusinessLogicService(IPersistence persistence, IServerLog log, ITimeService timeService, IAuthenticationService<User> authenticationService, IRandomnessProvider randomnessProvider, IAuditLog auditLog, IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> codeUnitSpecificConfiguration, IRuntimeData runtimeData, IApplicationConstants<Constants.CodeUnitSpecificConstants> constants)
@@ -275,25 +295,85 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public double GetRateOfAvailableCameras() => Semaphore(_Semaphore, this.GetRateOfAvailableCamerasCore);
-        private double GetRateOfAvailableCamerasCore()
+        public int GetAmountOfStreamingCameras() => Semaphore(_Semaphore, this.GetAmountOfStreamingCamerasCore);
+        private int GetAmountOfStreamingCamerasCore()
         {
-            IDictionary<string, Camera> cameras = this.GetAllCamerasCore();
-            if (cameras.Count == 0)
+            // The runtime-data is used here (and not IsAvailableCore), because it is the state which the
+            // camera-management-service really determined for each camera. Only defined cameras are counted, so that
+            // the runtime-state of a camera which was removed in the meantime is not considered.
+            ICollection<string> definedCameraIds = this.GetAllCamerasCore().Keys;
+            return this._RuntimeData.GetCameraInternals()
+                .Where(kvp => definedCameraIds.Contains(kvp.Key) && kvp.Value is Available)
+                .Count();
+        }
+
+        /// <inheritdoc />
+        public long GetSizeOfAllRecordingsInBytes() => Semaphore(_Semaphore, this.GetSizeOfAllRecordingsInBytesCore);
+        private long GetSizeOfAllRecordingsInBytesCore()
+        {
+            string cameraDataFolder = Path.Combine(this._Constants.GetDataFolder(), "CameraData");
+            if (!Directory.Exists(cameraDataFolder))
             {
                 return 0;
             }
-            else
+            long result = 0;
+            foreach (string folder in Directory.GetDirectories(cameraDataFolder))
             {
-                int amountOfAvailableCameras = cameras.Where(kvp => this.IsAvailableCore(kvp.Value).Item1).Count();
-                return (double)amountOfAvailableCameras / cameras.Count;
+                // The recordings-folder only exists for cameras which are (or were) recording, so its absence is a
+                // regular state.
+                string recordingsFolder = Path.Combine(folder, "Recordings");
+                if (Directory.Exists(recordingsFolder))
+                {
+                    result += new DirectoryInfo(recordingsFolder).EnumerateFiles("*", SearchOption.AllDirectories).Sum(file => file.Length);
+                }
             }
+            return result;
         }
 
         /// <inheritdoc />
         public string Register(string username, string password) => Semaphore(_Semaphore, () => this.RegisterCore(username, password));
         private string RegisterCore(string username, string password)
         {
+            this.EnsureUsernameIsUsableForNewUser(username);
+            User newUser = User.Create(username, this._AuthenticationService.Hash(password), this._TimeService);
+            this._AuthenticationService.AddUserTyped(newUser);
+            this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) registered.", LogLevel.Information);
+            return newUser.Id;
+        }
+
+        /// <inheritdoc />
+        public User RegisterExternalUser(string username, string providerId, string subject, string? emailAddress) => Semaphore(_Semaphore, () => this.RegisterExternalUserCore(username, providerId, subject, emailAddress));
+        private User RegisterExternalUserCore(string username, string providerId, string subject, string? emailAddress)
+        {
+            this.EnsureUsernameIsUsableForNewUser(username);
+            User newUser = User.CreateExternalUser(username, providerId, subject, this._TimeService);
+            newUser.EMailAddress = emailAddress;
+            this._AuthenticationService.AddUserTyped(newUser);
+            Role userRole = this._AuthenticationService.GetRoleByName(Constants.CodeUnitSpecificConstants.RolenameUsers);
+            this._AuthenticationService.EnsureUserHasRole(newUser.Id, userRole.Id);
+            this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) created on the first login through the external login-provider \"{providerId}\".", LogLevel.Information);
+            return newUser;
+        }
+
+        /// <inheritdoc />
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName) => Semaphore(_Semaphore, () => this.SetNameOfPersonOfUserCore(userId, givenName, familyName));
+        private void SetNameOfPersonOfUserCore(string userId, string? givenName, string? familyName)
+        {
+            this._Persistence.SetNameOfPersonOfUser(userId, NormalizeNameOfPerson(givenName), NormalizeNameOfPerson(familyName));
+        }
+
+        private static string? NormalizeNameOfPerson(string? name)
+        {
+            return string.IsNullOrWhiteSpace(name) ? null : name.Trim();
+        }
+
+        /// <summary>Checks the rules which a username has to meet. Every way of creating an account has to use this function, so that the same rules apply to all of them.</summary>
+        private void EnsureUsernameIsUsableForNewUser(string username)
+        {
+            if (username == null || !Constants.CodeUnitSpecificConstants.UserNameRegex().IsMatch(username))
+            {
+                throw new BadRequestException("The username is not valid: it must begin and end with a printable character.");
+            }
             // Reject a name which is already taken. The database enforces this as well (the unique-constraint on
             // Users.Name), but only the check here can answer with a usable error instead of letting a
             // constraint-violation surface as an internal error. It also covers the transient persistence, which
@@ -304,10 +384,6 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new BadRequestException($"The username '{username}' is already taken.");
             }
-            User newUser = User.CreateNewUser(username, this._AuthenticationService.Hash(password), this._TimeService);
-            this._AuthenticationService.AddUserTyped(newUser);
-            this._AuditLog.Logger.Log($"User \"{newUser.Name}\" (Id: {newUser.Id}) registered.", LogLevel.Information);
-            return newUser.Id;
         }
 
         /// <inheritdoc />
@@ -315,6 +391,13 @@ namespace ConSurvBackend.Core.Services
         private bool UserWithNameExistsCore(string username)
         {
             return this._Persistence.UserWithNameExists(username);
+        }
+
+        /// <inheritdoc />
+        public bool UserIsAdministrator(string userId) => Semaphore(_Semaphore, () => this.UserIsAdministratorCore(userId));
+        private bool UserIsAdministratorCore(string userId)
+        {
+            return this._AuthenticationService.GetUserTyped(userId).GetAllRoles().Where(role => role.Name == Constants.CodeUnitSpecificConstants.RolenameAdmins).Any();
         }
 
         /// <inheritdoc />
@@ -365,10 +448,10 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public AccessToken Login(string username, string password) => Semaphore(_Semaphore, () => this.LoginCore(username, password));
-        private AccessToken LoginCore(string username, string password)
+        public AccessToken Login(string username, string password, IPAddress? clientIPAddress) => Semaphore(_Semaphore, () => this.LoginCore(username, password, clientIPAddress));
+        private AccessToken LoginCore(string username, string password, IPAddress? clientIPAddress)
         {
-            return this._AuthenticationService.Login(username, password);
+            return this._AuthenticationService.Login(username, password, clientIPAddress);
         }
 
         /// <inheritdoc />

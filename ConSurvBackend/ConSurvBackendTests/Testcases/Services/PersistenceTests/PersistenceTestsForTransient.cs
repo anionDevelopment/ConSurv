@@ -50,6 +50,41 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.Reset();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest()
+        {
+            this.NameOfPersonOfExternalUserIsStoredTrimmedAndLoaded();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest()
+        {
+            this.ThemeOfUserIsStoredAndOnlyAcceptsColorSchemes();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest()
+        {
+            this.TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormats();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(SettingIsStoredAndReplacedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public override void SettingIsStoredAndReplacedTest()
+        {
+            this.SettingIsStoredAndReplaced();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(ProfilePictureOfUserIsStoredAndReplacedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void ProfilePictureOfUserIsStoredAndReplacedTest()
+        {
+            this.ProfilePictureOfUserIsStoredAndReplaced();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(UserCanNotDoAdministratorOnlyActionTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
         public override void UserCanNotDoAdministratorOnlyActionTest()

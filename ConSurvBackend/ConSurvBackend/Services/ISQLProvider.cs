@@ -21,17 +21,41 @@ namespace ConSurvBackend.Core.Services
         /// <summary>Returns the SQL script that retrieves a user by their id.</summary>
         string GetScriptGetUserById();
 
-        /// <summary>Returns the SQL script that retrieves the value of a setting of a single user.</summary>
-        string GetScriptGetUserSetting();
+        /// <summary>Returns the SQL script that retrieves the color-scheme of a single user.</summary>
+        string GetScriptGetThemeOfUser();
 
-        /// <summary>Returns the SQL script that inserts or updates the value of a setting of a single user.</summary>
-        string GetScriptSetUserSetting();
+        /// <summary>Returns the SQL script that inserts or updates the color-scheme of a single user.</summary>
+        string GetScriptSetThemeOfUser();
+
+        /// <summary>Returns the SQL script that retrieves the time-format of a single user.</summary>
+        string GetScriptGetTimeFormatOfUser();
+
+        /// <summary>Returns the SQL script that inserts or updates the time-format of a single user.</summary>
+        string GetScriptSetTimeFormatOfUser();
+
+        /// <summary>Returns the SQL script that retrieves the value of an installation-wide setting.</summary>
+        string GetScriptGetSetting();
+
+        /// <summary>Returns the SQL script that inserts or updates the value of an installation-wide setting.</summary>
+        string GetScriptSetSetting();
+
+        /// <summary>Returns the SQL script that retrieves the stored profile-picture of a single user.</summary>
+        string GetScriptGetProfilePictureOfUser();
+
+        /// <summary>Returns the SQL script that inserts or updates the stored profile-picture of a single user.</summary>
+        string GetScriptSetProfilePictureOfUser();
+
+        /// <summary>Returns the SQL script that sets the given name and the family name of the person a user belongs to.</summary>
+        string GetScriptSetNameOfPersonOfUser();
 
         /// <summary>Returns the SQL script that retrieves a role by its name.</summary>
         string GetScriptGetRoleByName();
 
         /// <summary>Returns the SQL script that retrieves a user by their username.</summary>
         string GetScriptGetUserByName();
+
+        /// <summary>Returns the SQL script that retrieves a user by the provider and the subject of an external login.</summary>
+        string GetScriptGetUserByExternalLogin();
 
         /// <summary>Returns the SQL script that inserts a new role record.</summary>
         string GetScriptInsertRole();

@@ -42,11 +42,30 @@ entity "Roles" {
   Name : varchar <<NOT NULL>>
 }
 
-entity "UserSettings" {
+entity "Settings" {
   * Key : varchar <<PK>>
-  * UserId : varchar <<PK>>
   --
   Value : longtext <<NOT NULL>>
+}
+
+entity "UserProfilePictures" {
+  * UserId : varchar <<PK>>
+  --
+  LastRetrievalMoment : datetime <<NOT NULL>>
+  MimeType : varchar
+  PictureAsBase64 : longtext
+}
+
+entity "UserSettingsTheme" {
+  * UserId : varchar <<PK>>
+  --
+  Theme : varchar <<NOT NULL>>
+}
+
+entity "UserSettingsTimeFormat" {
+  * UserId : varchar <<PK>>
+  --
+  TimeFormat : varchar <<NOT NULL>>
 }
 
 entity "User_Roles" {
@@ -58,6 +77,10 @@ entity "Users" {
   * Id : varchar <<PK>>
   --
   EMailAddress : varchar
+  ExternalLoginProvider : varchar
+  ExternalLoginSubject : varchar
+  FamilyName : varchar
+  GivenName : varchar
   Name : varchar <<NOT NULL>>
   PasswordHash : varchar
   RegistrationMoment : datetime <<NOT NULL>>
@@ -71,6 +94,8 @@ entity "Users" {
 "RefreshToken" }o--|| "Users" : UserId
 "Role_InheritedRoles" }o--|| "Roles" : InheritedRoleId
 "Role_InheritedRoles" }o--|| "Roles" : RoleId
+"UserProfilePictures" }o--|| "Users" : UserId
+"UserSettingsTimeFormat" }o--|| "Users" : UserId
 "User_Roles" }o--|| "Roles" : RoleId
 "User_Roles" }o--|| "Users" : UserId
 @enduml

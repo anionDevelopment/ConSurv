@@ -63,6 +63,41 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.Reset();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest()
+        {
+            this.NameOfPersonOfExternalUserIsStoredTrimmedAndLoaded();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest()
+        {
+            this.ThemeOfUserIsStoredAndOnlyAcceptsColorSchemes();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest()
+        {
+            this.TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormats();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(SettingIsStoredAndReplacedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public override void SettingIsStoredAndReplacedTest()
+        {
+            this.SettingIsStoredAndReplaced();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(ProfilePictureOfUserIsStoredAndReplacedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void ProfilePictureOfUserIsStoredAndReplacedTest()
+        {
+            this.ProfilePictureOfUserIsStoredAndReplaced();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(UserCanNotDoAdministratorOnlyActionTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
         public override void UserCanNotDoAdministratorOnlyActionTest()

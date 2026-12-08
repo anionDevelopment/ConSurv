@@ -1,7 +1,9 @@
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.RecordModes;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Database;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
 using GRYLibrary.Core.APIServer.Services.Logger;
@@ -314,6 +316,10 @@ namespace ConSurvBackend.Core.Services
                 command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("RegistrationMoment", user.RegistrationMoment));
                 command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("TOTPActivated", user.TOTP?.IsActicated, typeof(bool)));
                 command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("TOTPSecretKey", user.TOTP?.SecretKey, typeof(string)));
+                command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExternalLoginProvider", user.ExternalLoginProvider, typeof(string)));
+                command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExternalLoginSubject", user.ExternalLoginSubject, typeof(string)));
+                command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("GivenName", user.GivenName, typeof(string)));
+                command.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("FamilyName", user.FamilyName, typeof(string)));
                 command.ExecuteNonQuery();
             });
         }
@@ -332,12 +338,85 @@ namespace ConSurvBackend.Core.Services
 
         /// <inheritdoc />
         /// <inheritdoc />
-        public string? GetUserSetting(string userId, string key)
+        public string? GetThemeOfUser(string userId)
         {
-            return this.RunTransaction(nameof(GetUserSetting), true, (cmd) =>
+            return this.RunTransaction(nameof(GetThemeOfUser), true, (cmd) =>
             {
-                cmd.CommandText = this._SQLProvider.GetScriptGetUserSetting();
+                cmd.CommandText = this._SQLProvider.GetScriptGetThemeOfUser();
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                using DbDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    reader.Read();
+                    return reader.GetString(0);
+                }
+                else
+                {
+                    return null;
+                }
+            })[0];
+        }
+
+        /// <inheritdoc />
+        public void SetThemeOfUser(string userId, string theme)
+        {
+            this.RunTransaction(nameof(SetThemeOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetThemeOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Theme", theme));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public TimeFormat? GetTimeFormatOfUser(string userId)
+        {
+            string? timeFormat = this.GetNameOfTimeFormatOfUser(userId);
+            if (timeFormat == null)
+            {
+                return null;
+            }
+            return Enum.Parse<TimeFormat>(timeFormat);
+        }
+
+        private string? GetNameOfTimeFormatOfUser(string userId)
+        {
+            return this.RunTransaction(nameof(GetNameOfTimeFormatOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptGetTimeFormatOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                using DbDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    reader.Read();
+                    return reader.GetString(0);
+                }
+                else
+                {
+                    return null;
+                }
+            })[0];
+        }
+
+        /// <inheritdoc />
+        public void SetTimeFormatOfUser(string userId, TimeFormat timeFormat)
+        {
+            this.RunTransaction(nameof(SetTimeFormatOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetTimeFormatOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("TimeFormat", timeFormat.ToString()));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public string? GetSetting(string key)
+        {
+            return this.RunTransaction(nameof(GetSetting), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptGetSetting();
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Key", key));
                 using DbDataReader reader = cmd.ExecuteReader();
                 if (reader.HasRows)
@@ -353,14 +432,49 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public void SetUserSetting(string userId, string key, string value)
+        public void SetSetting(string key, string value)
         {
-            this.RunTransaction(nameof(SetUserSetting), true, (cmd) =>
+            this.RunTransaction(nameof(SetSetting), true, (cmd) =>
             {
-                cmd.CommandText = this._SQLProvider.GetScriptSetUserSetting();
-                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.CommandText = this._SQLProvider.GetScriptSetSetting();
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Key", key));
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Value", value));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public ProfilePicture? GetProfilePictureOfUser(string userId)
+        {
+            return this.RunTransaction<ProfilePicture>(nameof(GetProfilePictureOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptGetProfilePictureOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                using DbDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    reader.Read();
+                    //the moment is stored in utc (see SetProfilePictureOfUser).
+                    DateTimeOffset lastRetrievalMoment = new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(2), DateTimeKind.Utc));
+                    return new ProfilePicture(userId, DBUtilities.GetNullableValue<string>(reader, 0), DBUtilities.GetNullableValue<string>(reader, 1), lastRetrievalMoment);
+                }
+                else
+                {
+                    return null;
+                }
+            })[0];
+        }
+
+        /// <inheritdoc />
+        public void SetProfilePictureOfUser(ProfilePicture profilePicture)
+        {
+            this.RunTransaction(nameof(SetProfilePictureOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetProfilePictureOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", profilePicture.UserId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("PictureAsBase64", profilePicture.PictureAsBase64, typeof(string)));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("MimeType", profilePicture.MimeType, typeof(string)));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("LastRetrievalMoment", profilePicture.LastRetrievalMoment.ToUniversalTime()));
                 cmd.ExecuteNonQuery();
             });
         }
@@ -378,11 +492,15 @@ namespace ConSurvBackend.Core.Services
                     User user = new User();
                     user.Id = userId;
                     user.Name = reader.GetString(1);
-                    user.PasswordHash = reader.GetString(2);
+                    user.PasswordHash = DBUtilities.GetNullableValue<string>(reader, 2);//null when the user uses an external authentication-provider
                     user.EMailAddress = DBUtilities.GetNullableValue<string>(reader, 3);
                     user.UserIsActivated = reader.GetBoolean(4);
                     user.UserIsLocked = reader.GetBoolean(5);
                     user.RegistrationMoment = reader.GetDateTime(6);
+                    user.ExternalLoginProvider = DBUtilities.GetNullableValue<string>(reader, 9);
+                    user.ExternalLoginSubject = DBUtilities.GetNullableValue<string>(reader, 10);
+                    user.GivenName = DBUtilities.GetNullableValue<string>(reader, 11);
+                    user.FamilyName = DBUtilities.GetNullableValue<string>(reader, 12);
                     return user;
                 }
                 else
@@ -473,11 +591,15 @@ namespace ConSurvBackend.Core.Services
                     User user = new User();
                     user.Id = reader.GetString(0);
                     user.Name = reader.GetString(1);
-                    user.PasswordHash = reader.GetString(2);
+                    user.PasswordHash = DBUtilities.GetNullableValue<string>(reader, 2);//null when the user uses an external authentication-provider
                     user.EMailAddress = DBUtilities.GetNullableValue<string>(reader, 3);
                     user.UserIsActivated = reader.GetBoolean(4);
                     user.UserIsLocked = reader.GetBoolean(5);
                     user.RegistrationMoment = reader.GetDateTime(6);
+                    user.ExternalLoginProvider = DBUtilities.GetNullableValue<string>(reader, 9);
+                    user.ExternalLoginSubject = DBUtilities.GetNullableValue<string>(reader, 10);
+                    user.GivenName = DBUtilities.GetNullableValue<string>(reader, 11);
+                    user.FamilyName = DBUtilities.GetNullableValue<string>(reader, 12);
                     return user;
                 }
                 else
@@ -489,6 +611,62 @@ namespace ConSurvBackend.Core.Services
             this.EnrichWithAccessToken(result);
             this.EnrichWithTOTPToken(result);
             return result;
+        }
+
+        /// <inheritdoc />
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName)
+        {
+            this.RunTransaction(nameof(SetNameOfPersonOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetNameOfPersonOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("GivenName", givenName, typeof(string)));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("FamilyName", familyName, typeof(string)));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public User? GetUserByExternalLogin(string providerId, string subject)
+        {
+            User? result = this.RunTransaction(nameof(GetUserByExternalLogin), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptGetUserByExternalLogin();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExternalLoginProvider", providerId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExternalLoginSubject", subject));
+                using DbDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    reader.Read();
+                    User user = new User();
+                    user.Id = reader.GetString(0);
+                    user.Name = reader.GetString(1);
+                    user.PasswordHash = DBUtilities.GetNullableValue<string>(reader, 2);
+                    user.EMailAddress = DBUtilities.GetNullableValue<string>(reader, 3);
+                    user.UserIsActivated = reader.GetBoolean(4);
+                    user.UserIsLocked = reader.GetBoolean(5);
+                    user.RegistrationMoment = reader.GetDateTime(6);
+                    user.ExternalLoginProvider = DBUtilities.GetNullableValue<string>(reader, 9);
+                    user.ExternalLoginSubject = DBUtilities.GetNullableValue<string>(reader, 10);
+                    user.GivenName = DBUtilities.GetNullableValue<string>(reader, 11);
+                    user.FamilyName = DBUtilities.GetNullableValue<string>(reader, 12);
+                    return user;
+                }
+                return null;
+            })[0];
+            if (result != null)
+            {
+                this.EnrichWithRoles(result);
+                this.EnrichWithAccessToken(result);
+                this.EnrichWithTOTPToken(result);
+            }
+            return result;
+        }
+
+        /// <inheritdoc />
+        public bool UserWithExternalLoginExists(string providerId, string subject)
+        {
+            return this.GetUserByExternalLogin(providerId, subject) != null;
         }
 
         public void RemoveUser(string userId)

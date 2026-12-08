@@ -2,7 +2,7 @@ services:
   consurv:
     container_name: consurv
     env_file: Variables.env
-    image: consurv:3.0.40
+    image: consurv:3.0.41
     ports:
     - "443:443"
     volumes:
@@ -10,6 +10,19 @@ services:
     - ./Volumes/consurv/Configuration:/Workspace/Configuration
     - ./Volumes/consurv/Logs:/Workspace/Logs
     depends_on:
+    - consurv_database
+  consurv_worker:
+    container_name: consurv_worker
+    env_file: Variables.env
+    image: consurvworker:3.0.41
+    ports:
+    - "8443:443"
+    volumes:
+    - ./Volumes/consurv_worker/Data:/Workspace/Data
+    - ./Volumes/consurv_worker/Configuration:/Workspace/Configuration
+    - ./Volumes/consurv_worker/Logs:/Workspace/Logs
+    depends_on:
+    - consurv
     - consurv_database
   consurv_database:
     container_name: consurv_database

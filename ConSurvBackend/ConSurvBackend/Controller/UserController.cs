@@ -13,6 +13,7 @@ using GRYLibrary.Core.Logging.GeneralPurposeLogger;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Net;
 using IAuthenticationService = GRYLibrary.Core.APIServer.Services.Interfaces.IAuthenticationService;
 
 namespace ConSurvBackend.Core.Controller
@@ -65,6 +66,34 @@ namespace ConSurvBackend.Core.Controller
         }
 
         /// <summary>
+        /// Returns the preferences which the currently authenticated user chose for themselves.
+        /// </summary>
+        /// <returns>200 OK with a <see cref="UserPreferencesDTO"/>. A user who did not choose a time-format gets "Iso8601".</returns>
+        [Authenticate]
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UserPreferencesDTO))]
+        [Route(nameof(GetUserPreferences))]
+        public IActionResult GetUserPreferences()
+        {
+            return this.Ok(new UserPreferencesDTO(this._BusinessLogicService.GetTimeFormatOfUser(this.GetUser().Id).ToString()));
+        }
+
+        /// <summary>
+        /// Sets the preferences of the currently authenticated user.
+        /// </summary>
+        /// <param name="preferences">The preferences to store. The time-format is "Iso8601", "American" or "European".</param>
+        /// <returns>200 OK if the preferences were stored.</returns>
+        [Authenticate]
+        [HttpPut]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [Route(nameof(SetUserPreferences))]
+        public IActionResult SetUserPreferences([FromBody] UserPreferencesDTO preferences)
+        {
+            this._BusinessLogicService.SetTimeFormatOfUser(this.GetUser().Id, preferences.TimeFormat);
+            return this.Ok();
+        }
+
+        /// <summary>
         /// Authenticates a user with the supplied credentials and returns a new access token on success.
         /// </summary>
         /// <param name="user">The username, provided via the <c>x-user</c> HTTP header.</param>
@@ -77,6 +106,8 @@ namespace ConSurvBackend.Core.Controller
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AccessToken))]
         [Route(nameof(Login))]
+        [PreventRequestBodyLog]
+        [PreventResponseBodyLog]
         public IActionResult Login([FromHeader(Name = "x-user")] string? user, [FromHeader(Name = "x-password")] string? password)
         {
             try
@@ -89,7 +120,7 @@ namespace ConSurvBackend.Core.Controller
                 {
                     return this.BadRequest("password not given");
                 }
-                return this.Ok(this._AuthenticationService.Login(user, password));
+                return this.Ok(this._AuthenticationService.Login(user, password, (IPAddress?)this.HttpContext.Items["ClientIPAddress"]));
             }
             catch (Exception e)
             {
@@ -112,7 +143,7 @@ namespace ConSurvBackend.Core.Controller
         [Route(nameof(CreateUser))]
         public IActionResult CreateUser([FromHeader] string user, [FromHeader] string password)
         {
-            User typedUser = GRYLibrary.Core.APIServer.CommonDBTypes.User.CreateNewUser(user, this._AuthenticationService.Hash(password), this._TimeService);
+            Model.BusinessTypes.User typedUser = Model.BusinessTypes.User.Create(user, this._AuthenticationService.Hash(password), this._TimeService);
             this._AuthenticationService.AddUser(typedUser);
             this._AuthenticationService.EnsureUserHasRole(typedUser.Id, this._AuthenticationService.GetRoleByName(CodeUnitSpecificConstants.RolenameAdmins).Id);
             return this.Ok();
@@ -180,7 +211,7 @@ namespace ConSurvBackend.Core.Controller
         [Route(nameof(GetUserInformation))]
         public IActionResult GetUserInformation()
         {
-            return this.Ok(Utilities.GetUserInformation(this.GetUser()));
+            return this.Ok(Utilities.GetUserInformation(this._BusinessLogicService.GetUser(this.GetUser().Id)));
         }
 
         //TODO there must be functions for an admin to grant the read-right (=>role: user) or the update-right (=>role: moderator) to certain cameras only.

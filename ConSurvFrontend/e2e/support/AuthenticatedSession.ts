@@ -44,6 +44,10 @@ export async function simulateLoggedInUser(page: Page, colorScheme: ColorScheme 
     await respondWith(page, '**/API/v3/UserController/TokenIsValid*', true);
     await respondWith(page, '**/API/v3/UserController/GetUserInformation*', informationAboutTheSimulatedUser);
     await respondWith(page, '**/API/v3/UserController/GetTheme*', { value: colorScheme });
+    /* The simulated user did not change the preferences, so timestamps are shown as ISO 8601. */
+    await respondWith(page, '**/API/v3/UserController/GetUserPreferences*', { timeFormat: 'Iso8601' });
+    /* No profile-picture is available for the simulated user, so the pictogram is shown. */
+    await respondWith(page, '**/API/v3/ProfilePictureController/GetProfilePicture*', { pictureAsBase64: null, mimeType: null });
 }
 
 /* The color-schemes which the application supports. (See the color-scheme-toggle-button.) */

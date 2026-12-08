@@ -50,11 +50,11 @@ namespace ConSurvBackend.Core.Misc
         /// </summary>
         /// <param name="user">The user entity to map.</param>
         /// <returns>A <see cref="UserInformationDTO"/> populated with the user's id, name, and role flags.</returns>
-        internal static UserInformationDTO GetUserInformation(User user)
+        internal static UserInformationDTO GetUserInformation(Model.BusinessTypes.User user)
         {
             bool isAdmin = user.GetAllRoles().Where(r => r.Name == CodeUnitSpecificConstants.RolenameAdmins).Any();
             bool isModerator = user.GetAllRoles().Where(r => r.Name == CodeUnitSpecificConstants.RolenameModerators).Any();
-            return new UserInformationDTO(user.Id, user.Name, isAdmin, isModerator);
+            return new UserInformationDTO(user.Id, user.Name, user.GivenName, user.FamilyName, isAdmin, isModerator);
         }
 
         /// <summary>

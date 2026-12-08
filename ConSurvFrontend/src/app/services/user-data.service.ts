@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { UserInformationDTO, UserService } from '../generated/con-surv-backend';
 import { StorageService } from './storage.service';
 import { Observable, first, map, mergeMap, of, switchMap, tap } from 'rxjs';
+import { NamesOfUser } from '../modules/user-area/user-display-name/user-display-name';
 
 @Injectable({
   providedIn: 'root'
@@ -20,6 +21,8 @@ export class UserDataService {
   unloadUserData() {
     this.loaded = false;//otherwise the user-data of the next login would never be loaded
     this.storageService.setUserName(null);
+    this.storageService.setUserGivenName(null);
+    this.storageService.setUserFamilyName(null);
     this.storageService.setUserId(null);
     this.storageService.setAccessToken(null);
     this.storageService.setUserIsAdmin(false);
@@ -36,6 +39,17 @@ export class UserDataService {
   getUserName(): Observable<string> {
     return this.ensureLoaded().pipe(map(() => {
       return this.storageService.getUserName();
+    }));
+  }
+
+  /** Returns the names of the logged-in user which its display-name is built from. */
+  getNamesOfUser(): Observable<NamesOfUser> {
+    return this.ensureLoaded().pipe(map(() => {
+      return {
+        name: this.storageService.getUserName(),
+        givenName: this.storageService.getUserGivenName(),
+        familyName: this.storageService.getUserFamilyName(),
+      };
     }));
   }
 
@@ -76,6 +90,8 @@ export class UserDataService {
       pipe = this.userService.aPIV3UserControllerGetUserInformationGet(this.storageService.getAccessToken()).pipe(
         tap((value: UserInformationDTO) => {
           this.storageService.setUserName(value.name);
+          this.storageService.setUserGivenName(value.givenName);
+          this.storageService.setUserFamilyName(value.familyName);
           this.storageService.setUserId(value.id);
           this.storageService.setUserIsAdmin(value.isAdmin);
           this.storageService.setUserIsModerator(value.isModerator);

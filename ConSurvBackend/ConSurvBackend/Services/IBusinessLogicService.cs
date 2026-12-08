@@ -1,11 +1,14 @@
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Model.RecordStates;
 using ConSurvBackend.Core.Model.SpecialFunctions.ONVIF.Commands;
 using GRYLibrary.Core.APIServer.CommonAuthenticationTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using System;
 using System.Collections.Generic;
+using System.Net;
 
 namespace ConSurvBackend.Core.Services
 {
@@ -20,6 +23,16 @@ namespace ConSurvBackend.Core.Services
         /// <param name="userId">The id of the user.</param>
         /// <param name="theme">"system", "light" or "dark".</param>
         public void SetThemeOfUser(string userId, string theme);
+
+        /// <summary>Returns the format in which the given user wants timestamps to be shown.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The chosen time-format. A user who did not choose one gets <see cref="TimeFormat.Iso8601"/>.</returns>
+        public TimeFormat GetTimeFormatOfUser(string userId);
+
+        /// <summary>Sets the format in which the given user wants timestamps to be shown.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="timeFormat">The name of a value of <see cref="TimeFormat"/>: "Iso8601", "American" or "European".</param>
+        public void SetTimeFormatOfUser(string userId, string timeFormat);
 
         /// <summary>
         /// Creates a new camera with the given name and stream URL.
@@ -72,10 +85,16 @@ namespace ConSurvBackend.Core.Services
         public Camera GetCameraById(string cameraId);
 
         /// <summary>
-        /// Returns the fraction of all registered cameras that are currently available.
+        /// Returns the amount of defined cameras which currently provide a stream.
         /// </summary>
-        /// <returns>A value between 0.0 and 1.0, where 1.0 means all cameras are available. Returns 0 if no cameras are registered.</returns>
-        public double GetRateOfAvailableCameras();
+        /// <returns>The amount of defined cameras whose runtime-state is <see cref="Model.Internals.Available"/>.</returns>
+        public int GetAmountOfStreamingCameras();
+
+        /// <summary>
+        /// Returns the disk-space which is used by the recordings of all cameras.
+        /// </summary>
+        /// <returns>The sum of the sizes of all files in the recordings-folders of all cameras in bytes.</returns>
+        public long GetSizeOfAllRecordingsInBytes();
 
         /// <summary>
         /// Registers a new user with the given credentials.
@@ -86,11 +105,38 @@ namespace ConSurvBackend.Core.Services
         public string Register(string username, string password);
 
         /// <summary>
+        /// Creates the account of a user who logged in through an external login-provider for the first time.
+        /// The same rules as for <see cref="Register"/> apply to the username.
+        /// </summary>
+        /// <param name="username">The desired username.</param>
+        /// <param name="providerId">The id of the configured external login-provider the user belongs to.</param>
+        /// <param name="subject">The identifier of the user at the external login-provider.</param>
+        /// <param name="emailAddress">The email-address of the user, if the external login-provider provided one.</param>
+        /// <returns>The newly created user.</returns>
+        public Model.BusinessTypes.User RegisterExternalUser(string username, string providerId, string subject, string? emailAddress);
+
+        /// <summary>
+        /// Stores the given name and the family name of the person the given user belongs to.
+        /// A name without a printable character is treated as not given.
+        /// </summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="givenName">The given name.</param>
+        /// <param name="familyName">The family name.</param>
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName);
+
+        /// <summary>
         /// Checks whether a user with the given username already exists.
         /// </summary>
         /// <param name="username">The username to check.</param>
         /// <returns><c>true</c> if a user with that name exists; otherwise <c>false</c>.</returns>
         public bool UserWithNameExists(string username);
+
+        /// <summary>
+        /// Checks whether the given user is an administrator.
+        /// </summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns><c>true</c> if the user has the role of the administrators; otherwise <c>false</c>.</returns>
+        public bool UserIsAdministrator(string userId);
 
         /// <summary>
         /// Returns all cameras registered in the system.
@@ -124,9 +170,10 @@ namespace ConSurvBackend.Core.Services
         /// </summary>
         /// <param name="name">The username.</param>
         /// <param name="v">The plain-text password.</param>
+        /// <param name="clientIPAddress">The IP address of the client which performs the login, or null if unknown.</param>
         /// <returns>A valid <see cref="AccessToken"/> for the authenticated user.</returns>
         /// <exception cref="GRYLibrary.Core.Exceptions.InvalidCredentialsException">Thrown when the credentials are invalid.</exception>
-        public AccessToken Login(string name, string v);
+        public AccessToken Login(string name, string v, IPAddress? clientIPAddress);
 
         /// <summary>
         /// Retrieves a user by their id.

@@ -51,6 +51,7 @@ describe('CameraComponent', () => {
           provide: UserDataService,
           useValue: {
             getUserName: () => of("username"),
+            getNamesOfUser: () => of({ name: "username" }),
             getUserId: () => of("1"),
             userIsAdmin: () => of(true),
           }

@@ -1,5 +1,7 @@
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using GRYLibrary.Core.APIServer.CommonDBTypes;
+using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services;
 using GRYLibrary.Core.APIServer.Services.Trans;
 using System.Collections.Generic;
@@ -13,17 +15,44 @@ namespace ConSurvBackend.Core.Services
         /// </summary>
         public void Reset();
 
-        /// <summary>Returns the value of the setting with the given key which belongs to the given user, or <see langword="null"/> if the user did not set it.</summary>
-        /// <param name="userId">The id of the user the setting belongs to.</param>
-        /// <param name="key">The key of the setting.</param>
-        /// <returns>The stored value, or <see langword="null"/> if the user has no value for the key.</returns>
-        public string? GetUserSetting(string userId, string key);
+        /// <summary>Returns the color-scheme which the given user chose, or <see langword="null"/> if the user did not choose one.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The stored color-scheme, or <see langword="null"/> if the user has none.</returns>
+        public string? GetThemeOfUser(string userId);
 
-        /// <summary>Stores (inserts or updates) the value of the setting with the given key for the given user.</summary>
-        /// <param name="userId">The id of the user the setting belongs to.</param>
+        /// <summary>Stores (inserts or updates) the color-scheme of the given user.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="theme">The color-scheme to store. Only "system", "light" and "dark" can be stored.</param>
+        public void SetThemeOfUser(string userId, string theme);
+
+        /// <summary>Returns the format in which the given user wants timestamps to be shown, or <see langword="null"/> if the user did not choose one.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The stored time-format, or <see langword="null"/> if the user has none.</returns>
+        public TimeFormat? GetTimeFormatOfUser(string userId);
+
+        /// <summary>Stores (inserts or updates) the format in which the given user wants timestamps to be shown.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="timeFormat">The time-format to store.</param>
+        public void SetTimeFormatOfUser(string userId, TimeFormat timeFormat);
+
+        /// <summary>Returns the value of the setting with the given key, or <see langword="null"/> if the setting is not set.</summary>
+        /// <param name="key">The key of the setting.</param>
+        /// <returns>The stored value, or <see langword="null"/> if no value is stored for the key.</returns>
+        public string? GetSetting(string key);
+
+        /// <summary>Stores (inserts or updates) the value of the setting with the given key.</summary>
         /// <param name="key">The key of the setting.</param>
         /// <param name="value">The value to store.</param>
-        public void SetUserSetting(string userId, string key, string value);
+        public void SetSetting(string key, string value);
+
+        /// <summary>Returns the stored profile-picture of the given user, or <see langword="null"/> if the profile-picture-provider was never asked for it.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The stored entry (which may state that the provider had no picture), or <see langword="null"/> if there is none.</returns>
+        public ProfilePicture? GetProfilePictureOfUser(string userId);
+
+        /// <summary>Stores (inserts or updates) the profile-picture of a user.</summary>
+        /// <param name="profilePicture">The entry to store.</param>
+        public void SetProfilePictureOfUser(ProfilePicture profilePicture);
 
         /// <summary>
         /// Persists a new camera in the store.
@@ -59,6 +88,18 @@ namespace ConSurvBackend.Core.Services
         /// <param name="id">The id to check.</param>
         /// <returns><c>true</c> if the id belongs to a camera; otherwise <c>false</c>.</returns>
         public bool IsCamera(string id);
+
+        /// <summary>
+        /// Returns the user that is linked to the given external OIDC provider and subject.
+        /// Returns <see langword="null"/> if no such user exists.
+        /// </summary>
+        public User? GetUserByExternalLogin(string providerId, string subject);
+
+        /// <summary>Stores the given name and the family name of the person the given user belongs to. A value which is <see langword="null"/> removes the stored one.</summary>
+        public void SetNameOfPersonOfUser(string userId, string? givenName, string? familyName);
+
+        /// <summary>Returns whether a user with the given external login exists.</summary>
+        public bool UserWithExternalLoginExists(string providerId, string subject);
 
     }
 }

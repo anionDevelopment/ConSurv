@@ -1,9 +1,12 @@
 import { NgxCultureSelectorComponent } from '@aniondev/ngx-culture-selector';
+import { ProfilePictureComponent } from './profile-picture/profile-picture.component';
 import { NgxDarkmodeToggleButtonComponent } from '@aniondev/ngx-darkmode-toggle-button';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CameraComponent } from './camera/camera.component';
+import { TimestampComponent } from './timestamp/timestamp.component';
 import { UserDashboardComponent } from './user-dashboard/user-dashboard.component';
+import { UserDisplayNameComponent } from './user-display-name/user-display-name.component';
 import { UserSettingsComponent } from './user-settings/user-settings.component';
 import { CamerasListComponent } from './cameras-list/cameras-list.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -30,13 +33,16 @@ import { CameraPreviewComponent } from './camera-preview/camera-preview.componen
 
 @NgModule({
   declarations: [
+    TimestampComponent,
     CameraComponent,
     CamerasListComponent,
     CameraPreviewComponent,
     EditCameraDialogComponent,
     UserIconComponent,
+    ProfilePictureComponent,
     UserAreaContainerComponent,
     UserDashboardComponent,
+    UserDisplayNameComponent,
     UserSettingsComponent,
     RecordModeIndicatorComponent,
     RecordStateIndicatorComponent,

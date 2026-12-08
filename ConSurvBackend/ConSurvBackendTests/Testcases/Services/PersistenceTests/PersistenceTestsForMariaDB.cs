@@ -62,6 +62,41 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.Reset();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void NameOfPersonOfExternalUserIsStoredTrimmedAndLoadedTest()
+        {
+            this.NameOfPersonOfExternalUserIsStoredTrimmedAndLoaded();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void ThemeOfUserIsStoredAndOnlyAcceptsColorSchemesTest()
+        {
+            this.ThemeOfUserIsStoredAndOnlyAcceptsColorSchemes();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormatsTest()
+        {
+            this.TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormats();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(SettingIsStoredAndReplacedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public override void SettingIsStoredAndReplacedTest()
+        {
+            this.SettingIsStoredAndReplaced();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(ProfilePictureOfUserIsStoredAndReplacedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void ProfilePictureOfUserIsStoredAndReplacedTest()
+        {
+            this.ProfilePictureOfUserIsStoredAndReplaced();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(UserCanNotDoAdministratorOnlyActionTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
         public override void UserCanNotDoAdministratorOnlyActionTest()
