@@ -145,6 +145,26 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("SetProfilePictureOfUser");
         }
 
+        public string GetScriptAddUserAccessToken()
+        {
+            return this.LoadSQLScript("AddUserAccessToken");
+        }
+
+        public string GetScriptGetUserAccessTokensOfUser()
+        {
+            return this.LoadSQLScript("GetUserAccessTokensOfUser");
+        }
+
+        public string GetScriptGetUserAccessTokenByValueHash()
+        {
+            return this.LoadSQLScript("GetUserAccessTokenByValueHash");
+        }
+
+        public string GetScriptDeleteUserAccessToken()
+        {
+            return this.LoadSQLScript("DeleteUserAccessToken");
+        }
+
         public string GetScriptSetNameOfPersonOfUser()
         {
             return this.LoadSQLScript("SetNameOfPersonOfUser");

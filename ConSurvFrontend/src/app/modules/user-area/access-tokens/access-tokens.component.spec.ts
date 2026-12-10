@@ -1,0 +1,104 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { of } from 'rxjs';
+import type { Mock } from 'vitest';
+import { UserAccessTokenDTO, UserService } from '../../../generated/con-surv-backend';
+import { StorageService } from '../../../services/storage.service';
+import { UserPreferencesService, defaultUserPreferences } from '../../../services/user-preferences.service';
+import { TimestampComponent } from '../timestamp/timestamp.component';
+import { AccessTokensComponent, toExpiredMoment } from './access-tokens.component';
+
+describe('AccessTokensComponent', () => {
+  let component: AccessTokensComponent;
+  let fixture: ComponentFixture<AccessTokensComponent>;
+  let userService: {
+    aPIV3UserControllerGetAccessTokensGet: Mock,
+    aPIV3UserControllerGenerateAccessTokenPost: Mock,
+    aPIV3UserControllerDeleteAccessTokenAccessTokenIdDelete: Mock,
+  };
+  const existingAccessTokens: UserAccessTokenDTO[] = [
+    { id: 'id1', name: 'Phone', expiredMoment: '2027-01-01T00:00:00+00:00' },
+    { id: 'id2', name: null, expiredMoment: null },
+  ];
+
+  beforeEach(async () => {
+    userService = {
+      aPIV3UserControllerGetAccessTokensGet: vi.fn().mockReturnValue(of(existingAccessTokens)),
+      aPIV3UserControllerGenerateAccessTokenPost: vi.fn().mockReturnValue(of({ token: { id: 'id3', name: 'Tablet', expiredMoment: null }, value: 'consurv_0123' })),
+      aPIV3UserControllerDeleteAccessTokenAccessTokenIdDelete: vi.fn().mockReturnValue(of(void 0)),
+    };
+    await TestBed.configureTestingModule({
+      imports: [CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatTableModule, MatTooltipModule],
+      declarations: [AccessTokensComponent, TimestampComponent],
+      providers: [
+        { provide: UserService, useValue: userService },
+        { provide: StorageService, useValue: { getAccessToken: () => 'at1' } },
+        { provide: UserPreferencesService, useValue: { getPreferences: () => of(defaultUserPreferences) } },
+      ]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AccessTokensComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should show the access-tokens of the user', () => {
+    expect(component.accessTokens).toEqual(existingAccessTokens);
+    expect(userService.aPIV3UserControllerGetAccessTokensGet).toHaveBeenCalledExactlyOnceWith('at1');
+  });
+
+  it('should generate an access-token and show its value', () => {
+    // arrange
+    component.name = '  Tablet  ';
+    component.validUntil = '';
+
+    // act
+    component.generateAccessToken();
+
+    // assert
+    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: 'Tablet', expiredMoment: null });
+    expect(component.generatedAccessToken?.value).toBe('consurv_0123');
+    expect(component.accessTokens.map(accessToken => accessToken.id)).toEqual(['id1', 'id2', 'id3']);
+    expect(component.name).toBe('');
+  });
+
+  it('should generate an access-token without a name if the name is empty', () => {
+    component.name = ' ';
+
+    component.generateAccessToken();
+
+    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: null, expiredMoment: null });
+  });
+
+  it('should delete an access-token', () => {
+    component.deleteAccessToken(existingAccessTokens[0]);
+
+    expect(userService.aPIV3UserControllerDeleteAccessTokenAccessTokenIdDelete).toHaveBeenCalledExactlyOnceWith('id1', 'at1');
+    expect(component.accessTokens.map(accessToken => accessToken.id)).toEqual(['id2']);
+  });
+
+  it('should not show the value of a generated access-token anymore after it was deleted', () => {
+    component.generateAccessToken();
+
+    component.deleteAccessToken({ id: 'id3' });
+
+    expect(component.generatedAccessToken).toBeNull();
+  });
+});
+
+describe('toExpiredMoment', () => {
+  it('should return null without a day', () => {
+    expect(toExpiredMoment('')).toBeNull();
+  });
+
+  it('should return the beginning of the following day in the time-zone of the user, so that the given day is included', () => {
+    expect(toExpiredMoment('2026-12-31')).toBe(new Date(2027, 0, 1).toISOString());
+  });
+});

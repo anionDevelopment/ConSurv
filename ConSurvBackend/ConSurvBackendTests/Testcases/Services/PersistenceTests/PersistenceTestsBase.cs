@@ -272,6 +272,73 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             }
         }
 
+        public abstract void UserAccessTokensAreGeneratedCheckedAndDeletedTest();
+        public void UserAccessTokensAreGeneratedCheckedAndDeleted()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                ServicesForTests.CreateServices(persistenceD.Persistence, new TimeService(), true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _);
+                initializationService.Initialize(new CommandlineParameter());
+                string userId = businessLogicService.Register($"user-{Guid.NewGuid()}", "password");
+                string otherUserId = businessLogicService.Register($"user-{Guid.NewGuid()}", "password");
+                DateTimeOffset expiredMoment = new DateTimeOffset(2999, 1, 2, 3, 4, 5, TimeSpan.Zero);
+                Assert.AreEqual(0, businessLogicService.GetUserAccessTokensOfUser(userId).Count);
+
+                //act
+                GeneratedUserAccessToken namedToken = businessLogicService.GenerateUserAccessToken(userId, "  ConSurvViewer on my phone  ", expiredMoment);
+                GeneratedUserAccessToken unnamedToken = businessLogicService.GenerateUserAccessToken(userId, " ", null);
+                GeneratedUserAccessToken tokenOfOtherUser = businessLogicService.GenerateUserAccessToken(otherUserId, null, null);
+
+                //assert: the value has the prefix and only its hash is stored.
+                Assert.IsTrue(namedToken.Value.StartsWith(CodeUnitSpecificConstants.UserAccessTokenPrefix + "_", StringComparison.Ordinal));
+                Assert.AreEqual(CodeUnitSpecificConstants.UserAccessTokenPrefix.Length + 1 + CodeUnitSpecificConstants.UserAccessTokenAmountOfRandomCharacters, namedToken.Value.Length);
+                Assert.AreNotEqual(namedToken.Value, unnamedToken.Value);
+                Assert.AreNotEqual(namedToken.Value, namedToken.Token.ValueHash);
+                Assert.AreEqual(64, namedToken.Token.ValueHash.Length);
+
+                //assert: a user only gets the own tokens, with a trimmed name and an empty name as no name.
+                IList<UserAccessToken> tokens = businessLogicService.GetUserAccessTokensOfUser(userId);
+                Assert.AreEqual(2, tokens.Count);
+                UserAccessToken storedNamedToken = tokens.Single(token => token.Id == namedToken.Token.Id);
+                Assert.AreEqual("ConSurvViewer on my phone", storedNamedToken.Name);
+                Assert.AreEqual(expiredMoment, storedNamedToken.ExpiredMoment);
+                Assert.AreEqual(namedToken.Token.ValueHash, storedNamedToken.ValueHash);
+                UserAccessToken storedUnnamedToken = tokens.Single(token => token.Id == unnamedToken.Token.Id);
+                Assert.IsNull(storedUnnamedToken.Name);
+                Assert.IsNull(storedUnnamedToken.ExpiredMoment);
+
+                //assert: a token is found by its value, but not by its hash, by its id or by a changed value.
+                Assert.AreEqual(userId, businessLogicService.GetUsableUserAccessToken(namedToken.Value)!.UserId);
+                Assert.AreEqual(otherUserId, businessLogicService.GetUsableUserAccessToken(tokenOfOtherUser.Value)!.UserId);
+                Assert.IsNull(businessLogicService.GetUsableUserAccessToken(namedToken.Token.ValueHash));
+                Assert.IsNull(businessLogicService.GetUsableUserAccessToken(namedToken.Token.Id));
+                Assert.IsNull(businessLogicService.GetUsableUserAccessToken(namedToken.Value + "0"));
+
+                //assert: an expiration-moment in the past and a too long name are refused.
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GenerateUserAccessToken(userId, null, DateTimeOffset.UtcNow.AddMinutes(-1)));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GenerateUserAccessToken(userId, new string('a', CodeUnitSpecificConstants.UserAccessTokenMaximalNameLength + 1), null));
+
+                //assert: an expired token is rejected but kept.
+                string expiredValue = CodeUnitSpecificConstants.UserAccessTokenPrefix + "_expiredtokenvalue";
+                UserAccessToken expiredToken = new UserAccessToken($"expired-{Guid.NewGuid()}", userId, "expired", GRYLibrary.Core.Misc.Utilities.ByteArrayToHexString(new GRYLibrary.Core.Crypto.SHA256().Hash(GRYLibrary.Core.Misc.Utilities.StringToByteArray(expiredValue))), DateTimeOffset.UtcNow.AddMinutes(-1));
+                persistenceD.Persistence.AddUserAccessToken(expiredToken);
+                Assert.IsNull(businessLogicService.GetUsableUserAccessToken(expiredValue));
+                Assert.AreEqual(3, businessLogicService.GetUserAccessTokensOfUser(userId).Count);
+
+                //act & assert: a user can not delete the token of another user.
+                Assert.ThrowsExactly<KeyNotFoundException>(() => businessLogicService.DeleteUserAccessToken(userId, tokenOfOtherUser.Token.Id));
+                Assert.IsNotNull(businessLogicService.GetUsableUserAccessToken(tokenOfOtherUser.Value));
+
+                //act & assert: a deleted token is rejected.
+                businessLogicService.DeleteUserAccessToken(userId, namedToken.Token.Id);
+                Assert.IsNull(businessLogicService.GetUsableUserAccessToken(namedToken.Value));
+                Assert.AreEqual(2, businessLogicService.GetUserAccessTokensOfUser(userId).Count);
+                Assert.ThrowsExactly<KeyNotFoundException>(() => businessLogicService.DeleteUserAccessToken(userId, namedToken.Token.Id));
+            }
+        }
+
         public abstract void UserCanNotDoAdministratorOnlyActionTest();
         public void UserCanNotDoAdministratorOnlyAction()
         {

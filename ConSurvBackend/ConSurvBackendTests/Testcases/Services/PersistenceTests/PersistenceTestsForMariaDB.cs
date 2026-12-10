@@ -90,6 +90,13 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.SettingIsStoredAndReplaced();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(UserAccessTokensAreGeneratedCheckedAndDeletedTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void UserAccessTokensAreGeneratedCheckedAndDeletedTest()
+        {
+            this.UserAccessTokensAreGeneratedCheckedAndDeleted();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(ProfilePictureOfUserIsStoredAndReplacedTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
         public override void ProfilePictureOfUserIsStoredAndReplacedTest()

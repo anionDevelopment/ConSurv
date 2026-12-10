@@ -14,6 +14,29 @@ namespace ConSurvBackend.Core.Services
 {
     public interface IBusinessLogicService
     {
+        /// <summary>Generates a new access-token for the given user. Only the hash of its value is stored.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="name">The optional name of the token. It is trimmed; an empty name is treated as no name.</param>
+        /// <param name="expiredMoment">The optional moment from which on the token is rejected. It must be in the future.</param>
+        /// <returns>The stored token and its value, which is available only now.</returns>
+        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment);
+
+        /// <summary>Returns all access-tokens which the given user generated, including the expired ones.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The tokens, ordered by their id.</returns>
+        public IList<UserAccessToken> GetUserAccessTokensOfUser(string userId);
+
+        /// <summary>Deletes an access-token of the given user.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="userAccessTokenId">The id of the token.</param>
+        /// <exception cref="KeyNotFoundException">If the user has no token with this id (also if the token belongs to another user).</exception>
+        public void DeleteUserAccessToken(string userId, string userAccessTokenId);
+
+        /// <summary>Returns the access-token with the given value if it can be used for an authentication.</summary>
+        /// <param name="value">The value which a client sent.</param>
+        /// <returns>The token, or <see langword="null"/> if the value is not the value of a token or if the token is expired.</returns>
+        public UserAccessToken? GetUsableUserAccessToken(string value);
+
         /// <summary>Returns the color-scheme the given user chose.</summary>
         /// <param name="userId">The id of the user.</param>
         /// <returns>"system", "light" or "dark". A user who did not choose a color-scheme yet gets "system", which follows the setting of the operating-system of that user.</returns>

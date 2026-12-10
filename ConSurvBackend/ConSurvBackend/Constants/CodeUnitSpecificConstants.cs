@@ -10,6 +10,12 @@ namespace ConSurvBackend.Core.Constants
         public const string RolenameModerators = "CameraManagers";
         public const string RolenameUsers = "Users";
         public const string WebControllerRoute = "Web";
+        /// <summary>The prefix of the value of every access-token which a user generates (see <see cref="Model.BusinessTypes.UserAccessToken"/>). It lets a client and the authentication recognize such a token.</summary>
+        public const string UserAccessTokenPrefix = "consurv";
+        /// <summary>The amount of random hex-characters of the value of an access-token which a user generates (256 bit).</summary>
+        public const int UserAccessTokenAmountOfRandomCharacters = 64;
+        /// <summary>The maximal length of the name of an access-token which a user generates (the length of the column in the database).</summary>
+        public const int UserAccessTokenMaximalNameLength = 255;
         public const string BusinessMetricsPrefix = $"{GeneralConstants.CodeUnitName}_Business";
         public const string MetricsNameDefinedCameras = $"{BusinessMetricsPrefix}_DefinedCameras";
         public const string MetricsNameStreamingCameras = $"{BusinessMetricsPrefix}_StreamingCameras";

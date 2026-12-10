@@ -102,6 +102,10 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "ConSurvLogo.*",
+                "input": "Other/Resources/Logo"
               }
             ],
             "styles": [

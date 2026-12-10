@@ -27,6 +27,10 @@ import { UserIconComponent } from '../user-icon/user-icon.component';
 import { UserDisplayNameComponent } from '../user-display-name/user-display-name.component';
 import { NgxDarkmodeToggleButtonComponent } from '@aniondev/ngx-darkmode-toggle-button';
 import { NgxCultureSelectorComponent } from '@aniondev/ngx-culture-selector';
+import { AccessTokensComponent } from '../access-tokens/access-tokens.component';
+import { MatTableModule } from '@angular/material/table';
+import { MatInputModule } from '@angular/material/input';
+import { FormsModule } from '@angular/forms';
 
 describe('UserSettingsComponent', () => {
   let component: UserSettingsComponent;
@@ -48,6 +52,9 @@ describe('UserSettingsComponent', () => {
         MatTabsModule,
         NgxDarkmodeToggleButtonComponent,
         NgxCultureSelectorComponent,
+        MatTableModule,
+        MatInputModule,
+        FormsModule,
       ],
       declarations: [
         TimestampComponent,
@@ -56,6 +63,7 @@ describe('UserSettingsComponent', () => {
         UserDisplayNameComponent,
         UserAreaContainerComponent,
         UserSettingsComponent,
+        AccessTokensComponent,
       ],
       providers: [
         { provide: UserProfilePictureService, useValue: { getProfilePicture: () => of(null) } },
@@ -79,7 +87,8 @@ describe('UserSettingsComponent', () => {
               id: "id1",
               name: "admin",
               isAdmin: true,
-            })
+            }),
+            aPIV3UserControllerGetAccessTokensGet: (token: string) => of([]),
           }
         },
         {

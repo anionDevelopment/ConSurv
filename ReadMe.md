@@ -7,6 +7,7 @@
 ## Features
 
 The features of ConSurv and their current state are listed in the [reference](./Other/Reference/Reference.md#features).
+The mobile app client will be developed as [ConSurvViewer](https://github.com/anionDevelopment/ConSurvViewer).
 
 ## Development
 
@@ -16,7 +17,6 @@ See the codeunit-specific information:
 
 - [ConSurvBackend](./ConSurvBackend/ReadMe.md)
 - [ConSurvFrontend](./ConSurvFrontend/ReadMe.md)
-- [ConSurvApp](./ConSurvApp/ReadMe.md)
 - [ConSurv](./ConSurv/ReadMe.md)
 
 ### Run locally

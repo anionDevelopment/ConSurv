@@ -48,6 +48,15 @@ entity "Settings" {
   Value : longtext <<NOT NULL>>
 }
 
+entity "UserAccessTokens" {
+  * Id : varchar <<PK>>
+  --
+  ExpiredMoment : datetime
+  Name : varchar
+  UserId : varchar <<NOT NULL>>
+  ValueHash : varchar <<NOT NULL>>
+}
+
 entity "UserProfilePictures" {
   * UserId : varchar <<PK>>
   --
@@ -94,6 +103,7 @@ entity "Users" {
 "RefreshToken" }o--|| "Users" : UserId
 "Role_InheritedRoles" }o--|| "Roles" : InheritedRoleId
 "Role_InheritedRoles" }o--|| "Roles" : RoleId
+"UserAccessTokens" }o--|| "Users" : UserId
 "UserProfilePictures" }o--|| "Users" : UserId
 "UserSettingsTimeFormat" }o--|| "Users" : UserId
 "User_Roles" }o--|| "Roles" : RoleId

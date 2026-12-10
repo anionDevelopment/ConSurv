@@ -6,6 +6,7 @@ using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services.Trans;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GUtilities = GRYLibrary.Core.Misc.Utilities;
 
 namespace ConSurvBackend.Core.Services
@@ -17,6 +18,7 @@ namespace ConSurvBackend.Core.Services
         private readonly IDictionary<string/*userid*/, TimeFormat> _TimeFormatsOfUsers = new Dictionary<string, TimeFormat>();
         private readonly IDictionary<string/*key*/, string/*value*/> _Settings = new Dictionary<string, string>();
         private readonly IDictionary<string/*userid*/, ProfilePicture> _ProfilePicturesOfUsers = new Dictionary<string, ProfilePicture>();
+        private readonly IDictionary<string/*id*/, UserAccessToken> _UserAccessTokens = new Dictionary<string, UserAccessToken>();
         private readonly IAuthenticationServicePersistence<User> _TransientAuthenticationServicePersistence;
 
         public TransientPersistence(IAuthenticationServicePersistence<User> transientAuthenticationServicePersistence)
@@ -38,6 +40,44 @@ namespace ConSurvBackend.Core.Services
             this._TimeFormatsOfUsers.Clear();
             this._Settings.Clear();
             this._ProfilePicturesOfUsers.Clear();
+            this._UserAccessTokens.Clear();
+        }
+
+        /// <inheritdoc />
+        public void AddUserAccessToken(UserAccessToken userAccessToken)
+        {
+            //the same constraints as in the database.
+            if (this._UserAccessTokens.ContainsKey(userAccessToken.Id))
+            {
+                throw new ArgumentException($"An access-token with id '{userAccessToken.Id}' already exists.");
+            }
+            if (this._UserAccessTokens.Values.Any(token => token.ValueHash == userAccessToken.ValueHash))
+            {
+                throw new ArgumentException("An access-token with the same value already exists.");
+            }
+            this._UserAccessTokens[userAccessToken.Id] = userAccessToken;
+        }
+
+        /// <inheritdoc />
+        public IList<UserAccessToken> GetUserAccessTokensOfUser(string userId)
+        {
+            return this._UserAccessTokens.Values.Where(token => token.UserId == userId).OrderBy(token => token.Id, StringComparer.Ordinal).ToList();
+        }
+
+        /// <inheritdoc />
+        public UserAccessToken? GetUserAccessTokenByValueHash(string valueHash)
+        {
+            return this._UserAccessTokens.Values.SingleOrDefault(token => token.ValueHash == valueHash);
+        }
+
+        /// <inheritdoc />
+        public bool DeleteUserAccessToken(string userId, string userAccessTokenId)
+        {
+            if (this._UserAccessTokens.TryGetValue(userAccessTokenId, out UserAccessToken? token) && token.UserId == userId)
+            {
+                return this._UserAccessTokens.Remove(userAccessTokenId);
+            }
+            return false;
         }
 
         /// <inheritdoc />
