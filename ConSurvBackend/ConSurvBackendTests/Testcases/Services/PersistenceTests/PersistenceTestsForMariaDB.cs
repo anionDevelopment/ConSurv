@@ -90,6 +90,13 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.SettingIsStoredAndReplaced();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(LogoutEndsOnlyTheSessionOfTheGivenAccessTokenTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void LogoutEndsOnlyTheSessionOfTheGivenAccessTokenTest()
+        {
+            this.LogoutEndsOnlyTheSessionOfTheGivenAccessToken();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForMariaDB) + "." + nameof(UserAccessTokensAreGeneratedCheckedAndDeletedTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
         public override void UserAccessTokensAreGeneratedCheckedAndDeletedTest()

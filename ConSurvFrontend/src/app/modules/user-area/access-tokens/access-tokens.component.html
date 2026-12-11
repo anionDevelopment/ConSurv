@@ -13,7 +13,11 @@
 </form>
 @if (generatedAccessToken) {
 <div class="generated-access-token">
-  <p i18n="@@user.settings.accesstokens.generated">Copy the new access token now. It is not shown again.</p>
+  <p i18n="@@user.settings.accesstokens.generated">Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</p>
+  <mat-form-field class="generated-access-token-id" subscriptSizing="dynamic">
+    <mat-label i18n="@@user.settings.accesstokens.id">Id</mat-label>
+    <input matInput readonly [value]="generatedAccessToken.token?.id">
+  </mat-form-field>
   <mat-form-field class="generated-access-token-value" subscriptSizing="dynamic">
     <mat-label i18n="@@user.settings.accesstokens.value">Access token</mat-label>
     <input matInput readonly [value]="generatedAccessToken.value">

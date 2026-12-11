@@ -22,6 +22,12 @@ namespace ConSurvBackend.Tests.TestUtilities
     {
         internal static void CreateServices(IPersistence persistence, ITimeService timeService, bool registrationIsEnabled, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> authenticationService)
         {
+            CreateServices(persistence, timeService, registrationIsEnabled, out businessLogicService, out initializationService, out authenticationService, out IRuntimeData _);
+        }
+
+        /// <param name="runtimeData">The runtime-data which the business-logic uses, so that a test can set the state which the camera-management-service would determine.</param>
+        internal static void CreateServices(IPersistence persistence, ITimeService timeService, bool registrationIsEnabled, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> authenticationService, out IRuntimeData runtimeData)
+        {
             IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> persistedAPIServerConfiguration = new PersistedAPIServerConfiguration<CodeUnitSpecificConfiguration>
             {
                 ApplicationSpecificConfiguration = new CodeUnitSpecificConfiguration
@@ -36,7 +42,7 @@ namespace ConSurvBackend.Tests.TestUtilities
             authenticationService = new PersistentAuthenticationService(timeService, persistence, logger);
             IGeneralResourceLoader generalResourceLoader = new ConSurvBackend.Core.Services.GeneralResourceLoader();
             IRandomnessProvider randomnessProvider = new RandomnessProvider(new System.Random());
-            IRuntimeData runtimeData = new RuntimeData(generalResourceLoader, timeService);
+            runtimeData = new RuntimeData(generalResourceLoader, timeService);
             businessLogicService = new BusinessLogicService(persistence, logger, timeService, authenticationService, randomnessProvider, auditLog, persistedAPIServerConfiguration, runtimeData, constants);
             IExampleDataCreator exampleDataCreator = new ExampleDataCreator(persistence, authenticationService, timeService, logger, constants, businessLogicService, persistedAPIServerConfiguration);
             initializationService = new InitializationService(authenticationService, logger, businessLogicService, constants, exampleDataCreator, persistence);

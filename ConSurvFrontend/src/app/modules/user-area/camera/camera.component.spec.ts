@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import { CameraService, StreamingService, UserService } from '../../../generated/con-surv-backend';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { StorageService } from '../../../services/storage.service';
+import videojs from 'video.js';
 
 @Component({
   selector: 'app-user-area-container',
@@ -90,5 +91,16 @@ describe('CameraComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should add the access-token to the requests of the player only as long as the component exists', () => {
+    const requestCallbacks: Set<(options: any) => any> = (videojs as any).Vhs.xhr._requestCallbackSet;
+    expect(requestCallbacks.size).toBe(1);
+    const hook = [...requestCallbacks][0];
+    expect(hook({ uri: 'stream.m3u8' }).headers['X-AccessToken']).toBe('at1');
+
+    fixture.destroy();
+
+    expect((videojs as any).Vhs.xhr._requestCallbackSet).toBeUndefined();
   });
 });
