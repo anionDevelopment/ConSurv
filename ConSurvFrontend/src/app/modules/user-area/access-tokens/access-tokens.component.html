@@ -19,8 +19,7 @@
     <input matInput readonly [value]="generatedAccessToken.value">
   </mat-form-field>
 </div>
-}
-@if (accessTokens.length === 0) {
+} @if (accessTokens.length === 0) {
 <p i18n="@@user.settings.accesstokens.none">You have not generated an access token yet.</p>
 } @else {
 <table mat-table [dataSource]="accessTokens">

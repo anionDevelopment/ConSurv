@@ -50,19 +50,23 @@ expiration-moment and SHALL offer to delete each of them. It SHALL never show th
 - **WHEN** a user deletes a token
 - **THEN** every request with its value is rejected from then on
 
-### Requirement: A token replaces the login everywhere except in the user-controller
+### Requirement: A token replaces the login
 
 A request which contains the value of a usable token in the header `X-AccessToken` SHALL be authenticated as the user
-of the token and SHALL be authorized with the roles of that user, for the actions of every controller except the
-`UserController`. The `UserController` is marked with `NotAccessibleWithUserAccessTokenAttribute`, so that a token can
-not log in, change the account of the user (for example the password) or generate, list or delete tokens. The check is
-done by `ConSurvAuthenticationMiddleware` and `ConSurvAuthorizationMiddleware`, which extend the middlewares of
-GRYLibrary.
+of the token and SHALL be authorized with the roles of that user. This applies to the actions of every controller except
+the `UserController`. The check is done by `ConSurvAuthenticationMiddleware` and `ConSurvAuthorizationMiddleware`, which
+extend the middlewares of GRYLibrary.
 
 #### Scenario: A client uses a token
 
 - **WHEN** a client sends only the value of a token, without a username
 - **THEN** it can do everything the user of the token can do outside of the `UserController`
+
+### Requirement: A token is not usable for the user-controller
+
+The `UserController` SHALL NOT be accessible with the value of a token, so that a token can not log in, change the
+account of the user (for example the password) or generate, list or delete tokens. For this, the `UserController` is
+marked with `NotAccessibleWithUserAccessTokenAttribute`.
 
 #### Scenario: A token is used for the user-controller
 
