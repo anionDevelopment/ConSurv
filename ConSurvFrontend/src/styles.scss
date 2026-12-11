@@ -86,8 +86,15 @@ body {
 table:not(.mat-calendar-table) {
   border-collapse: collapse;
 
+  /*
+   * Angular Material removes the bottom-border of the cells of the last row (".mdc-data-table__row:last-child >
+   * .mat-mdc-cell"), which has a higher specificity than a selector for "th" and "td" alone, so without the last
+   * two selectors the line below the last row of a table is missing.
+   */
   th,
-  td {
+  td,
+  .mdc-data-table__row:last-child > .mat-mdc-cell,
+  .mdc-data-table__row:last-child > .mat-mdc-header-cell {
     border: 1px solid var(--mat-sys-outline-variant);
   }
 }

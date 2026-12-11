@@ -44,12 +44,12 @@ The currently available maintenance-routes are:
 The route `/API/Other/Maintenance/Metrics` provides metrics in the Prometheus-format, so it can be scraped by Prometheus and visualized in Grafana.
 Besides the general metrics of the runtime and of the endpoints, ConSurv provides the following business-metrics:
 
-| Metric                                         | Type    | Labels                     | Description                                                              |
-|------------------------------------------------|---------|----------------------------|--------------------------------------------------------------------------|
-| `ConSurvBackend_Business_DefinedCameras`       | gauge   | -                          | Amount of cameras which are defined in ConSurv.                          |
-| `ConSurvBackend_Business_StreamingCameras`     | gauge   | -                          | Amount of cameras which currently provide a stream.                      |
-| `ConSurvBackend_Business_MotionEvents_total`   | counter | `camera_id`, `camera_name` | Amount of detected motion-events per camera since the start of ConSurv.  |
-| `ConSurvBackend_Business_RecordingsSize_bytes` | gauge   | -                          | Disk-space which is used by the recordings of all cameras.               |
+| Metric                                         | Type    | Labels                     | Description                                                             |
+| ---------------------------------------------- | ------- | -------------------------- | ----------------------------------------------------------------------- |
+| `ConSurvBackend_Business_DefinedCameras`       | gauge   | -                          | Amount of cameras which are defined in ConSurv.                         |
+| `ConSurvBackend_Business_StreamingCameras`     | gauge   | -                          | Amount of cameras which currently provide a stream.                     |
+| `ConSurvBackend_Business_MotionEvents_total`   | counter | `camera_id`, `camera_name` | Amount of detected motion-events per camera since the start of ConSurv. |
+| `ConSurvBackend_Business_RecordingsSize_bytes` | gauge   | -                          | Disk-space which is used by the recordings of all cameras.              |
 
 The gauges are updated once per minute. The counter of the motion-events is updated at the moment a motion is detected, and the series of a camera only exists after its first motion-event.
 

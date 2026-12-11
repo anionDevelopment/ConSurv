@@ -102,6 +102,10 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "ConSurvLogo.*",
+                "input": "Other/Resources/Logo"
               }
             ],
             "styles": [
@@ -117,6 +121,8 @@
           "configurations": {
             "Productive": {
               "localize": true,
+              "optimization": true,
+              "sourceMap": false,
               "budgets": [
                 {
                   "type": "initial",
@@ -139,9 +145,9 @@
             },
             "QualityCheck": {
               "localize": true,
-              "optimization": false,
+              "optimization": true,
               "extractLicenses": false,
-              "sourceMap": true,
+              "sourceMap": false,
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",

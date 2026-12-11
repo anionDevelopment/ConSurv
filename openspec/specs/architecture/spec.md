@@ -47,7 +47,7 @@ is in a healthy state. Whether the pipeline of this product is green SHALL be de
 ### Requirement: A codeunit only accesses codeunits which it declares as its dependencies
 
 A codeunit SHALL NOT access the source-code of another codeunit unless that other codeunit is declared as a dependent
-codeunit in its `<codeunit-name>.codeunit.xml`. The codeunits of this repository are: ConSurv, ConSurvApp, ConSurvBackend, ConSurvFrontend.
+codeunit in its `<codeunit-name>.codeunit.xml`. The codeunits of this repository are: ConSurv, ConSurvBackend, ConSurvFrontend.
 
 #### Scenario: A codeunit needs functionality of another codeunit
 

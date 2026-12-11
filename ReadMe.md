@@ -7,6 +7,7 @@
 ## Features
 
 The features of ConSurv and their current state are listed in the [reference](./Other/Reference/Reference.md#features).
+The mobile app client will be developed as [ConSurvViewer](https://github.com/anionDevelopment/ConSurvViewer).
 
 ## Development
 
@@ -16,7 +17,6 @@ See the codeunit-specific information:
 
 - [ConSurvBackend](./ConSurvBackend/ReadMe.md)
 - [ConSurvFrontend](./ConSurvFrontend/ReadMe.md)
-- [ConSurvApp](./ConSurvApp/ReadMe.md)
 - [ConSurv](./ConSurv/ReadMe.md)
 
 ### Run locally
@@ -78,19 +78,19 @@ Every finding states its confidence, so a reader can tell a fact from an assumpt
 
 ### Attack-surface
 
-| Component | Exposure |
-|---|---|
-| nginx on port 443 (frontend and reverse-proxy for `/API/`) | internet-exposed |
-| `UserController` (login, logout, token-validation, user-creation) | internet-exposed |
-| `CameraController` (cameras, recordings, ONVIF-commands) | internet-exposed |
-| `StreamingController` (HLS-playlists and -segments) | internet-exposed |
-| `InsightsController` (list of the managed processes) | internet-exposed |
-| Maintenance-routes `Metrics` and `HealthCheck`, API-specification | internet-exposed, unauthenticated |
-| nginx on port 8080 (same application, without TLS) | internal-only |
-| Backend-webserver on port 80, bound to every address | internal-only |
-| mediamtx-instance and ffmpeg-processes per camera | local-only |
-| Database (PostgreSQL or MariaDB), database-administration (adminer) | internal-only, published in the example-deployment |
-| Build-pipeline (self-hosted runner with access to the docker-socket) | continuous-integration entry-point |
+| Component                                                            | Exposure                                           |
+| -------------------------------------------------------------------- | -------------------------------------------------- |
+| nginx on port 443 (frontend and reverse-proxy for `/API/`)           | internet-exposed                                   |
+| `UserController` (login, logout, token-validation, user-creation)    | internet-exposed                                   |
+| `CameraController` (cameras, recordings, ONVIF-commands)             | internet-exposed                                   |
+| `StreamingController` (HLS-playlists and -segments)                  | internet-exposed                                   |
+| `InsightsController` (list of the managed processes)                 | internet-exposed                                   |
+| Maintenance-routes `Metrics` and `HealthCheck`, API-specification    | internet-exposed, unauthenticated                  |
+| nginx on port 8080 (same application, without TLS)                   | internal-only                                      |
+| Backend-webserver on port 80, bound to every address                 | internal-only                                      |
+| mediamtx-instance and ffmpeg-processes per camera                    | local-only                                         |
+| Database (PostgreSQL or MariaDB), database-administration (adminer)  | internal-only, published in the example-deployment |
+| Build-pipeline (self-hosted runner with access to the docker-socket) | continuous-integration entry-point                 |
 
 Untrusted input crosses a trust-boundary at these places: the request-headers (`x-user`, `x-password`,
 `accessToken`), the route-parameters (`streamId`, `filename`, `cameraId`), the request-bodies

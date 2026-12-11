@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.BackgroundServices;
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Constants;
+using ConSurvBackend.Core.Middleware;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Misc.Logger;
 using ConSurvBackend.Core.Services;
@@ -104,8 +105,8 @@ namespace ConSurvBackend.Core
                     string domain = string.IsNullOrWhiteSpace(initializationInformation.CommandlineParameter.InitialDomain) ? Tools.GetDefaultDomainValue(GeneralConstants.CodeUnitName) : initializationInformation.CommandlineParameter.InitialDomain;
                     initializationInformation.InitialApplicationConfiguration.ServerConfiguration.SetDomainAndPublichUrlToDefault(domain);
                     initializationInformation.ApplicationConstants.ListenOnEveryIP = this.ListenOnEveryIP;
-                    initializationInformation.ApplicationConstants.AuthenticationMiddleware = typeof(AuthSMiddleware);
-                    initializationInformation.ApplicationConstants.AuthorizationMiddleware = typeof(AutSRMiddleware);
+                    initializationInformation.ApplicationConstants.AuthenticationMiddleware = typeof(ConSurvAuthenticationMiddleware);
+                    initializationInformation.ApplicationConstants.AuthorizationMiddleware = typeof(ConSurvAuthorizationMiddleware);
                     initializationInformation.ApplicationConstants.ExceptionManagerMiddleware = typeof(DefaultExceptionHandlerMiddleware);
                     initializationInformation.ApplicationConstants.LoggingMiddleware = typeof(DRequestLoggingMiddleware);
                     initializationInformation.ApplicationConstants.CommonRoutesHostInformation = new HostCommonRoutes();

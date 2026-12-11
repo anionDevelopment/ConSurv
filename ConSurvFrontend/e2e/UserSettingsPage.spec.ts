@@ -1,6 +1,16 @@
 import { test } from '@playwright/test';
 import { expectPageToLookLikeBaseline } from './support/VisualRegression';
 import { simulateLoggedInUser } from './support/AuthenticatedSession';
+import { respondWith } from './support/SimulatedBackend';
+
+/*
+ * The access-tokens of the simulated user: one with a name and an expiration-moment and one without both, so that the
+ * table shows every variant of its cells.
+ */
+const accessTokensOfTheSimulatedUser = [
+    { id: '3f1c9a7e0b2d4c6e8a1b3d5f7092e4c6', name: 'ConSurvViewer on my phone', expiredMoment: '2027-06-30T22:00:00+00:00' },
+    { id: '9b8a7c6d5e4f30211203f4e5d6c7b8a9', name: null, expiredMoment: null },
+];
 
 test.describe('User-settings-page', () => {
     /*
@@ -11,11 +21,13 @@ test.describe('User-settings-page', () => {
      */
     test('looks like the baseline-screenshot in the light color-scheme', async ({ page }) => {
         await simulateLoggedInUser(page, 'light');
+        await respondWith(page, '**/API/v3/UserController/GetAccessTokens*', accessTokensOfTheSimulatedUser);
         await expectPageToLookLikeBaseline(page, '/user/settings', 'light-user-settings-page');
     });
 
     test('looks like the baseline-screenshot in the dark color-scheme', async ({ page }) => {
         await simulateLoggedInUser(page, 'dark');
+        await respondWith(page, '**/API/v3/UserController/GetAccessTokens*', accessTokensOfTheSimulatedUser);
         await expectPageToLookLikeBaseline(page, '/user/settings', 'dark-user-settings-page');
     });
 });

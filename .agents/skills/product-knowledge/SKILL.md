@@ -20,7 +20,6 @@ The code-units are:
 - `ConSurvBackend` — the dotnet-api-server. It owns the cameras, the recordings and the users, and it is the
   only part which talks to the database and to the cameras.
 - `ConSurvFrontend` — the angular-web-application. It only talks to the backend.
-- `ConSurvApp` — the smartphone-application.
 - `ConSurv` — the composition of the parts (container-images, example-deployments).
 
 The folder `ConSurvFrontend/src/app/generated` is generated from the api-specification of the backend. Never

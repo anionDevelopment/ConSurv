@@ -34,6 +34,34 @@ components:
         videoInformationDTO:
           $ref: '#/components/schemas/VideoInformationDTO'
       type: object
+    GenerateUserAccessTokenDTO:
+      additionalProperties: false
+      description: Data transfer object for the request to generate an access-token.
+      properties:
+        expiredMoment:
+          description: The optional moment from which on the token is rejected. It
+            must be in the future.
+          format: date-time
+          nullable: true
+          type: string
+        name:
+          description: The optional name of the token.
+          nullable: true
+          type: string
+      type: object
+    GeneratedUserAccessTokenDTO:
+      additionalProperties: false
+      description: Data transfer object for a newly generated access-token. It is
+        the only response which contains the value of a token.
+      properties:
+        token:
+          $ref: '#/components/schemas/UserAccessTokenDTO'
+        value:
+          description: The value of the token, which a client sends in the header
+            "X-AccessToken". It is not stored, so it can not be retrieved again.
+          nullable: true
+          type: string
+      type: object
     OIDCCallbackRequestDTO:
       additionalProperties: false
       description: Sent by the frontend to exchange an OIDC authorization code for
@@ -184,6 +212,26 @@ components:
         videoInformationDTO:
           $ref: '#/components/schemas/VideoInformationDTO'
       type: object
+    UserAccessTokenDTO:
+      additionalProperties: false
+      description: Data transfer object for an access-token which a user generated.
+        It never contains the value of the token.
+      properties:
+        expiredMoment:
+          description: The moment from which on the token is rejected, or null if
+            it never expires.
+          format: date-time
+          nullable: true
+          type: string
+        id:
+          description: The id of the token.
+          nullable: true
+          type: string
+        name:
+          description: The name of the token, or null if it has no name.
+          nullable: true
+          type: string
+      type: object
     UserInformationDTO:
       additionalProperties: false
       description: 'Data transfer object that exposes basic identity and role information
@@ -253,8 +301,8 @@ info:
     name: License
     url: https://consurvbackend.test.local:443/API/Other/Resources/Information/License
   termsOfService: https://consurvbackend.test.local:443/API/Other/Resources/Information/TermsOfService
-  title: ConSurvBackend v3.0.41 API documentation
-  version: v3.0.41
+  title: ConSurvBackend v3.0.42 API documentation
+  version: v3.0.42
 openapi: 3.0.4
 paths:
   /API/Other/Maintenance/AvailabilityCheck:
@@ -908,6 +956,113 @@ paths:
         the admin role to it.
 
         Requires the caller to hold the admin role.'
+      tags:
+      - User
+  /API/v3/UserController/DeleteAccessToken/{accessTokenId}:
+    delete:
+      parameters:
+      - description: The id of the token.
+        in: path
+        name: accessTokenId
+        required: true
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Deletes an access-token of the currently authenticated user. A client
+        which uses it is rejected from then on.
+      tags:
+      - User
+  /API/v3/UserController/GenerateAccessToken:
+    post:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/GenerateUserAccessTokenDTO'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateUserAccessTokenDTO'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/GenerateUserAccessTokenDTO'
+        description: The optional name and the optional expiration-moment of the token.
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedUserAccessTokenDTO'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/GeneratedUserAccessTokenDTO'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/GeneratedUserAccessTokenDTO'
+          description: OK
+      summary: 'Generates a new access-token for the currently authenticated user.
+        A client can send its value instead of the access-token of a login and can
+        then do
+
+        everything the user can do, except the actions of this controller.'
+      tags:
+      - User
+  /API/v3/UserController/GetAccessTokens:
+    get:
+      parameters:
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/UserAccessTokenDTO'
+                type: array
+            text/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/UserAccessTokenDTO'
+                type: array
+            text/plain:
+              schema:
+                items:
+                  $ref: '#/components/schemas/UserAccessTokenDTO'
+                type: array
+          description: OK
+      summary: Returns the access-tokens which the currently authenticated user generated,
+        including the expired ones. The values of the tokens are not returned.
       tags:
       - User
   /API/v3/UserController/GetRoles:

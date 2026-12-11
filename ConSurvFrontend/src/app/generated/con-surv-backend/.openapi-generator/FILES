@@ -18,6 +18,8 @@ git_push.sh
 index.ts
 model/accessToken.ts
 model/cameraDTO.ts
+model/generateUserAccessTokenDTO.ts
+model/generatedUserAccessTokenDTO.ts
 model/models.ts
 model/oIDCCallbackRequestDTO.ts
 model/oIDCInitiationDTO.ts
@@ -29,6 +31,7 @@ model/recordModeDTO.ts
 model/recordStateDTO.ts
 model/stringValueDTO.ts
 model/updateCameraDTO.ts
+model/userAccessTokenDTO.ts
 model/userInformationDTO.ts
 model/userPreferencesDTO.ts
 model/videoInformationDTO.ts

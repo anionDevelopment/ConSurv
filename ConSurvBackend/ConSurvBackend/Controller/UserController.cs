@@ -1,4 +1,5 @@
 using ConSurvBackend.Core.Constants;
+using ConSurvBackend.Core.Middleware;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Services;
@@ -13,13 +14,20 @@ using GRYLibrary.Core.Logging.GeneralPurposeLogger;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using IAuthenticationService = GRYLibrary.Core.APIServer.Services.Interfaces.IAuthenticationService;
 
 namespace ConSurvBackend.Core.Controller
 {
+    /// <remarks>
+    /// The actions of this controller concern the account of the user, so they can not be used with an access-token which a user generated
+    /// (see <see cref="NotAccessibleWithUserAccessTokenAttribute"/>), but only with the access-token of a login.
+    /// </remarks>
     [ApiController]
     [Route(UserController.ControllerRoute)]
+    [NotAccessibleWithUserAccessToken]
     public class UserController : ControllerBase
     {
         public const string ControllerRoute = $"{ServerConfiguration.APIRoutePrefix}/v{GeneralConstants.CodeUnitMajorVersion}/{nameof(UserController)}";
@@ -212,6 +220,60 @@ namespace ConSurvBackend.Core.Controller
         public IActionResult GetUserInformation()
         {
             return this.Ok(Utilities.GetUserInformation(this._BusinessLogicService.GetUser(this.GetUser().Id)));
+        }
+
+        /// <summary>
+        /// Generates a new access-token for the currently authenticated user. A client can send its value instead of the access-token of a login and can then do
+        /// everything the user can do, except the actions of this controller.
+        /// </summary>
+        /// <param name="request">The optional name and the optional expiration-moment of the token.</param>
+        /// <returns>200 OK with the token and its value. The value is not stored, so this is the only time it is available.</returns>
+        [Authenticate]
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(GeneratedUserAccessTokenDTO))]
+        [Route(nameof(GenerateAccessToken))]
+        [PreventResponseBodyLog]
+        public IActionResult GenerateAccessToken([FromBody] GenerateUserAccessTokenDTO request)
+        {
+            Model.BusinessTypes.GeneratedUserAccessToken generated = this._BusinessLogicService.GenerateUserAccessToken(this.GetUser().Id, request.Name, request.ExpiredMoment);
+            return this.Ok(new GeneratedUserAccessTokenDTO(UserAccessTokenDTO.From(generated.Token), generated.Value));
+        }
+
+        /// <summary>
+        /// Returns the access-tokens which the currently authenticated user generated, including the expired ones. The values of the tokens are not returned.
+        /// </summary>
+        /// <returns>200 OK with the tokens, ordered by their id.</returns>
+        [Authenticate]
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UserAccessTokenDTO[]))]
+        [Route(nameof(GetAccessTokens))]
+        public IActionResult GetAccessTokens()
+        {
+            IList<Model.BusinessTypes.UserAccessToken> tokens = this._BusinessLogicService.GetUserAccessTokensOfUser(this.GetUser().Id);
+            return this.Ok(tokens.Select(UserAccessTokenDTO.From).ToArray());
+        }
+
+        /// <summary>
+        /// Deletes an access-token of the currently authenticated user. A client which uses it is rejected from then on.
+        /// </summary>
+        /// <param name="accessTokenId">The id of the token.</param>
+        /// <returns>200 OK if the token was deleted; 404 Not Found if the user has no token with this id.</returns>
+        [Authenticate]
+        [HttpDelete]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(void))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(void))]
+        [Route(nameof(DeleteAccessToken) + "/{accessTokenId}")]
+        public IActionResult DeleteAccessToken([FromRoute] string accessTokenId)
+        {
+            try
+            {
+                this._BusinessLogicService.DeleteUserAccessToken(this.GetUser().Id, accessTokenId);
+                return this.Ok();
+            }
+            catch (KeyNotFoundException)
+            {
+                return this.NotFound();
+            }
         }
 
         //TODO there must be functions for an admin to grant the read-right (=>role: user) or the update-right (=>role: moderator) to certain cameras only.

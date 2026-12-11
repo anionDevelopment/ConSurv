@@ -241,11 +241,11 @@ most) are **not** run by the main-container: it has no workers of its own and ha
 which contains the main-container, a worker-container (`consurv_worker`) and the database. Example for a
 production-setup:
 
-| Name                         | Container   | Task                                         |
-| ---------------------------- | ----------- | -------------------------------------------- |
-| `myservice.example.com`      | main        | web-application, API, configuration          |
-| `worker1.myservice.example.com` | worker   | FFmpeg-processes, HLS, previews, recordings  |
-| `worker2.myservice.example.com` | worker   | (analogous, on another server)               |
+| Name                            | Container | Task                                        |
+| ------------------------------- | --------- | ------------------------------------------- |
+| `myservice.example.com`         | main      | web-application, API, configuration         |
+| `worker1.myservice.example.com` | worker    | FFmpeg-processes, HLS, previews, recordings |
+| `worker2.myservice.example.com` | worker    | (analogous, on another server)              |
 
 ### Concept 5: Ingestion with a shared media-bus
 
@@ -326,13 +326,13 @@ the others wait until they are finished (or only the instance which holds the lo
 
 ## Comparison
 
-| Concept                               | Relieves viewer-load | Capacity for cameras | Change of ConSurv | New components           | Single-container stays simple | Needs shared files |
-| ------------------------------------- | -------------------- | -------------------- | ----------------- | ------------------------ | ----------------------------- | ------------------ |
-| 1: Active/passive                     | no                   | no                   | small             | none                     | yes                           | yes (for takeover) |
-| 2: Independent instances per subset   | yes (per instance)   | yes                  | none              | portal or reverse-proxy  | yes                           | no                 |
-| 3: Leases per camera                  | yes, if requests reach the owner | yes      | mid               | none (database exists)   | yes                           | depends (see above)|
-| 4: Main-container and workers         | yes (workers deliver the video directly to the browser) | yes | large | worker-protocol, DNS and certificate per worker | no (at least one worker is required) | no |
-| 5: Shared media-bus                   | partly               | yes                  | large             | media-server cluster     | no                            | no                 |
+| Concept                             | Relieves viewer-load                                    | Capacity for cameras | Change of ConSurv | New components                                  | Single-container stays simple        | Needs shared files  |
+| ----------------------------------- | ------------------------------------------------------- | -------------------- | ----------------- | ----------------------------------------------- | ------------------------------------ | ------------------- |
+| 1: Active/passive                   | no                                                      | no                   | small             | none                                            | yes                                  | yes (for takeover)  |
+| 2: Independent instances per subset | yes (per instance)                                      | yes                  | none              | portal or reverse-proxy                         | yes                                  | no                  |
+| 3: Leases per camera                | yes, if requests reach the owner                        | yes                  | mid               | none (database exists)                          | yes                                  | depends (see above) |
+| 4: Main-container and workers       | yes (workers deliver the video directly to the browser) | yes                  | large             | worker-protocol, DNS and certificate per worker | no (at least one worker is required) | no                  |
+| 5: Shared media-bus                 | partly                                                  | yes                  | large             | media-server cluster                            | no                                   | no                  |
 
 The values are estimations from the properties of the concepts. None of them was measured with ConSurv.
 

@@ -30,6 +30,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { CameraPreviewComponent } from './camera-preview/camera-preview.component';
+import { AccessTokensComponent } from './access-tokens/access-tokens.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +45,7 @@ import { CameraPreviewComponent } from './camera-preview/camera-preview.componen
     UserDashboardComponent,
     UserDisplayNameComponent,
     UserSettingsComponent,
+    AccessTokensComponent,
     RecordModeIndicatorComponent,
     RecordStateIndicatorComponent,
   ],

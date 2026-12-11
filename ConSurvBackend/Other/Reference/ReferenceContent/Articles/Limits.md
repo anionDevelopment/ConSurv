@@ -10,12 +10,12 @@ Each camera occupies exactly **one** NVENC encode-session, used by the process w
 
 The other FFmpeg-processes of a camera do not consume an encode-session:
 
-| Process | GPU-usage |
-|---|---|
-| Stream to media-hub | One NVENC encode-session |
+| Process                | GPU-usage                                            |
+| ---------------------- | ---------------------------------------------------- |
+| Stream to media-hub    | One NVENC encode-session                             |
 | Screenshots (previews) | NVDEC decoding only; the JPGs are encoded on the CPU |
-| HLS-stream (`m3u8`) | None; the video-stream is copied without re-encoding |
-| Recording | None; the streams are copied without re-encoding |
+| HLS-stream (`m3u8`)    | None; the video-stream is copied without re-encoding |
+| Recording              | None; the streams are copied without re-encoding     |
 
 NVDEC (decoding) is not subject to a session-limit, so the screenshot-processes never exhaust any quota.
 

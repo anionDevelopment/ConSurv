@@ -1,5 +1,7 @@
 export * from './accessToken';
 export * from './cameraDTO';
+export * from './generateUserAccessTokenDTO';
+export * from './generatedUserAccessTokenDTO';
 export * from './oIDCCallbackRequestDTO';
 export * from './oIDCInitiationDTO';
 export * from './oIDCProviderDTO';
@@ -10,6 +12,7 @@ export * from './recordModeDTO';
 export * from './recordStateDTO';
 export * from './stringValueDTO';
 export * from './updateCameraDTO';
+export * from './userAccessTokenDTO';
 export * from './userInformationDTO';
 export * from './userPreferencesDTO';
 export * from './videoInformationDTO';

@@ -106,7 +106,7 @@ namespace ConSurvBackend.Core.Controller
         /// <param name="cameraId">The unique identifier of the camera to retrieve.</param>
         /// <returns>200 OK with a <see cref="CameraDTO"/> representing the camera.</returns>
         [Authenticate]
-        [Authorize(CodeUnitSpecificConstants.RolenameModerators)]
+        [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CameraDTO))]
         [Route($"{nameof(Camera)}/{{{nameof(cameraId)}}}")]
@@ -139,7 +139,7 @@ namespace ConSurvBackend.Core.Controller
         /// <param name="onvifCommandDTO">The ONVIF command to execute, including its type and parameters.</param>
         /// <returns>200 OK on success.</returns>
         [Authenticate]
-        [Authorize(CodeUnitSpecificConstants.RolenameModerators)]
+        [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [Route($"{nameof(RunONVIFCommand)}/{{{nameof(cameraId)}}}")]
@@ -173,7 +173,7 @@ namespace ConSurvBackend.Core.Controller
         /// <param name="filename">The filename of the recorded video for which the preview is requested.</param>
         /// <returns>200 OK with the thumbnail image bytes.</returns>
         [Authenticate]
-        [Authorize(CodeUnitSpecificConstants.RolenameModerators)]
+        [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [Route($"{nameof(GetPreviewOfVideo)}{{{nameof(cameraId)}}}/{{{nameof(filename)}}}")]
@@ -190,7 +190,7 @@ namespace ConSurvBackend.Core.Controller
         /// <param name="filename">The filename of the recorded video to download.</param>
         /// <returns>200 OK with the video file bytes.</returns>
         [Authenticate]
-        [Authorize(CodeUnitSpecificConstants.RolenameModerators)]
+        [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [Route($"{nameof(DownloadVideo)}/{{{nameof(cameraId)}}}/{{{nameof(filename)}}}")]

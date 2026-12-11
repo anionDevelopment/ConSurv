@@ -15,7 +15,7 @@ The metrics are published in the Prometheus-text-format by the route `/API/Other
 The metrics come from different sources. Only the business-metrics are defined by ConSurv itself; all other metrics are provided by the used libraries and by the .NET-runtime.
 
 | Group                                                       | Prefix                                                | Source                                                       | Relevance for operating ConSurv |
-|-------------------------------------------------------------|-------------------------------------------------------|--------------------------------------------------------------|---------------------------------|
+| ----------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------ | ------------------------------- |
 | [Business-metrics](#business-metrics)                       | `ConSurvBackend_Business_`                            | ConSurvBackend                                               | High                            |
 | [HTTP-request-counters](#http-request-counters)             | `http_requests_`                                      | GRYLibrary (the api-server-framework used by ConSurvBackend) | Medium                          |
 | [Process-metrics](#process-metrics)                         | `process_`, `dotnet_`                                 | prometheus-net (default-collector)                           | Medium                          |
@@ -36,7 +36,7 @@ The list of all other metrics was determined on 2026-11-12 by scraping a locally
 These metrics describe the state of the cameras and recordings and are the metrics which are relevant for operating ConSurv.
 
 | Metric                                         | Type    | Labels                     | Unit  | Update                         |
-|------------------------------------------------|---------|----------------------------|-------|--------------------------------|
+| ---------------------------------------------- | ------- | -------------------------- | ----- | ------------------------------ |
 | `ConSurvBackend_Business_DefinedCameras`       | gauge   | -                          | 1     | Once per minute                |
 | `ConSurvBackend_Business_StreamingCameras`     | gauge   | -                          | 1     | Once per minute                |
 | `ConSurvBackend_Business_MotionEvents_total`   | counter | `camera_id`, `camera_name` | 1     | At the moment of the detection |
@@ -77,7 +77,7 @@ The value decreases when the housekeeping-service deletes recordings which excee
 These counters are provided by GRYLibrary and count the HTTP-requests which were answered by ConSurvBackend, grouped by the class of the response-status-code.
 
 | Metric                | Type    | Labels   | Meaning                                                        |
-|-----------------------|---------|----------|----------------------------------------------------------------|
+| --------------------- | ------- | -------- | -------------------------------------------------------------- |
 | `http_requests_sum`   | counter | `domain` | All HTTP-requests                                              |
 | `http_requests_2xx`   | counter | `domain` | HTTP-requests with a response-status-code `2xx` (success)      |
 | `http_requests_3xx`   | counter | `domain` | HTTP-requests with a response-status-code `3xx` (redirect)     |
@@ -97,7 +97,7 @@ A rising `http_requests_5xx` indicates errors inside ConSurvBackend and is a goo
 These metrics are provided by the default-collector of prometheus-net and describe the process of ConSurvBackend.
 
 | Metric                          | Type    | Labels       | Meaning                                                      |
-|---------------------------------|---------|--------------|--------------------------------------------------------------|
+| ------------------------------- | ------- | ------------ | ------------------------------------------------------------ |
 | `process_start_time_seconds`    | gauge   | -            | Start time of the process as unix-timestamp in seconds       |
 | `process_cpu_seconds_total`     | counter | -            | CPU-time (user and system) used by the process in seconds    |
 | `process_virtual_memory_bytes`  | gauge   | -            | Virtual memory size of the process in bytes                  |
@@ -120,7 +120,7 @@ These metrics are provided by ASP.NET Core (the web-framework below ConSurvBacke
 ### Requests
 
 | Metric                                                           | Type      | Labels                                                                                                     | Meaning                                                         |
-|------------------------------------------------------------------|-----------|------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| ---------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `microsoft_aspnetcore_hosting_http_server_request_duration`      | histogram | `http_request_method`, `http_response_status_code`, `http_route`, `network_protocol_version`, `url_scheme` | Duration of HTTP-requests in seconds                            |
 | `microsoft_aspnetcore_hosting_http_server_active_requests`       | gauge     | -                                                                                                          | Amount of HTTP-requests which are currently processed           |
 | `microsoft_aspnetcore_hosting_total_requests`                    | gauge     | -                                                                                                          | Amount of HTTP-requests since the start                         |
@@ -135,7 +135,7 @@ These metrics are provided by ASP.NET Core (the web-framework below ConSurvBacke
 ### Connections (Kestrel)
 
 | Metric                                                                | Type      | Labels                                                                                                                    | Meaning                                                  |
-|-----------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
+| --------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | `microsoft_aspnetcore_server_kestrel_kestrel_connection_duration`     | histogram | `network_protocol_name`, `network_protocol_version`, `network_transport`, `network_type`, `server_address`, `server_port` | Duration of connections in seconds                       |
 | `microsoft_aspnetcore_server_kestrel_kestrel_active_connections`      | gauge     | -                                                                                                                         | Amount of currently active connections                   |
 | `microsoft_aspnetcore_server_kestrel_kestrel_queued_connections`      | gauge     | -                                                                                                                         | Amount of connections which wait to be started           |
@@ -155,7 +155,7 @@ ConSurvBackend is typically operated with HTTP behind a reverse-proxy which term
 ### Memory-pool
 
 | Metric                                                             | Type  | Meaning                                                                      |
-|--------------------------------------------------------------------|-------|------------------------------------------------------------------------------|
+| ------------------------------------------------------------------ | ----- | ---------------------------------------------------------------------------- |
 | `microsoft_aspnetcore_memorypool_aspnetcore_memory_pool_pooled`    | gauge | Bytes which are currently pooled and available for reuse                     |
 | `microsoft_aspnetcore_memorypool_aspnetcore_memory_pool_rented`    | gauge | Bytes which were rented from the memory-pool since the start                 |
 | `microsoft_aspnetcore_memorypool_aspnetcore_memory_pool_allocated` | gauge | Bytes which were newly allocated because the pool had not enough free memory |
@@ -170,7 +170,7 @@ The .NET-runtime provides most of these values twice, via two different mechanis
 ### Meters (system_runtime_dotnet_)
 
 | Metric                                                             | Labels               | Unit    | Meaning                                                           |
-|--------------------------------------------------------------------|----------------------|---------|-------------------------------------------------------------------|
+| ------------------------------------------------------------------ | -------------------- | ------- | ----------------------------------------------------------------- |
 | `system_runtime_dotnet_gc_collections`                             | `gc_heap_generation` | 1       | Amount of garbage-collections since the start                     |
 | `system_runtime_dotnet_gc_heap_total_allocated`                    | -                    | bytes   | Bytes allocated on the managed heap since the start               |
 | `system_runtime_dotnet_gc_last_collection_heap_size`               | `gc_heap_generation` | bytes   | Size of the managed heap at the last garbage-collection           |
@@ -196,7 +196,7 @@ Attention: prometheus-net exports all meters except histograms with the Promethe
 ### Event-counters (system_runtime_)
 
 | Metric                                                  | Type    | Unit         | Meaning                                           |
-|---------------------------------------------------------|---------|--------------|---------------------------------------------------|
+| ------------------------------------------------------- | ------- | ------------ | ------------------------------------------------- |
 | `system_runtime_cpu_usage`                              | gauge   | percent      | CPU-usage of the process                          |
 | `system_runtime_working_set`                            | gauge   | megabytes    | Physical memory used by the process               |
 | `system_runtime_gc_heap_size`                           | gauge   | megabytes    | Size of the managed heap                          |
@@ -230,7 +230,7 @@ Attention: prometheus-net exports all meters except histograms with the Promethe
 These metrics describe the network-sockets of the process ConSurvBackend (not of the FFmpeg- and MediaMTX-processes, which receive the camera-streams).
 
 | Metric                                                 | Type  | Meaning                                            |
-|--------------------------------------------------------|-------|----------------------------------------------------|
+| ------------------------------------------------------ | ----- | -------------------------------------------------- |
 | `system_net_sockets_incoming_connections_established`  | gauge | Amount of established incoming connections         |
 | `system_net_sockets_outgoing_connections_established`  | gauge | Amount of established outgoing connections         |
 | `system_net_sockets_current_outgoing_connect_attempts` | gauge | Amount of outgoing connection-attempts in progress |
@@ -248,7 +248,7 @@ The .NET-runtime additionally publishes internal diagnostic-values of its QUIC-i
 These metrics describe the metric-library prometheus-net itself and are only useful to detect a growing amount of time-series.
 
 | Metric                                                       | Type    | Labels        | Meaning                                                        |
-|--------------------------------------------------------------|---------|---------------|----------------------------------------------------------------|
+| ------------------------------------------------------------ | ------- | ------------- | -------------------------------------------------------------- |
 | `prometheus_net_metric_families`                             | gauge   | `metric_type` | Amount of registered metric-families per type                  |
 | `prometheus_net_metric_instances`                            | gauge   | `metric_type` | Amount of registered metric-instances per type                 |
 | `prometheus_net_metric_timeseries`                           | gauge   | `metric_type` | Amount of generated time-series per type                       |
@@ -266,7 +266,7 @@ Not every metric is present directly after the start:
 ## Example-queries for Grafana
 
 | Purpose                                   | Query                                                                                                                            |
-|-------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | Motion-events per hour and camera         | `sum by (camera_name) (increase(ConSurvBackend_Business_MotionEvents_total[1h]))`                                                |
 | Motion-events per hour of all cameras     | `sum(increase(ConSurvBackend_Business_MotionEvents_total[1h]))`                                                                  |
 | Cameras which do not provide a stream     | `ConSurvBackend_Business_DefinedCameras - ConSurvBackend_Business_StreamingCameras`                                              |
