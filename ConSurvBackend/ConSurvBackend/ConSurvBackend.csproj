@@ -19,7 +19,6 @@
     <RootNamespace>ConSurvBackend.Core</RootNamespace>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
     <Nullable>enable</Nullable>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Configurations>Development;QualityCheck;Productive</Configurations>
     <IsTestProject>false</IsTestProject>
     <LangVersion>11.0</LangVersion>
@@ -38,6 +37,7 @@
     <ErrorLog>..\Other\Resources\CodeAnalysisResult\ConSurvBackend.sarif</ErrorLog>
     <OutputType>Exe</OutputType>
     <DocumentationFile>..\Other\Artifacts\MetaInformation\ConSurvBackend.xml</DocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <StartupObject>ConSurvBackend.Core.Program</StartupObject>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Development'">
