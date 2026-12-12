@@ -69,6 +69,17 @@ describe('AccessTokensComponent', () => {
     expect(component.name).toBe('');
   });
 
+  it('should show the id together with the value of a generated access-token, so that the user can assign the value to an entry of the list', () => {
+    // act
+    component.generateAccessToken();
+    fixture.detectChanges();
+
+    // assert
+    const element: HTMLElement = fixture.nativeElement;
+    expect(element.querySelector<HTMLInputElement>('.generated-access-token-id input')?.value).toBe('id3');
+    expect(element.querySelector<HTMLInputElement>('.generated-access-token-value input')?.value).toBe('consurv_0123');
+  });
+
   it('should generate an access-token without a name if the name is empty', () => {
     component.name = ' ';
 

@@ -111,6 +111,9 @@ namespace ConSurvBackend.Core.Services
         /// <summary>Returns the SQL script that retrieves an access token by its value.</summary>
         string GetScriptGetAccessToken();
 
+        /// <summary>Returns the SQL script that deletes an access token by its value.</summary>
+        string GetScriptRemoveAccessToken();
+
         /// <summary>Returns the SQL script that retrieves all transitively inherited role ids for a given role.</summary>
         string GetScriptGetAllInheritedRoleIds();
 

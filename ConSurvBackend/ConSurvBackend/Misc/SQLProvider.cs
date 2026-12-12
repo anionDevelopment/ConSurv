@@ -54,6 +54,11 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("GetAccessToken");
         }
 
+        public string GetScriptRemoveAccessToken()
+        {
+            return this.LoadSQLScript("RemoveAccessToken");
+        }
+
         public string GetScriptGetAllAccessTokenForUser()
         {
             return this.LoadSQLScript("GetAllAccessTokenForUser");
