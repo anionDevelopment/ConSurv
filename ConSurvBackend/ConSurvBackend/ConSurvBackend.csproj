@@ -37,6 +37,7 @@
     <ErrorLog>..\Other\Resources\CodeAnalysisResult\ConSurvBackend.sarif</ErrorLog>
     <OutputType>Exe</OutputType>
     <DocumentationFile>..\Other\Artifacts\MetaInformation\ConSurvBackend.xml</DocumentationFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <StartupObject>ConSurvBackend.Core.Program</StartupObject>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
