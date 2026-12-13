@@ -19,6 +19,9 @@ using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.Logging.GRYLogger;
 using GRYLibrary.Core.APIServer.Services.Logger;
 using GRYLibrary.Core.APIServer;
+using GRYLibrary.Core.ExecutePrograms;
+using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.Internals;
 
 namespace ConSurvBackend.Tests.Testcases.Services
 {
@@ -32,6 +35,43 @@ namespace ConSurvBackend.Tests.Testcases.Services
             persistence = databasePersistence.Item1;
             persistence.Reset();
             ServicesForTests.CreateServices(persistence, timeService, registrationIsEnabled, out businessLogicService, out initializationService, out IAuthenticationService<User> _);
+        }
+
+        /// <remarks>
+        /// The health-check reports a camera as available by this method. It must use the state which the camera-management-service determined
+        /// for the camera, and not the record-state of the camera, which only says whether the camera records.
+        /// </remarks>
+        [TestMethod(DisplayName = nameof(CameraIsAvailableOnlyWhileTheCameraManagementServiceDeterminedItAsAvailableTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public void CameraIsAvailableOnlyWhileTheCameraManagementServiceDeterminedItAsAvailableTest()
+        {
+            // arrange
+            ITimeService timeService = new TimeService();
+            IPersistence persistence = ConSurvBackend.Tests.TestUtilities.Utilities.GetTransientPersistence().Item1;
+            persistence.Reset();
+            ServicesForTests.CreateServices(persistence, timeService, true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _, out IRuntimeData runtimeData);
+            initializationService.Initialize(new CommandlineParameter());
+            string cameraId = businessLogicService.CreateCamera("camera", "rtsp://camera.example.com/stream1");
+            Camera camera = businessLogicService.GetCameraById(cameraId);
+            ExternalProgramExecutor ffmpegProcess = new ExternalProgramExecutor("ffmpeg");
+            ExternalProgramExecutor mediaMTXProcess = new ExternalProgramExecutor("mediamtx");
+            string mediaMTXURL = "rtsp://localhost:8554/camera";
+
+            // act & assert
+            Assert.IsFalse(businessLogicService.IsAvailable(camera).Item1, "The camera-management-service did not determine a state yet.");
+
+            runtimeData.SetCameraInternals(new Starting(camera, ffmpegProcess, mediaMTXProcess, mediaMTXURL));
+            Assert.IsFalse(businessLogicService.IsAvailable(camera).Item1);
+
+            runtimeData.SetCameraInternals(new Available(camera, ffmpegProcess, mediaMTXProcess, mediaMTXURL));
+            (bool available, Exception? exception) = businessLogicService.IsAvailable(camera);
+            Assert.IsTrue(available);
+            Assert.IsNull(exception);
+
+            runtimeData.SetCameraInternals(new NotAvailable(camera));
+            (available, exception) = businessLogicService.IsAvailable(camera);
+            Assert.IsFalse(available);
+            Assert.IsInstanceOfType<DependencyNotAvailableException>(exception);
         }
 
         [TestMethod(DisplayName = nameof(DatabaseInitializationTest))]

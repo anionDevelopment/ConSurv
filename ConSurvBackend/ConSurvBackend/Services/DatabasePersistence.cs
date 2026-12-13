@@ -837,7 +837,12 @@ namespace ConSurvBackend.Core.Services
         }
         public void RemoveAccessToken(string accessToken)
         {
-            throw new NotImplementedException();
+            this.RunTransaction(nameof(RemoveAccessToken), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptRemoveAccessToken();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Value", accessToken));
+                return cmd.ExecuteNonQuery();
+            });
         }
 
         public ISet<AccessToken> GetAllAccessTokenOfUser(string userId)

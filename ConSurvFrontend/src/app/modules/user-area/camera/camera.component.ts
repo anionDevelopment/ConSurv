@@ -21,22 +21,28 @@ export class CameraComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   options: any = {}
   information: string = "";
+
+  /** Adds the access-token of the user to every request of the player (playlists and segments), because the stream requires an authentication. */
+  private readonly addAccessTokenToRequest = (options: any): any => {
+    options.headers = options.headers || {};
+    options.headers['X-AccessToken'] = this.storageService.getAccessToken();
+    return options;
+  };
+
   constructor(private activatedRoute: ActivatedRoute, private cameraService: CameraService, private storageService: StorageService, private streamingService: StreamingService, private configurationService: ConfigurationService) {
   }
 
   ngOnDestroy(): void {
+    (videojs as any).Vhs.xhr.offRequest(this.addAccessTokenToRequest);
+    this.destroy$.next();
+    this.destroy$.complete();
     if (this.player != null) {
       this.player.dispose();
     }
   }
 
   ngOnInit(): void {
-    const accessToken: string = this.storageService.getAccessToken();
-    (videojs as any).Vhs.xhr.beforeRequest = function (options: any) {
-      options.headers = options.headers || {};
-      options.headers['X-AccessToken'] = accessToken;
-      return options;
-    };
+    (videojs as any).Vhs.xhr.onRequest(this.addAccessTokenToRequest);
     this.activatedRoute.queryParams.pipe(
       switchMap(params => {
         if (params["cameraId"]) {

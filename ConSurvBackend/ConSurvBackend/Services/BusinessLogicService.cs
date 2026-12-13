@@ -270,14 +270,17 @@ namespace ConSurvBackend.Core.Services
         public (bool, Exception?) IsAvailable(Camera camera) => Semaphore(_Semaphore, () => this.IsAvailableCore(camera));
         private (bool, Exception?) IsAvailableCore(Camera camera)
         {
-            if (this.GetCurrentRecordingInformationCore(camera) is Available)
+            // The runtime-data is used here, because it is the state which the camera-management-service really determined for the camera
+            // (whether its media-processes run and provide its stream). The record-state is something else: it only says whether the camera records.
+            if (this._RuntimeData.GetCameraInternals().TryGetValue(camera.Id, out CameraInternalsBase? cameraInternals))
             {
-                return (true, null);
+                if (cameraInternals is Available)
+                {
+                    return (true, null);
+                }
+                return (false, new DependencyNotAvailableException($"Camera {camera.Id} is not available. Current state: {cameraInternals.GetType().Name}."));
             }
-            else
-            {
-                return (false, new DependencyNotAvailableException($"Camera {camera.Id} is not available."));
-            }
+            return (false, new DependencyNotAvailableException($"Camera {camera.Id} is not available. The camera-management-service did not determine its state yet."));
         }
 
         /// <inheritdoc />

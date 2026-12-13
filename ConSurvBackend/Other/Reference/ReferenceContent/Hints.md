@@ -53,7 +53,7 @@ To switch, set the type of `MotionDetector` to one of the types above (the exact
 
 When building or running the local test-services (e. g. via `scbuildcodeunits` or `task LocaltestserviceMariadbStart`) the start of the database-container can fail with an error like:
 
-```
+```text
 Error response from daemon: ports are not available: exposing port TCP 0.0.0.0:3306 -> 127.0.0.1:0: listen tcp 0.0.0.0:3306: bind: An attempt was made to access a socket in a way forbidden by its access permissions.
 ```
 

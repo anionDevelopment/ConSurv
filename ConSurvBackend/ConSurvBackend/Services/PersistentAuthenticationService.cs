@@ -32,7 +32,8 @@ namespace ConSurvBackend.Core.Services
         {
             AccessToken token = this._Persistence.GetAccessToken(accessToken);
             DateTimeOffset now = this._TimeService.GetCurrentTimeInUTCAsDateTimeOffset();
-            this._Log.Logger.Log($"Checked if access token {accessToken} is valid. Expired moment: {GRYLibrary.Core.Misc.Utilities.FormatTimestamp(token.ExpiredMoment, false)}; now: {GRYLibrary.Core.Misc.Utilities.FormatTimestamp(now, false)}");
+            //the access-token itself must not be written to the log, because read-access to the log would otherwise yield usable sessions.
+            this._Log.Logger.Log($"Checked if an access token is valid. Expired moment: {GRYLibrary.Core.Misc.Utilities.FormatTimestamp(token.ExpiredMoment, false)}; now: {GRYLibrary.Core.Misc.Utilities.FormatTimestamp(now, false)}");
             return now < token.ExpiredMoment;
         }
 
@@ -173,9 +174,10 @@ namespace ConSurvBackend.Core.Services
             return newAccessToken;
         }
 
+        /// <summary>Ends the session which belongs to the given access-token of a login by deleting the access-token, so that every further request with it is rejected.</summary>
         public void Logout(string accessToken)
         {
-            throw new NotImplementedException();
+            this._Persistence.RemoveAccessToken(accessToken);
         }
 
         public void Logout(ClaimsPrincipal user)

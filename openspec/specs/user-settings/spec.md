@@ -39,11 +39,11 @@ be stored for the user, so that it applies again after a new login and on anothe
 A user SHALL be able to choose on the settings-page in which format timestamps are shown. Every format SHALL show
 the offset of the time-zone, and a timestamp SHALL be shown in the time-zone of the device.
 
-| Format    | Example                      |
-| --------- | ---------------------------- |
-| Iso8601   | `2026-12-07 14:05:09 +01:00` |
-| American  | `12/07/2026 02:05 PM +01:00` |
-| European  | `07.12.2026 14:05 +01:00`    |
+| Format   | Example                      |
+| -------- | ---------------------------- |
+| Iso8601  | `2026-12-07 14:05:09 +01:00` |
+| American | `12/07/2026 02:05 PM +01:00` |
+| European | `07.12.2026 14:05 +01:00`    |
 
 #### Scenario: A timestamp is shown
 

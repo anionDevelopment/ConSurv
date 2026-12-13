@@ -19,6 +19,8 @@ optional name and an optional expiration-moment. Its value SHALL be generated wi
 
 - **WHEN** a user generates a token
 - **THEN** its value is shown once on the settings-page and is not retrievable afterwards
+- **AND** its id is shown together with its value, so that the user can assign the value to the token in the list of
+  tokens
 
 #### Scenario: A token is generated with an expiration-moment in the past
 
