@@ -1,4 +1,809 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ca">
-  <file id="ngi18n" original="ng.template" />
+  <file id="ngi18n" original="ng.template">
+    <unit id="admin.menu.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-area-container/admin-area-container.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin-menu:</source>
+        <target>Menú d' administració:</target>
+      </segment>
+    </unit>
+    <unit id="admindashobardtitle">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin dashboard</source>
+        <target>Tauler d' administració</target>
+      </segment>
+    </unit>
+    <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Use the profile-pictures of the users from Gravatar when available</source>
+        <target>Usa les imatges de perfil dels usuaris de Gravatar quan estiguin disponibles</target>
+      </segment>
+    </unit>
+    <unit id="admin.settings.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-settings/admin-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Settings</source>
+        <target>Arranjament</target>
+      </segment>
+    </unit>
+    <unit id="admin.user.works">
+      <notes>
+        <note category="location">src/app/modules/admin-area/user/user.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>user works!</source>
+        <target>l' usuari funciona!</target>
+      </segment>
+    </unit>
+    <unit id="admin.users-list.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/users-list/users-list.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>users</source>
+        <target>usuaris</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authenticated.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authenticated/hint-not-authenticated.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You must be authenticated for this action.</source>
+        <target>Heu d' autenticar- vos per aquesta acció.</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authorized.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authorized/hint-not-authorized.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You are not authorized for this action.</source>
+        <target>No esteu autoritzat per aquesta acció.</target>
+      </segment>
+    </unit>
+    <unit id="siteNotFound">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-found/hint-not-found.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Site not found</source>
+        <target>No s' ha trobat el lloc</target>
+      </segment>
+    </unit>
+    <unit id="logingreeting">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:2,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Welcome back, please login</source>
+        <target>Benvingut de nou, si us plau, inicieu la sessió</target>
+      </segment>
+    </unit>
+    <unit id="username">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Username</source>
+        <target>Nom d' usuari</target>
+      </segment>
+    </unit>
+    <unit id="password">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Password</source>
+        <target>Contrasenya</target>
+      </segment>
+    </unit>
+    <unit id="login.button.submit">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:14,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Login</source>
+        <target>Entrada</target>
+      </segment>
+    </unit>
+    <unit id="oidc_provider_label">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with</source>
+        <target>Connexió amb</target>
+      </segment>
+    </unit>
+    <unit id="oidc_login_button">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with selected provider</source>
+        <target>Entrada amb proveïdor seleccionat</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_loading">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Completing login, please wait...</source>
+        <target>S' està composant la sessió, espereu...</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_missing_params">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
+      </notes>
+      <segment state="translated">
+        <source>Missing OIDC callback parameters.</source>
+        <target>Falta paràmetres de crida OIDC.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_state_mismatch">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
+      </notes>
+      <segment state="translated">
+        <source>Invalid OIDC state. Please try logging in again.</source>
+        <target>Estat d' OIDC no vàlid. Si us plau, torneu- ho a provar.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_exchange_failed">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
+      </notes>
+      <segment state="translated">
+        <source>Login failed. Please try again.</source>
+        <target>L' accés ha fallat. Torneu-ho a provar.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Access tokens</source>
+        <target>Access fitxes</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.description">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
+        <target>Un testimoni d' accés permet a un client com l'app ConsurvViewer fer tot el que podeu fer, sense el vostre nom d' usuari i la vostra contrasenya. No pot accedir, canviar el teu compte o gestionar fitxes d'accés.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nom</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.validuntil">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Valid until</source>
+        <target>Vàlid fins</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generate">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Generate access token</source>
+        <target>Genera un testimoni d' accés</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generated">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
+      </notes>
+      <segment state="translated">
+        <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
+        <target>Copia ara el nou testimoni d' accés. No es torna a mostrar. Tingueu en compte el seu identificador també, la llista de sota identifica el testimoni només per la seva identificació.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>Id</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.value">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
+      </notes>
+      <segment state="translated">
+        <source>Access token</source>
+        <target>Testimoni d' accés</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
+      </notes>
+      <segment state="translated">
+        <source>You have not generated an access token yet.</source>
+        <target>Encara no heu generat cap testimoni d' accés.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nom</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>Id</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.expiredmoment">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
+      </notes>
+      <segment state="translated">
+        <source>Expires</source>
+        <target>Caduca</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.never">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
+      </notes>
+      <segment state="translated">
+        <source>Never</source>
+        <target>Mai</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Opcions</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.delete">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+      </notes>
+      <segment state="translated">
+        <source>Delete access token</source>
+        <target>Esborra el testimoni d' accés</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:2</note>
+      </notes>
+      <segment state="translated">
+        <source>preview</source>
+        <target>vista prèvia</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt.large">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:5</note>
+      </notes>
+      <segment state="translated">
+        <source>large preview</source>
+        <target>vista prèvia gran</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-up">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Move up</source>
+        <target>Mou amunt</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-left">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+      </notes>
+      <segment state="translated">
+        <source>Move left</source>
+        <target>Mou a l' esquerra</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-right">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+      </notes>
+      <segment state="translated">
+        <source>Move right</source>
+        <target>Mou a la dreta</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-down">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Move down</source>
+        <target>Mou avall</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-in">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom in</source>
+        <target>Amplia</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-out">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom out</source>
+        <target>Redueix</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.preview">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Vista prèvia</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:12</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>Id</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nom</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:21,22</note>
+      </notes>
+      <segment state="translated">
+        <source>Mode</source>
+        <target>Mode</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.state">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:27,28</note>
+      </notes>
+      <segment state="translated">
+        <source>State</source>
+        <target>Estat</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:33,34</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Opcions</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.edit">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Edita la càmera</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.remove">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+      </notes>
+      <segment state="translated">
+        <source>Remove camera</source>
+        <target>Elimina càmera</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.add">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+      </notes>
+      <segment state="translated">
+        <source>Add camera</source>
+        <target>Afegeix càmera</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:1,3</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Edita la càmera</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nom</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: Entrance-camera</source>
+        <target>Exemple: Entrance- va tornar</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Stream-URL</source>
+        <target>URL del corrent de dades</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:11</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: rtsp://example.com</source>
+        <target>Exemple: rtsp://exemple.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Can receive ONVIF-commands.</source>
+        <target>Es poden obtenir les ordres ONVIF.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-URL</source>
+        <target>URL DE ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: http://192.168.1.100:8000</source>
+        <target>Exemple: http://192.168. 1, 100: 800</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Username</source>
+        <target>Nom d' usuari ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: admin</source>
+        <target>Exemple: administrador</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-password">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Password</source>
+        <target>AVIF-DeVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.record-mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode</source>
+        <target>Mode de gravació</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Sense gravació</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Enregistra sempre</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Enregistra els moviments</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.cancel">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
+      </notes>
+      <segment state="translated">
+        <source>Cancel</source>
+        <target>Cancel· la</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.save">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
+      </notes>
+      <segment state="translated">
+        <source>Save</source>
+        <target>Desa</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Sense gravació</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Enregistra sempre</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Enregistra els moviments</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode unknown</source>
+        <target>El mode de gravació és desconegut</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state not available</source>
+        <target>No està disponible l' estat de registre</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.currently-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>Currently recording</source>
+        <target>S' està gravant actualment</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.idle">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Idle</source>
+        <target>Inactiu</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:8</note>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Not available</source>
+        <target>No disponible</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state unknown</source>
+        <target>Desconegut de registre</target>
+      </segment>
+    </unit>
+    <unit id="user.menu.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-area-container/user-area-container.component.html:4,5</note>
+      </notes>
+      <segment state="translated">
+        <source>User-menu:</source>
+        <target>Menú d' usuari:</target>
+      </segment>
+    </unit>
+    <unit id="user.dashboard.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Hola</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Hola</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.logout">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Logout</source>
+        <target>Surt</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>settings</source>
+        <target>arranjament</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Color scheme</source>
+        <target>Esquema de color</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.language">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Language</source>
+        <target>Idioma</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.timeformat">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14,15</note>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:17</note>
+      </notes>
+      <segment state="translated">
+        <source>Time format</source>
+        <target>Format d' hora</target>
+      </segment>
+    </unit>
+    <unit id="time_format_iso8601">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:19,21</note>
+      </notes>
+      <segment state="translated">
+        <source>ISO 8601</source>
+        <target>ISO 8601</target>
+      </segment>
+    </unit>
+    <unit id="time_format_american">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:25,27</note>
+      </notes>
+      <segment state="translated">
+        <source>American</source>
+        <target>Americà</target>
+      </segment>
+    </unit>
+    <unit id="time_format_european">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:31,33</note>
+      </notes>
+      <segment state="translated">
+        <source>European</source>
+        <target>Europeu</target>
+      </segment>
+    </unit>
+  </file>
 </xliff>

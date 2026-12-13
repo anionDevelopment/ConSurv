@@ -36,7 +36,6 @@
           "ko": "Other/Resources/Translations/messages.ko.xlf",
           "ms": "Other/Resources/Translations/messages.ms.xlf",
           "nl": "Other/Resources/Translations/messages.nl.xlf",
-          "ms-SG": "Other/Resources/Translations/messages.ms-SG.xlf",
           "nb": "Other/Resources/Translations/messages.nb.xlf",
           "pl": "Other/Resources/Translations/messages.pl.xlf",
           "pt": "Other/Resources/Translations/messages.pt.xlf",
@@ -76,11 +75,9 @@
           "lt": "Other/Resources/Translations/messages.lt.xlf",
           "mn": "Other/Resources/Translations/messages.mn.xlf",
           "my": "Other/Resources/Translations/messages.my.xlf",
-          "ph": "Other/Resources/Translations/messages.ph.xlf",
           "pt-BR": "Other/Resources/Translations/messages.pt-BR.xlf",
           "ro": "Other/Resources/Translations/messages.ro.xlf",
           "tk": "Other/Resources/Translations/messages.tk.xlf",
-          "tl": "Other/Resources/Translations/messages.tl.xlf",
           "tr": "Other/Resources/Translations/messages.tr.xlf",
           "uk": "Other/Resources/Translations/messages.uk.xlf",
           "sq": "Other/Resources/Translations/messages.sq.xlf",
@@ -250,8 +247,9 @@
           "defaultConfiguration": "QualityCheck"
         },
         "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "builder": "@angular/build:extract-i18n",
           "options": {
+            "buildTarget": "ConSurvFrontend:build:Development",
             "outputPath": "Other/Resources/Translations",
             "format": "xlf2",
             "outFile": "messages.xlf"
