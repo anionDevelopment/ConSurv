@@ -44,7 +44,7 @@ Keeping ConSurv on a single, reliable transport-path is therefore the preferred 
 
 An RTSP-source used with ConSurv must support the TCP-interleaved transport. All common IP-cameras and standalone RTSP-servers do. Minimalistic broadcasters that only emit RTP-over-UDP will not work; FFmpeg reports this as:
 
-```
+```text
 method SETUP failed: 461 Unsupported transport
 Protocol not supported
 ```

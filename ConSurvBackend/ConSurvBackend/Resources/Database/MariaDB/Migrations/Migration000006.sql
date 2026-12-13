@@ -1,13 +1,15 @@
 -- Every setting of a user gets a table of its own, so that the database itself can guarantee which values are valid. The names of these tables begin with "UserSettings".
--- The former generic key-value-store `UserSettings` only ever held the key "Theme", so it becomes the table for exactly that setting.
--- A row with another key or with a value which is not a color-scheme was never read as anything else than the default "system", so removing it changes nothing for the user.
-RENAME TABLE `UserSettings` TO `UserSettingsTheme`;
-DELETE FROM `UserSettingsTheme` WHERE `Key`<>'Theme' OR `Value` NOT IN ('system', 'light', 'dark');
-ALTER TABLE `UserSettingsTheme` DROP PRIMARY KEY;
-ALTER TABLE `UserSettingsTheme` DROP COLUMN `Key`;
-ALTER TABLE `UserSettingsTheme` CHANGE COLUMN `Value` `Theme` varchar(255) not null COLLATE utf8mb4_unicode_ci;
-ALTER TABLE `UserSettingsTheme` ADD CONSTRAINT `PK_UserSettingsTheme` PRIMARY KEY (`UserId`);
-ALTER TABLE `UserSettingsTheme` ADD CONSTRAINT `CK_UserSettingsTheme_Theme` CHECK (`Theme` IN ('system', 'light', 'dark'));
+-- The former generic key-value-store `UserSettings` only ever held the key "Theme", so the table `UserSettingsTheme` for exactly that setting replaces it.
+-- A row with another key or with a value which is not a color-scheme was never read as anything else than the default "system", so not taking it over changes nothing for the user.
+-- The table is created and filled instead of renaming and altering `UserSettings`: MariaDB can not rebuild a table which was renamed before when its data-directory is located on a case-insensitive file-system (lower_case_table_names=2).
+CREATE TABLE `UserSettingsTheme` (
+    `UserId` varchar(255) not null,
+    `Theme` varchar(255) not null COLLATE utf8mb4_unicode_ci,
+    CONSTRAINT `PK_UserSettingsTheme` PRIMARY KEY (`UserId`),
+    CONSTRAINT `CK_UserSettingsTheme_Theme` CHECK (`Theme` IN ('system', 'light', 'dark'))
+) CHARACTER SET=utf8mb4;
+INSERT INTO `UserSettingsTheme`(`UserId`, `Theme`) SELECT `UserId`, `Value` FROM `UserSettings` WHERE `Key`='Theme' AND `Value` IN ('system', 'light', 'dark');
+DROP TABLE `UserSettings`;
 
 -- The format in which a user wants timestamps to be shown. The entry is optional; a user without one gets "Iso8601".
 CREATE TABLE `UserSettingsTimeFormat` (

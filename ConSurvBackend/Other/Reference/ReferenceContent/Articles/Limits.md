@@ -37,7 +37,7 @@ This means that a machine with a GeForce-GPU can serve **at most 8 cameras with 
 
 When the encode-session cannot be created, FFmpeg terminates immediately during startup with a message such as:
 
-```
+```text
 [h264_nvenc] No capable devices found
 [h264_nvenc] OpenEncodeSessionEx failed: incompatible client key (21)
 ```

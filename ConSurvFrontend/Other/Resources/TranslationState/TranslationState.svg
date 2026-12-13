@@ -1,0 +1,515 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" class="marks" width="1078" height="1194" viewBox="0 0 1078 1194">
+  <rect width="1078" height="1194" fill="#fcfcfb" />
+  <g fill="none" stroke-miterlimit="4" transform="translate(28,5)">
+    <g class="mark-group role-frame root" role="graphics-object" aria-roledescription="group mark container">
+      <g transform="translate(0,0)">
+        <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" />
+        <g>
+          <g class="mark-group role-scope concat_0_group" role="graphics-object" aria-roledescription="group mark container">
+            <g transform="translate(0,0)">
+              <path class="background" aria-hidden="true" d="M0,0h400v1152h-400Z" />
+              <g>
+                <g class="mark-group role-axis" aria-hidden="true">
+                  <g transform="translate(0.5,1152.5)">
+                    <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+                    <g>
+                      <g class="mark-rule role-axis-grid" pointer-events="none">
+                        <line transform="translate(0,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(40,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(80,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(120,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(160,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(200,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(240,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(280,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(320,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(360,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                        <line transform="translate(400,0)" x2="0" y2="-1152" stroke="#ddd" stroke-width="1" opacity="1" />
+                      </g>
+                    </g>
+                    <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                  </g>
+                </g>
+                <g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="X-axis titled 'Share of translation-units' for a linear scale with values from 0% to 100%">
+                  <g transform="translate(0.5,1152.5)">
+                    <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+                    <g>
+                      <g class="mark-rule role-axis-tick" pointer-events="none">
+                        <line transform="translate(0,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(40,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(80,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(120,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(160,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(200,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(240,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(280,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(320,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(360,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(400,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                      </g>
+                      <g class="mark-text role-axis-label" pointer-events="none">
+                        <text text-anchor="start" transform="translate(0,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">0%</text>
+                        <text text-anchor="middle" transform="translate(40,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">10%</text>
+                        <text text-anchor="middle" transform="translate(80,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">20%</text>
+                        <text text-anchor="middle" transform="translate(120,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">30%</text>
+                        <text text-anchor="middle" transform="translate(160,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">40%</text>
+                        <text text-anchor="middle" transform="translate(200,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">50%</text>
+                        <text text-anchor="middle" transform="translate(240,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">60%</text>
+                        <text text-anchor="middle" transform="translate(280,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">70%</text>
+                        <text text-anchor="middle" transform="translate(320,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">80%</text>
+                        <text text-anchor="middle" transform="translate(360,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">90%</text>
+                        <text text-anchor="end" transform="translate(400,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">100%</text>
+                      </g>
+                      <g class="mark-rule role-axis-domain" pointer-events="none">
+                        <line transform="translate(0,0)" x2="400" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                      </g>
+                      <g class="mark-text role-axis-title" pointer-events="none">
+                        <text text-anchor="middle" transform="translate(200,30)" font-family="sans-serif" font-size="11px" font-weight="bold" fill="#000" opacity="1">Share of translation-units</text>
+                      </g>
+                    </g>
+                    <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                  </g>
+                </g>
+                <g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="Y-axis for a discrete scale with 48 values: af, ar, bn, cs, da, ending with zh">
+                  <g transform="translate(0.5,0.5)">
+                    <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+                    <g>
+                      <g class="mark-rule role-axis-tick" pointer-events="none">
+                        <line transform="translate(0,12)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,36)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,60)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,84)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,108)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,132)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,156)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,180)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,204)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,228)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,252)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,276)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,300)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,324)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,348)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,372)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,396)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,420)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,444)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,468)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,492)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,516)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,540)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,564)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,588)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,612)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,636)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,660)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,684)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,708)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,732)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,756)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,780)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,804)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,828)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,852)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,876)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,900)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,924)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,948)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,972)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,996)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,1020)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,1044)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,1068)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,1092)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,1116)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                        <line transform="translate(0,1140)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                      </g>
+                      <g class="mark-text role-axis-label" pointer-events="none">
+                        <text text-anchor="end" transform="translate(-7,14.500000000000046)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">af</text>
+                        <text text-anchor="end" transform="translate(-7,38.50000000000004)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ar</text>
+                        <text text-anchor="end" transform="translate(-7,62.50000000000004)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">bn</text>
+                        <text text-anchor="end" transform="translate(-7,86.50000000000004)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">cs</text>
+                        <text text-anchor="end" transform="translate(-7,110.50000000000004)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">da</text>
+                        <text text-anchor="end" transform="translate(-7,134.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">de</text>
+                        <text text-anchor="end" transform="translate(-7,158.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">el</text>
+                        <text text-anchor="end" transform="translate(-7,182.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">es</text>
+                        <text text-anchor="end" transform="translate(-7,206.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">et</text>
+                        <text text-anchor="end" transform="translate(-7,230.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">fa</text>
+                        <text text-anchor="end" transform="translate(-7,254.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">fi</text>
+                        <text text-anchor="end" transform="translate(-7,278.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">fr</text>
+                        <text text-anchor="end" transform="translate(-7,302.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ga</text>
+                        <text text-anchor="end" transform="translate(-7,326.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">he</text>
+                        <text text-anchor="end" transform="translate(-7,350.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">hi</text>
+                        <text text-anchor="end" transform="translate(-7,374.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">hr</text>
+                        <text text-anchor="end" transform="translate(-7,398.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">hu</text>
+                        <text text-anchor="end" transform="translate(-7,422.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">id</text>
+                        <text text-anchor="end" transform="translate(-7,446.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">is</text>
+                        <text text-anchor="end" transform="translate(-7,470.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">it</text>
+                        <text text-anchor="end" transform="translate(-7,494.50000000000006)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ja</text>
+                        <text text-anchor="end" transform="translate(-7,518.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ka</text>
+                        <text text-anchor="end" transform="translate(-7,542.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">kk</text>
+                        <text text-anchor="end" transform="translate(-7,566.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">km</text>
+                        <text text-anchor="end" transform="translate(-7,590.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ko</text>
+                        <text text-anchor="end" transform="translate(-7,614.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ky</text>
+                        <text text-anchor="end" transform="translate(-7,638.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">lo</text>
+                        <text text-anchor="end" transform="translate(-7,662.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">lt</text>
+                        <text text-anchor="end" transform="translate(-7,686.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">lv</text>
+                        <text text-anchor="end" transform="translate(-7,710.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">mn</text>
+                        <text text-anchor="end" transform="translate(-7,734.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ms</text>
+                        <text text-anchor="end" transform="translate(-7,758.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">my</text>
+                        <text text-anchor="end" transform="translate(-7,782.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">nb</text>
+                        <text text-anchor="end" transform="translate(-7,806.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">nl</text>
+                        <text text-anchor="end" transform="translate(-7,830.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ph</text>
+                        <text text-anchor="end" transform="translate(-7,854.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">pl</text>
+                        <text text-anchor="end" transform="translate(-7,878.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">pt</text>
+                        <text text-anchor="end" transform="translate(-7,902.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ro</text>
+                        <text text-anchor="end" transform="translate(-7,926.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ru</text>
+                        <text text-anchor="end" transform="translate(-7,950.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">sv</text>
+                        <text text-anchor="end" transform="translate(-7,974.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">th</text>
+                        <text text-anchor="end" transform="translate(-7,998.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">tk</text>
+                        <text text-anchor="end" transform="translate(-7,1022.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">tl</text>
+                        <text text-anchor="end" transform="translate(-7,1046.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">tr</text>
+                        <text text-anchor="end" transform="translate(-7,1070.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">uk</text>
+                        <text text-anchor="end" transform="translate(-7,1094.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">ur</text>
+                        <text text-anchor="end" transform="translate(-7,1118.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">vi</text>
+                        <text text-anchor="end" transform="translate(-7,1142.5)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">zh</text>
+                      </g>
+                      <g class="mark-rule role-axis-domain" pointer-events="none">
+                        <line transform="translate(0,0)" x2="0" y2="1152" stroke="#888" stroke-width="1" opacity="1" />
+                      </g>
+                    </g>
+                    <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                  </g>
+                </g>
+                <g class="mark-rect role-mark concat_0_marks" role="graphics-object" aria-roledescription="rect mark container">
+                  <path aria-label="percentage: NaN%; language: af; state: Initial; state_order: 0; Language: af; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1.2000000000000455h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: af; state: Translated; state_order: 1; Language: af; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1.2000000000000455h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: af; state: Reviewed; state_order: 2; Language: af; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1.2000000000000455h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: af; state: Final; state_order: 3; Language: af; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1.2000000000000455h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ar; state: Initial; state_order: 0; Language: ar; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,25.200000000000045h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ar; state: Translated; state_order: 1; Language: ar; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,25.200000000000045h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ar; state: Reviewed; state_order: 2; Language: ar; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,25.200000000000045h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ar; state: Final; state_order: 3; Language: ar; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,25.200000000000045h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: bn; state: Initial; state_order: 0; Language: bn; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,49.200000000000045h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: bn; state: Translated; state_order: 1; Language: bn; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,49.200000000000045h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: bn; state: Reviewed; state_order: 2; Language: bn; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,49.200000000000045h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: bn; state: Final; state_order: 3; Language: bn; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,49.200000000000045h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: cs; state: Initial; state_order: 0; Language: cs; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,73.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: cs; state: Translated; state_order: 1; Language: cs; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,73.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: cs; state: Reviewed; state_order: 2; Language: cs; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,73.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: cs; state: Final; state_order: 3; Language: cs; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,73.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: da; state: Initial; state_order: 0; Language: da; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,97.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: da; state: Translated; state_order: 1; Language: da; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,97.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: da; state: Reviewed; state_order: 2; Language: da; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,97.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: da; state: Final; state_order: 3; Language: da; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,97.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: de; state: Initial; state_order: 0; Language: de; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,121.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: de; state: Translated; state_order: 1; Language: de; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,121.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: de; state: Reviewed; state_order: 2; Language: de; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,121.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: de; state: Final; state_order: 3; Language: de; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,121.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: el; state: Initial; state_order: 0; Language: el; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,145.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: el; state: Translated; state_order: 1; Language: el; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,145.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: el; state: Reviewed; state_order: 2; Language: el; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,145.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: el; state: Final; state_order: 3; Language: el; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,145.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: es; state: Initial; state_order: 0; Language: es; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,169.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: es; state: Translated; state_order: 1; Language: es; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,169.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: es; state: Reviewed; state_order: 2; Language: es; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,169.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: es; state: Final; state_order: 3; Language: es; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,169.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: et; state: Initial; state_order: 0; Language: et; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,193.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: et; state: Translated; state_order: 1; Language: et; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,193.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: et; state: Reviewed; state_order: 2; Language: et; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,193.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: et; state: Final; state_order: 3; Language: et; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,193.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: fa; state: Initial; state_order: 0; Language: fa; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,217.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: fa; state: Translated; state_order: 1; Language: fa; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,217.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: fa; state: Reviewed; state_order: 2; Language: fa; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,217.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: fa; state: Final; state_order: 3; Language: fa; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,217.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: fi; state: Initial; state_order: 0; Language: fi; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,241.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: fi; state: Translated; state_order: 1; Language: fi; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,241.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: fi; state: Reviewed; state_order: 2; Language: fi; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,241.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: fi; state: Final; state_order: 3; Language: fi; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,241.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: fr; state: Initial; state_order: 0; Language: fr; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,265.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: fr; state: Translated; state_order: 1; Language: fr; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,265.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: fr; state: Reviewed; state_order: 2; Language: fr; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,265.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: fr; state: Final; state_order: 3; Language: fr; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,265.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ga; state: Initial; state_order: 0; Language: ga; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,289.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ga; state: Translated; state_order: 1; Language: ga; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,289.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ga; state: Reviewed; state_order: 2; Language: ga; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,289.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ga; state: Final; state_order: 3; Language: ga; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,289.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: he; state: Initial; state_order: 0; Language: he; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,313.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: he; state: Translated; state_order: 1; Language: he; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,313.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: he; state: Reviewed; state_order: 2; Language: he; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,313.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: he; state: Final; state_order: 3; Language: he; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,313.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: hi; state: Initial; state_order: 0; Language: hi; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,337.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: hi; state: Translated; state_order: 1; Language: hi; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,337.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: hi; state: Reviewed; state_order: 2; Language: hi; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,337.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: hi; state: Final; state_order: 3; Language: hi; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,337.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: hr; state: Initial; state_order: 0; Language: hr; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,361.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: hr; state: Translated; state_order: 1; Language: hr; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,361.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: hr; state: Reviewed; state_order: 2; Language: hr; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,361.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: hr; state: Final; state_order: 3; Language: hr; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,361.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: hu; state: Initial; state_order: 0; Language: hu; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,385.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: hu; state: Translated; state_order: 1; Language: hu; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,385.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: hu; state: Reviewed; state_order: 2; Language: hu; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,385.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: hu; state: Final; state_order: 3; Language: hu; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,385.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: id; state: Initial; state_order: 0; Language: id; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,409.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: id; state: Translated; state_order: 1; Language: id; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,409.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: id; state: Reviewed; state_order: 2; Language: id; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,409.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: id; state: Final; state_order: 3; Language: id; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,409.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: is; state: Initial; state_order: 0; Language: is; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,433.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: is; state: Translated; state_order: 1; Language: is; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,433.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: is; state: Reviewed; state_order: 2; Language: is; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,433.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: is; state: Final; state_order: 3; Language: is; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,433.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: it; state: Initial; state_order: 0; Language: it; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,457.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: it; state: Translated; state_order: 1; Language: it; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,457.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: it; state: Reviewed; state_order: 2; Language: it; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,457.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: it; state: Final; state_order: 3; Language: it; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,457.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ja; state: Initial; state_order: 0; Language: ja; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,481.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ja; state: Translated; state_order: 1; Language: ja; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,481.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ja; state: Reviewed; state_order: 2; Language: ja; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,481.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ja; state: Final; state_order: 3; Language: ja; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,481.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ka; state: Initial; state_order: 0; Language: ka; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,505.20000000000005h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ka; state: Translated; state_order: 1; Language: ka; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,505.20000000000005h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ka; state: Reviewed; state_order: 2; Language: ka; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,505.20000000000005h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ka; state: Final; state_order: 3; Language: ka; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,505.20000000000005h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: kk; state: Initial; state_order: 0; Language: kk; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,529.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: kk; state: Translated; state_order: 1; Language: kk; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,529.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: kk; state: Reviewed; state_order: 2; Language: kk; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,529.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: kk; state: Final; state_order: 3; Language: kk; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,529.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: km; state: Initial; state_order: 0; Language: km; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,553.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: km; state: Translated; state_order: 1; Language: km; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,553.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: km; state: Reviewed; state_order: 2; Language: km; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,553.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: km; state: Final; state_order: 3; Language: km; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,553.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ko; state: Initial; state_order: 0; Language: ko; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,577.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ko; state: Translated; state_order: 1; Language: ko; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,577.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ko; state: Reviewed; state_order: 2; Language: ko; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,577.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ko; state: Final; state_order: 3; Language: ko; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,577.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ky; state: Initial; state_order: 0; Language: ky; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,601.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ky; state: Translated; state_order: 1; Language: ky; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,601.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ky; state: Reviewed; state_order: 2; Language: ky; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,601.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ky; state: Final; state_order: 3; Language: ky; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,601.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: lo; state: Initial; state_order: 0; Language: lo; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,625.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: lo; state: Translated; state_order: 1; Language: lo; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,625.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: lo; state: Reviewed; state_order: 2; Language: lo; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,625.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: lo; state: Final; state_order: 3; Language: lo; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,625.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: lt; state: Initial; state_order: 0; Language: lt; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,649.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: lt; state: Translated; state_order: 1; Language: lt; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,649.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: lt; state: Reviewed; state_order: 2; Language: lt; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,649.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: lt; state: Final; state_order: 3; Language: lt; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,649.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: lv; state: Initial; state_order: 0; Language: lv; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,673.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: lv; state: Translated; state_order: 1; Language: lv; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,673.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: lv; state: Reviewed; state_order: 2; Language: lv; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,673.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: lv; state: Final; state_order: 3; Language: lv; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,673.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: mn; state: Initial; state_order: 0; Language: mn; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,697.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: mn; state: Translated; state_order: 1; Language: mn; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,697.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: mn; state: Reviewed; state_order: 2; Language: mn; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,697.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: mn; state: Final; state_order: 3; Language: mn; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,697.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ms; state: Initial; state_order: 0; Language: ms; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,721.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ms; state: Translated; state_order: 1; Language: ms; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,721.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ms; state: Reviewed; state_order: 2; Language: ms; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,721.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ms; state: Final; state_order: 3; Language: ms; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,721.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: my; state: Initial; state_order: 0; Language: my; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,745.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: my; state: Translated; state_order: 1; Language: my; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,745.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: my; state: Reviewed; state_order: 2; Language: my; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,745.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: my; state: Final; state_order: 3; Language: my; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,745.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: nb; state: Initial; state_order: 0; Language: nb; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,769.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: nb; state: Translated; state_order: 1; Language: nb; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,769.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: nb; state: Reviewed; state_order: 2; Language: nb; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,769.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: nb; state: Final; state_order: 3; Language: nb; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,769.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: nl; state: Initial; state_order: 0; Language: nl; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,793.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: nl; state: Translated; state_order: 1; Language: nl; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,793.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: nl; state: Reviewed; state_order: 2; Language: nl; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,793.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: nl; state: Final; state_order: 3; Language: nl; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,793.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ph; state: Initial; state_order: 0; Language: ph; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,817.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ph; state: Translated; state_order: 1; Language: ph; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,817.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ph; state: Reviewed; state_order: 2; Language: ph; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,817.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ph; state: Final; state_order: 3; Language: ph; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,817.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: pl; state: Initial; state_order: 0; Language: pl; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,841.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: pl; state: Translated; state_order: 1; Language: pl; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,841.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: pl; state: Reviewed; state_order: 2; Language: pl; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,841.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: pl; state: Final; state_order: 3; Language: pl; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,841.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: pt; state: Initial; state_order: 0; Language: pt; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,865.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: pt; state: Translated; state_order: 1; Language: pt; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,865.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: pt; state: Reviewed; state_order: 2; Language: pt; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,865.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: pt; state: Final; state_order: 3; Language: pt; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,865.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ro; state: Initial; state_order: 0; Language: ro; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,889.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ro; state: Translated; state_order: 1; Language: ro; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,889.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ro; state: Reviewed; state_order: 2; Language: ro; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,889.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ro; state: Final; state_order: 3; Language: ro; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,889.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ru; state: Initial; state_order: 0; Language: ru; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,913.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ru; state: Translated; state_order: 1; Language: ru; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,913.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ru; state: Reviewed; state_order: 2; Language: ru; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,913.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ru; state: Final; state_order: 3; Language: ru; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,913.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: sv; state: Initial; state_order: 0; Language: sv; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,937.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: sv; state: Translated; state_order: 1; Language: sv; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,937.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: sv; state: Reviewed; state_order: 2; Language: sv; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,937.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: sv; state: Final; state_order: 3; Language: sv; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,937.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: th; state: Initial; state_order: 0; Language: th; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,961.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: th; state: Translated; state_order: 1; Language: th; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,961.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: th; state: Reviewed; state_order: 2; Language: th; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,961.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: th; state: Final; state_order: 3; Language: th; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,961.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: tk; state: Initial; state_order: 0; Language: tk; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,985.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: tk; state: Translated; state_order: 1; Language: tk; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,985.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: tk; state: Reviewed; state_order: 2; Language: tk; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,985.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: tk; state: Final; state_order: 3; Language: tk; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,985.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: tl; state: Initial; state_order: 0; Language: tl; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1009.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: tl; state: Translated; state_order: 1; Language: tl; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1009.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: tl; state: Reviewed; state_order: 2; Language: tl; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1009.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: tl; state: Final; state_order: 3; Language: tl; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1009.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: tr; state: Initial; state_order: 0; Language: tr; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1033.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: tr; state: Translated; state_order: 1; Language: tr; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1033.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: tr; state: Reviewed; state_order: 2; Language: tr; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1033.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: tr; state: Final; state_order: 3; Language: tr; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1033.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: uk; state: Initial; state_order: 0; Language: uk; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1057.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: uk; state: Translated; state_order: 1; Language: uk; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1057.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: uk; state: Reviewed; state_order: 2; Language: uk; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1057.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: uk; state: Final; state_order: 3; Language: uk; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1057.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: ur; state: Initial; state_order: 0; Language: ur; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1081.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: ur; state: Translated; state_order: 1; Language: ur; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1081.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: ur; state: Reviewed; state_order: 2; Language: ur; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1081.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: ur; state: Final; state_order: 3; Language: ur; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1081.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: vi; state: Initial; state_order: 0; Language: vi; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1105.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: vi; state: Translated; state_order: 1; Language: vi; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1105.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: vi; state: Reviewed; state_order: 2; Language: vi; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1105.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: vi; state: Final; state_order: 3; Language: vi; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1105.2h0v21.6h0Z" fill="#0d366b" />
+                  <path aria-label="percentage: NaN%; language: zh; state: Initial; state_order: 0; Language: zh; State: Initial; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1129.2h0v21.6h0Z" fill="#86b6ef" />
+                  <path aria-label="percentage: NaN%; language: zh; state: Translated; state_order: 1; Language: zh; State: Translated; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1129.2h0v21.6h0Z" fill="#3987e5" />
+                  <path aria-label="percentage: NaN%; language: zh; state: Reviewed; state_order: 2; Language: zh; State: Reviewed; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1129.2h0v21.6h0Z" fill="#1c5cab" />
+                  <path aria-label="percentage: NaN%; language: zh; state: Final; state_order: 3; Language: zh; State: Final; Share: 0.0%" role="graphics-symbol" aria-roledescription="bar" d="M0,1129.2h0v21.6h0Z" fill="#0d366b" />
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" display="none" />
+            </g>
+          </g>
+          <g class="mark-group role-scope concat_1_group" role="graphics-object" aria-roledescription="group mark container">
+            <g transform="translate(421,0)">
+              <path class="background" aria-hidden="true" d="M0,0h220v1152h-220Z" />
+              <g>
+                <g class="mark-text role-mark concat_1_marks" role="graphics-object" aria-roledescription="text mark container">
+                  <text aria-label="language: af; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,15)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ar; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,39)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: bn; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,63)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: cs; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,87)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: da; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,111)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: de; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,135)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: el; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,159)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: es; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,183)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: et; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,207)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: fa; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,231)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: fi; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,255)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: fr; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,279)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ga; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,303)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: he; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,327)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: hi; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,351)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: hr; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,375)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: hu; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,399)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: id; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,423)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: is; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,447)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: it; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,471)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ja; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,495)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ka; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,519)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: kk; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,543)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: km; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,567)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ko; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,591)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ky; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,615)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: lo; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,639)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: lt; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,663)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: lv; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,687)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: mn; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,711)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ms; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,735)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: my; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,759)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: nb; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,783)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: nl; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,807)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ph; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,831)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: pl; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,855)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: pt; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,879)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ro; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,903)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ru; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,927)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: sv; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,951)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: th; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,975)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: tk; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,999)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: tl; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,1023)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: tr; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,1047)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: uk; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,1071)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: ur; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,1095)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: vi; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,1119)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                  <text aria-label="language: zh; label: Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%" role="graphics-symbol" aria-roledescription="text mark" text-anchor="start" transform="translate(0,1143)" font-family="sans-serif" font-size="11px" fill="#52514e">Initial: 0%; Translated: 0%; Reviewed: 0%; Final: 0%</text>
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" display="none" />
+            </g>
+          </g>
+          <g class="mark-group role-legend" role="graphics-symbol" aria-roledescription="legend" aria-label="Symbol legend titled 'Translation state' for fill color with 4 values: Initial, Translated, Reviewed, Final">
+            <g transform="translate(896,0)">
+              <path class="background" aria-hidden="true" d="M0,0h149v66h-149Z" pointer-events="none" />
+              <g>
+                <g class="mark-group role-legend-entry">
+                  <g transform="translate(0,16)">
+                    <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+                    <g>
+                      <g class="mark-group role-scope" role="graphics-object" aria-roledescription="group mark container">
+                        <g transform="translate(0,0)">
+                          <path class="background" aria-hidden="true" d="M0,0h96v11h-96Z" pointer-events="none" opacity="1" />
+                          <g>
+                            <g class="mark-symbol role-legend-symbol" pointer-events="none">
+                              <path transform="translate(6,6)" d="M-5,-5h10v10h-10Z" fill="#86b6ef" stroke-width="1.5" opacity="1" />
+                            </g>
+                            <g class="mark-text role-legend-label" pointer-events="none">
+                              <text text-anchor="start" transform="translate(16,9)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Initial</text>
+                            </g>
+                          </g>
+                          <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                        </g>
+                        <g transform="translate(0,13)">
+                          <path class="background" aria-hidden="true" d="M0,0h96v11h-96Z" pointer-events="none" opacity="1" />
+                          <g>
+                            <g class="mark-symbol role-legend-symbol" pointer-events="none">
+                              <path transform="translate(6,6)" d="M-5,-5h10v10h-10Z" fill="#3987e5" stroke-width="1.5" opacity="1" />
+                            </g>
+                            <g class="mark-text role-legend-label" pointer-events="none">
+                              <text text-anchor="start" transform="translate(16,9)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Translated</text>
+                            </g>
+                          </g>
+                          <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                        </g>
+                        <g transform="translate(0,26)">
+                          <path class="background" aria-hidden="true" d="M0,0h96v11h-96Z" pointer-events="none" opacity="1" />
+                          <g>
+                            <g class="mark-symbol role-legend-symbol" pointer-events="none">
+                              <path transform="translate(6,6)" d="M-5,-5h10v10h-10Z" fill="#1c5cab" stroke-width="1.5" opacity="1" />
+                            </g>
+                            <g class="mark-text role-legend-label" pointer-events="none">
+                              <text text-anchor="start" transform="translate(16,9)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Reviewed</text>
+                            </g>
+                          </g>
+                          <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                        </g>
+                        <g transform="translate(0,39)">
+                          <path class="background" aria-hidden="true" d="M0,0h96v11h-96Z" pointer-events="none" opacity="1" />
+                          <g>
+                            <g class="mark-symbol role-legend-symbol" pointer-events="none">
+                              <path transform="translate(6,6)" d="M-5,-5h10v10h-10Z" fill="#0d366b" stroke-width="1.5" opacity="1" />
+                            </g>
+                            <g class="mark-text role-legend-label" pointer-events="none">
+                              <text text-anchor="start" transform="translate(16,9)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Final</text>
+                            </g>
+                          </g>
+                          <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                        </g>
+                      </g>
+                    </g>
+                    <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+                  </g>
+                </g>
+                <g class="mark-text role-legend-title" pointer-events="none">
+                  <text text-anchor="start" transform="translate(0,9)" font-family="sans-serif" font-size="11px" font-weight="bold" fill="#000" opacity="1">Translation state</text>
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+            </g>
+          </g>
+        </g>
+        <path class="foreground" aria-hidden="true" d="" display="none" />
+      </g>
+    </g>
+  </g>
+</svg>
