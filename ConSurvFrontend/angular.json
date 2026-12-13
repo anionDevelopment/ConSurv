@@ -139,7 +139,27 @@
           "uz": "Other/Resources/Translations/messages.uz.xlf",
           "ve": "Other/Resources/Translations/messages.ve.xlf",
           "xh": "Other/Resources/Translations/messages.xh.xlf",
-          "zu": "Other/Resources/Translations/messages.zu.xlf"
+          "zu": "Other/Resources/Translations/messages.zu.xlf",
+          "ar-IQ": "Other/Resources/Translations/messages.ar-IQ.xlf",
+          "ar-SY": "Other/Resources/Translations/messages.ar-SY.xlf",
+          "ar-YE": "Other/Resources/Translations/messages.ar-YE.xlf",
+          "zh-SG": "Other/Resources/Translations/messages.zh-SG.xlf",
+          "en-CA": "Other/Resources/Translations/messages.en-CA.xlf",
+          "en-IN": "Other/Resources/Translations/messages.en-IN.xlf",
+          "fr-CA": "Other/Resources/Translations/messages.fr-CA.xlf",
+          "fa-AF": "Other/Resources/Translations/messages.fa-AF.xlf",
+          "pt-AO": "Other/Resources/Translations/messages.pt-AO.xlf",
+          "pt-MZ": "Other/Resources/Translations/messages.pt-MZ.xlf",
+          "es-BO": "Other/Resources/Translations/messages.es-BO.xlf",
+          "es-CU": "Other/Resources/Translations/messages.es-CU.xlf",
+          "es-GT": "Other/Resources/Translations/messages.es-GT.xlf",
+          "es-HN": "Other/Resources/Translations/messages.es-HN.xlf",
+          "es-NI": "Other/Resources/Translations/messages.es-NI.xlf",
+          "es-PA": "Other/Resources/Translations/messages.es-PA.xlf",
+          "es-PE": "Other/Resources/Translations/messages.es-PE.xlf",
+          "es-PY": "Other/Resources/Translations/messages.es-PY.xlf",
+          "es-SV": "Other/Resources/Translations/messages.es-SV.xlf",
+          "es-UY": "Other/Resources/Translations/messages.es-UY.xlf"
         }
       },
       "architect": {

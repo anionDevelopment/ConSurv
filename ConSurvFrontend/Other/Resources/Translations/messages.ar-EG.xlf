@@ -5,7 +5,7 @@
       <notes>
         <note category="location">src/app/modules/admin-area/admin-area-container/admin-area-container.component.html:4,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Admin-menu:</source>
         <target>Admin-menu:</target>
       </segment>
@@ -14,7 +14,7 @@
       <notes>
         <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Admin dashboard</source>
         <target>لوحة بيانات</target>
       </segment>
@@ -23,16 +23,16 @@
       <notes>
         <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Use the profile-pictures of the users from Gravatar when available</target>
+        <target>استخدام صور المستعملين من غرافاتار عند توافرها</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
       <notes>
         <note category="location">src/app/modules/admin-area/admin-settings/admin-settings.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Settings</source>
         <target>الترتيبات</target>
       </segment>
@@ -41,7 +41,7 @@
       <notes>
         <note category="location">src/app/modules/admin-area/user/user.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>user works!</source>
         <target>المستعمل يعمل!</target>
       </segment>
@@ -50,7 +50,7 @@
       <notes>
         <note category="location">src/app/modules/admin-area/users-list/users-list.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>users</source>
         <target>المستخدمون</target>
       </segment>
@@ -59,7 +59,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/hint-not-authenticated/hint-not-authenticated.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You must be authenticated for this action.</source>
         <target>يجب أن تصادق على هذا العمل.</target>
       </segment>
@@ -68,7 +68,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/hint-not-authorized/hint-not-authorized.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You are not authorized for this action.</source>
         <target>أنت غير مرخص لهذا العمل.</target>
       </segment>
@@ -77,7 +77,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/hint-not-found/hint-not-found.component.html:3,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Site not found</source>
         <target>Site not found</target>
       </segment>
@@ -86,7 +86,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:2,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Welcome back, please login</source>
         <target>مرحباً بعودتك رجاءً لوج</target>
       </segment>
@@ -95,7 +95,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Username</source>
         <target>المستعمل</target>
       </segment>
@@ -104,7 +104,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:10,11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Password</source>
         <target>كلمة السر</target>
       </segment>
@@ -113,7 +113,7 @@
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:14,16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login</source>
         <target>Login</target>
       </segment>
@@ -122,16 +122,16 @@
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login with</source>
-        <target>Login with</target>
+        <target>(لوجين)</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login with selected provider</source>
         <target>Login with selected provider</target>
       </segment>
@@ -140,43 +140,43 @@
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Completing login, please wait...</target>
+        <target>استكمل سجل الدخول، من فضلك انتظر...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Missing OIDC callback parameters.</target>
+        <target>فوت بارامترات الاتصال الخاصة بمنظمة التعاون الدولي.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Invalid OIDC state. Please try logging in again.</target>
+        <target>"ولاية "أودي سي من فضلك حاول الدخول مرة أخرى.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Login failed. Please try again.</target>
+        <target>(لوجين) فشل أرجوك حاول مرة أخرى.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Access tokens</source>
         <target>Access tokens</target>
       </segment>
@@ -185,52 +185,52 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
-        <target>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</target>
+        <target>الدخول إلى (كين) يسمح لزبون مثل التطبيق (كونسروف فيور) أن يفعل كل ما يمكنك فعله، بدون اسم مستخدمك وكلمة سرك لا يمكنه الدخول أو تغيير حسابك أو إدارة الوصول إلى المكسور.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>الاسم</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Valid until</source>
-        <target>Valid until</target>
+        <target>حتى</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Generate access token</source>
-        <target>Generate access token</target>
+        <target>الوصول إلى الأجيال</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</target>
+        <target>عُلم الدخول الجديد الآن لم يظهر ثانية وتجدر الإشارة أيضا إلى أن القائمة الواردة أدناه لا تحدد هوية المكسور إلا حسب خطه.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
         <target>Id</target>
       </segment>
@@ -239,7 +239,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Access token</source>
         <target>Access token</target>
       </segment>
@@ -248,25 +248,25 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>You have not generated an access token yet.</target>
+        <target>أنت لم تولّد إمكانية الوصول بعد.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>الاسم</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
         <target>Id</target>
       </segment>
@@ -275,27 +275,27 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Expires</source>
-        <target>Expires</target>
+        <target>النفقات</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Never</source>
-        <target>Never</target>
+        <target>أبداً</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Options</source>
-        <target>Options</target>
+        <target>الخيارات</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.delete">
@@ -303,16 +303,16 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Delete access token</source>
-        <target>Delete access token</target>
+        <target>يحذف الوصول إلى المعلومات</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
       <notes>
         <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:2</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>preview</source>
         <target>الاستعراض الأولي</target>
       </segment>
@@ -321,7 +321,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>large preview</source>
         <target>عرض عام</target>
       </segment>
@@ -331,9 +331,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move up</source>
-        <target>Move up</target>
+        <target>تحرك</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -341,9 +341,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move left</source>
-        <target>Move left</target>
+        <target>إلى اليسار</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -351,9 +351,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move right</source>
-        <target>Move right</target>
+        <target>تحركوا</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -361,9 +361,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move down</source>
-        <target>Move down</target>
+        <target>تحرك</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -371,9 +371,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Zoom in</source>
-        <target>Zoom in</target>
+        <target>زوم</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -381,16 +381,16 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Zoom out</source>
-        <target>Zoom out</target>
+        <target>زوم</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Preview</source>
         <target>Preview</target>
       </segment>
@@ -399,7 +399,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:12</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
         <target>Id</target>
       </segment>
@@ -408,7 +408,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:15,16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
         <target>الاسم</target>
       </segment>
@@ -417,7 +417,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:21,22</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Mode</source>
         <target>Mode</target>
       </segment>
@@ -426,7 +426,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:27,28</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>State</source>
         <target>الدولة</target>
       </segment>
@@ -435,7 +435,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:33,34</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Options</source>
         <target>الخيارات</target>
       </segment>
@@ -445,9 +445,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Edit camera</source>
-        <target>Edit camera</target>
+        <target>آلة تصوير</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -455,9 +455,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Remove camera</source>
-        <target>Remove camera</target>
+        <target>آلة تصوير</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -465,16 +465,16 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Add camera</source>
-        <target>Add camera</target>
+        <target>كاميرا</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:1,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Edit camera</source>
         <target>آلة تصوير</target>
       </segment>
@@ -483,7 +483,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
         <target>الاسم</target>
       </segment>
@@ -492,7 +492,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: Entrance-camera</source>
         <target>Example: Entrance-camera</target>
       </segment>
@@ -501,7 +501,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:10,11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Stream-URL</source>
         <target>Stream-URL</target>
       </segment>
@@ -510,7 +510,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: rtsp://example.com</source>
         <target>مثال: rtsp://example.com</target>
       </segment>
@@ -519,7 +519,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
         <target>يمكن أن يستقبل رجال الأنفيون.</target>
       </segment>
@@ -528,7 +528,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>ONVIF-URL</source>
         <target>ONVIF-URL</target>
       </segment>
@@ -537,7 +537,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
         <target>مثال: 000 8</target>
       </segment>
@@ -546,7 +546,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>ONVIF-Username</source>
         <target>ONVIF-Username</target>
       </segment>
@@ -555,7 +555,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: admin</source>
         <target>مثال:</target>
       </segment>
@@ -564,7 +564,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>ONVIF-Password</source>
         <target>ONVIF-Password</target>
       </segment>
@@ -573,7 +573,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-mode</source>
         <target>طريقة التسجيل</target>
       </segment>
@@ -582,7 +582,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No recording</source>
         <target>لا تسجيل</target>
       </segment>
@@ -591,7 +591,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record always</source>
         <target>الحبل دائما</target>
       </segment>
@@ -600,7 +600,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record on movements</source>
         <target>سجل التحركات</target>
       </segment>
@@ -609,7 +609,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Cancel</source>
         <target>إلغاء</target>
       </segment>
@@ -618,7 +618,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Save</source>
         <target>أنقذ</target>
       </segment>
@@ -627,7 +627,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No recording</source>
         <target>لا تسجيل</target>
       </segment>
@@ -636,7 +636,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record always</source>
         <target>الحبل دائما</target>
       </segment>
@@ -645,7 +645,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record on movements</source>
         <target>سجل التحركات</target>
       </segment>
@@ -654,7 +654,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-mode unknown</source>
         <target>غير معروف</target>
       </segment>
@@ -663,7 +663,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-state not available</source>
         <target>غير متاحة</target>
       </segment>
@@ -672,7 +672,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Currently recording</source>
         <target>التسجيل حاليا</target>
       </segment>
@@ -681,7 +681,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Idle</source>
         <target>Idle</target>
       </segment>
@@ -691,7 +691,7 @@
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:8</note>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Not available</source>
         <target>غير متاحة</target>
       </segment>
@@ -700,7 +700,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-state unknown</source>
         <target>غير معروف</target>
       </segment>
@@ -709,7 +709,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-area-container/user-area-container.component.html:4,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>User-menu:</source>
         <target>مستعمل - مينو:</target>
       </segment>
@@ -718,25 +718,25 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>مرحبا</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
       <notes>
         <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>مرحبا</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
       <notes>
         <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:10,11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Logout</source>
         <target>Logout</target>
       </segment>
@@ -745,7 +745,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>settings</source>
         <target>البيئات</target>
       </segment>
@@ -754,18 +754,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Color scheme</source>
-        <target>Color scheme</target>
+        <target>مخطط الكول</target>
       </segment>
     </unit>
     <unit id="user.settings.language">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:9,10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Language</source>
-        <target>Language</target>
+        <target>اللغة</target>
       </segment>
     </unit>
     <unit id="user.settings.timeformat">
@@ -773,9 +773,9 @@
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14,15</note>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:17</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Time format</source>
-        <target>Time format</target>
+        <target>الشكل الزمني</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -791,18 +791,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:25,27</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>American</source>
-        <target>American</target>
+        <target>أمريكا</target>
       </segment>
     </unit>
     <unit id="time_format_european">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:31,33</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>European</source>
-        <target>European</target>
+        <target>أوروبا</target>
       </segment>
     </unit>
   </file>

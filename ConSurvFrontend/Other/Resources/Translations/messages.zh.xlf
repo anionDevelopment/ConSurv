@@ -23,9 +23,9 @@
       <notes>
         <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Use the profile-pictures of the users from Gravatar when available</target>
+        <target>如果可用，使用来自 Gravatar 的用户头像</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -122,180 +122,180 @@
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login with</source>
-        <target>Login with</target>
+        <target>登录方式</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Login with selected provider</target>
+        <target>使用所选提供商登录</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Completing login, please wait...</target>
+        <target>正在完成登录，请稍候...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Missing OIDC callback parameters.</target>
+        <target>缺少 OIDC 回调参数。</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Invalid OIDC state. Please try logging in again.</target>
+        <target>OIDC 状态无效。请重新登录。</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Login failed. Please try again.</target>
+        <target>登录失败。请重试。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Access tokens</source>
-        <target>Access tokens</target>
+        <target>访问令牌</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
-        <target>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</target>
+        <target>访问令牌允许 ConSurvViewer 等客户端在无需您的用户名和密码的情况下执行您能执行的所有操作。它不能登录、更改您的账户或管理访问令牌。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>名称</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Valid until</source>
-        <target>Valid until</target>
+        <target>有效期至</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Generate access token</source>
-        <target>Generate access token</target>
+        <target>生成访问令牌</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</target>
+        <target>请立即复制新的访问令牌。它不会再次显示。同时请记下其 ID，下面的列表仅通过 ID 标识该令牌。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Access token</source>
-        <target>Access token</target>
+        <target>访问令牌</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>You have not generated an access token yet.</target>
+        <target>您尚未生成访问令牌。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>名称</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Expires</source>
-        <target>Expires</target>
+        <target>过期时间</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Never</source>
-        <target>Never</target>
+        <target>从不</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Options</source>
-        <target>Options</target>
+        <target>选项</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.delete">
@@ -303,9 +303,9 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Delete access token</source>
-        <target>Delete access token</target>
+        <target>删除访问令牌</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -331,9 +331,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move up</source>
-        <target>Move up</target>
+        <target>向上移动</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -341,9 +341,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move left</source>
-        <target>Move left</target>
+        <target>向左移动</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -351,9 +351,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move right</source>
-        <target>Move right</target>
+        <target>向右移动</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -361,9 +361,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move down</source>
-        <target>Move down</target>
+        <target>向下移动</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -371,9 +371,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Zoom in</source>
-        <target>Zoom in</target>
+        <target>放大</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -381,9 +381,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Zoom out</source>
-        <target>Zoom out</target>
+        <target>缩小</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
@@ -445,9 +445,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Edit camera</source>
-        <target>Edit camera</target>
+        <target>编辑摄像头</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -455,9 +455,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Remove camera</source>
-        <target>Remove camera</target>
+        <target>移除摄像头</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -465,9 +465,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Add camera</source>
-        <target>Add camera</target>
+        <target>添加摄像头</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
@@ -718,18 +718,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>你好</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
       <notes>
         <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>你好</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
@@ -754,18 +754,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Color scheme</source>
-        <target>Color scheme</target>
+        <target>配色方案</target>
       </segment>
     </unit>
     <unit id="user.settings.language">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:9,10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Language</source>
-        <target>Language</target>
+        <target>语言</target>
       </segment>
     </unit>
     <unit id="user.settings.timeformat">
@@ -773,9 +773,9 @@
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14,15</note>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:17</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Time format</source>
-        <target>Time format</target>
+        <target>时间格式</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -791,18 +791,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:25,27</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>American</source>
-        <target>American</target>
+        <target>美式</target>
       </segment>
     </unit>
     <unit id="time_format_european">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:31,33</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>European</source>
-        <target>European</target>
+        <target>欧式</target>
       </segment>
     </unit>
   </file>
