@@ -16,6 +16,7 @@ namespace ConSurvBackend.Core.Services
         private readonly IDictionary<string, Camera> _Cameras = new Dictionary<string, Camera>();
         private readonly IDictionary<string/*userid*/, string/*theme*/> _ThemesOfUsers = new Dictionary<string, string>();
         private readonly IDictionary<string/*userid*/, TimeFormat> _TimeFormatsOfUsers = new Dictionary<string, TimeFormat>();
+        private readonly IDictionary<string/*userid*/, string/*culture*/> _CulturesOfUsers = new Dictionary<string, string>();
         private readonly IDictionary<string/*key*/, string/*value*/> _Settings = new Dictionary<string, string>();
         private readonly IDictionary<string/*userid*/, ProfilePicture> _ProfilePicturesOfUsers = new Dictionary<string, ProfilePicture>();
         private readonly IDictionary<string/*id*/, UserAccessToken> _UserAccessTokens = new Dictionary<string, UserAccessToken>();
@@ -38,6 +39,7 @@ namespace ConSurvBackend.Core.Services
             this._Cameras.Clear();
             this._ThemesOfUsers.Clear();
             this._TimeFormatsOfUsers.Clear();
+            this._CulturesOfUsers.Clear();
             this._Settings.Clear();
             this._ProfilePicturesOfUsers.Clear();
             this._UserAccessTokens.Clear();
@@ -93,6 +95,12 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
+        public void RemoveThemeOfUser(string userId)
+        {
+            this._ThemesOfUsers.Remove(userId);
+        }
+
+        /// <inheritdoc />
         public TimeFormat? GetTimeFormatOfUser(string userId)
         {
             return this._TimeFormatsOfUsers.TryGetValue(userId, out TimeFormat timeFormat) ? timeFormat : null;
@@ -102,6 +110,30 @@ namespace ConSurvBackend.Core.Services
         public void SetTimeFormatOfUser(string userId, TimeFormat timeFormat)
         {
             this._TimeFormatsOfUsers[userId] = timeFormat;
+        }
+
+        /// <inheritdoc />
+        public void RemoveTimeFormatOfUser(string userId)
+        {
+            this._TimeFormatsOfUsers.Remove(userId);
+        }
+
+        /// <inheritdoc />
+        public string? GetCultureOfUser(string userId)
+        {
+            return this._CulturesOfUsers.TryGetValue(userId, out string? culture) ? culture : null;
+        }
+
+        /// <inheritdoc />
+        public void SetCultureOfUser(string userId, string culture)
+        {
+            this._CulturesOfUsers[userId] = culture;
+        }
+
+        /// <inheritdoc />
+        public void RemoveCultureOfUser(string userId)
+        {
+            this._CulturesOfUsers.Remove(userId);
         }
 
         /// <inheritdoc />

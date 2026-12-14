@@ -27,11 +27,26 @@ namespace ConSurvBackend.Core.Services
         /// <summary>Returns the SQL script that inserts or updates the color-scheme of a single user.</summary>
         string GetScriptSetThemeOfUser();
 
+        /// <summary>Returns the SQL script that removes the color-scheme of a single user.</summary>
+        string GetScriptRemoveThemeOfUser();
+
         /// <summary>Returns the SQL script that retrieves the time-format of a single user.</summary>
         string GetScriptGetTimeFormatOfUser();
 
         /// <summary>Returns the SQL script that inserts or updates the time-format of a single user.</summary>
         string GetScriptSetTimeFormatOfUser();
+
+        /// <summary>Returns the SQL script that removes the time-format of a single user.</summary>
+        string GetScriptRemoveTimeFormatOfUser();
+
+        /// <summary>Returns the SQL script that retrieves the culture of a single user.</summary>
+        string GetScriptGetCultureOfUser();
+
+        /// <summary>Returns the SQL script that inserts or updates the culture of a single user.</summary>
+        string GetScriptSetCultureOfUser();
+
+        /// <summary>Returns the SQL script that removes the culture of a single user.</summary>
+        string GetScriptRemoveCultureOfUser();
 
         /// <summary>Returns the SQL script that retrieves the value of an installation-wide setting.</summary>
         string GetScriptGetSetting();

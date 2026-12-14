@@ -25,11 +25,11 @@ model/oIDCCallbackRequestDTO.ts
 model/oIDCInitiationDTO.ts
 model/oIDCProviderDTO.ts
 model/oNVIFCommandDTO.ts
+model/optionalStringValueDTO.ts
 model/problemDetails.ts
 model/profilePictureDTO.ts
 model/recordModeDTO.ts
 model/recordStateDTO.ts
-model/stringValueDTO.ts
 model/updateCameraDTO.ts
 model/userAccessTokenDTO.ts
 model/userInformationDTO.ts

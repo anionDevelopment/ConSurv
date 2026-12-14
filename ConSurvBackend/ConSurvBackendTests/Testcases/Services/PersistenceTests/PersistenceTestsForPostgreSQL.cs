@@ -84,6 +84,13 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormats();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(CultureOfUserIsStoredAndOnlyAcceptsCultureIdentifiersTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void CultureOfUserIsStoredAndOnlyAcceptsCultureIdentifiersTest()
+        {
+            this.CultureOfUserIsStoredAndOnlyAcceptsCultureIdentifiers();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForPostgreSQL) + "." + nameof(SettingIsStoredAndReplacedTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
         public override void SettingIsStoredAndReplacedTest()

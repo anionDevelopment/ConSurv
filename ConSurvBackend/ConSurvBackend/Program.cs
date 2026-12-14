@@ -36,6 +36,7 @@ using GRYLibrary.Core.APIServer.Settings.Configuration;
 using GRYLibrary.Core.APIServer.Utilities;
 using GRYLibrary.Core.Logging.GRYLogger;
 using GRYLibrary.Core.Misc;
+using GRYLibrary.Core.Misc.MetaConfiguration.Migrations;
 using GRYLibrary.Core.Misc.FilePath;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -179,6 +180,14 @@ namespace ConSurvBackend.Core
                     initializationInformation.InitialApplicationConfiguration.ServerConfiguration.DevelopmentCertificatePFXHex = GeneralConstants.DevelopmentCertificatePFXHex;
                     string initialCameraAddressesJoined = string.Join(", ", initializationInformation.CommandlineParameter.InitialCameraAddresses ?? new List<string>());
                     this._Log.Log($"{nameof(initializationInformation.CommandlineParameter.InitialCameraAddresses)}: {{{initialCameraAddressesJoined}}}", LogLevel.Debug);//this is initial log
+                    initializationInformation.ApplicationConstants.CustomConfigurationFileMigrations = ConfigurationFileMigration.LoadFromEmbeddedResources(typeof(Program).Assembly, CodeUnitSpecificConstants.ConfigurationFileMigrationsResourceNamePrefix);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.ConfigurationForDLoggingMiddleware.RequestsLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.HousekeepingServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.CameraManagementServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.MetricsServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.MotionDetectionServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.AuditLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedAuditLogFilesInDays);
                 };
                 apiServerConfiguration.SetFunctionalInformationAction = (functionalInformation) => //technical initialization for every run
                 {

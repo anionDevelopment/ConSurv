@@ -33,6 +33,8 @@ This section lists the features which are typical for an ip-camera-management-sy
 | feat-25 | unavailable | Providing the camera-streams to clients via rtsp; see [issue 12](https://github.com/anionDevelopment/ConSurv/issues/12).                                                                                                                                    |
 | feat-26 | unavailable | Providing the camera-streams to clients via rtsps; see [issue 13](https://github.com/anionDevelopment/ConSurv/issues/13).                                                                                                                                   |
 | feat-27 | available   | Access-tokens which a user generates on the settings-page, so that a client (for example the app ConSurvViewer) can use ConSurv on behalf of the user without username and password; they can not be used for the actions which concern the account itself. |
+| feat-28 | available   | Settings per user (time-format and language in addition to the color-scheme), each of them optional and removable again.                                                                                                                                    |
+| feat-29 | available   | Daily rotation of the logfiles with removal of rotated logfiles after 7 days (audit-log: 10 years).                                                                                                                                                         |
 
 ## Findings
 

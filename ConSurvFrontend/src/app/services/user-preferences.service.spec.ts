@@ -13,7 +13,7 @@ describe('UserPreferencesService', () => {
 
   beforeEach(() => {
     userServiceMock = {
-      aPIV3UserControllerGetUserPreferencesGet: vi.fn().mockReturnValue(of({ timeFormat: 'American' })),
+      aPIV3UserControllerGetUserPreferencesGet: vi.fn().mockReturnValue(of({ timeFormat: 'American', culture: 'de' })),
       aPIV3UserControllerSetUserPreferencesPut: vi.fn().mockReturnValue(of(null)),
     };
     storageServiceMock = {
@@ -49,11 +49,11 @@ describe('UserPreferencesService', () => {
     const preferences: UserPreferences = await firstValueFrom(service.getPreferences());
 
     // assert
-    expect(preferences).toEqual({ timeFormat: 'American' });
+    expect(preferences).toEqual({ timeFormat: 'American', culture: 'de' });
     expect(userServiceMock.aPIV3UserControllerGetUserPreferencesGet).toHaveBeenCalledTimes(1);
   });
 
-  it('should treat a time-format which the application does not know as the default-format', async () => {
+  it('should treat a time-format which the application does not know as not chosen', async () => {
     // arrange
     userServiceMock.aPIV3UserControllerGetUserPreferencesGet.mockReturnValue(of({ timeFormat: 'Unknown' }));
 
@@ -61,7 +61,7 @@ describe('UserPreferencesService', () => {
     const preferences: UserPreferences = await firstValueFrom(service.getPreferences());
 
     // assert
-    expect(preferences).toEqual({ timeFormat: 'Iso8601' });
+    expect(preferences).toEqual({ timeFormat: null, culture: null });
   });
 
   it('should store changed preferences in the backend and inform the subscribers about them', async () => {
@@ -70,11 +70,11 @@ describe('UserPreferencesService', () => {
     service.getPreferences().subscribe(preferences => receivedPreferences.push(preferences));
 
     // act
-    await firstValueFrom(service.setPreferences({ timeFormat: 'European' }));
+    await firstValueFrom(service.setPreferences({ timeFormat: 'European', culture: null }));
 
     // assert
-    expect(userServiceMock.aPIV3UserControllerSetUserPreferencesPut).toHaveBeenCalledExactlyOnceWith('accesstoken1', { timeFormat: 'European' });
-    expect(receivedPreferences[receivedPreferences.length - 1]).toEqual({ timeFormat: 'European' });
+    expect(userServiceMock.aPIV3UserControllerSetUserPreferencesPut).toHaveBeenCalledExactlyOnceWith('accesstoken1', { timeFormat: 'European', culture: null });
+    expect(receivedPreferences[receivedPreferences.length - 1]).toEqual({ timeFormat: 'European', culture: null });
   });
 
   it('should load the preferences again when another user logged in', async () => {
@@ -87,7 +87,7 @@ describe('UserPreferencesService', () => {
     const preferences: UserPreferences = await firstValueFrom(service.getPreferences());
 
     // assert
-    expect(preferences).toEqual({ timeFormat: 'European' });
+    expect(preferences).toEqual({ timeFormat: 'European', culture: null });
     expect(userServiceMock.aPIV3UserControllerGetUserPreferencesGet).toHaveBeenCalledTimes(2);
   });
 });

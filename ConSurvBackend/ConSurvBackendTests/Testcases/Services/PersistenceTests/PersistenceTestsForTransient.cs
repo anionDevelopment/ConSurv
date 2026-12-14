@@ -71,6 +71,13 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.TimeFormatOfUserIsStoredAndOnlyAcceptsDefinedFormats();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(CultureOfUserIsStoredAndOnlyAcceptsCultureIdentifiersTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public override void CultureOfUserIsStoredAndOnlyAcceptsCultureIdentifiersTest()
+        {
+            this.CultureOfUserIsStoredAndOnlyAcceptsCultureIdentifiers();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(SettingIsStoredAndReplacedTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
         public override void SettingIsStoredAndReplacedTest()

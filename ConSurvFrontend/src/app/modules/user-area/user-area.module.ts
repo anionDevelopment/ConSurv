@@ -8,6 +8,7 @@ import { TimestampComponent } from './timestamp/timestamp.component';
 import { UserDashboardComponent } from './user-dashboard/user-dashboard.component';
 import { UserDisplayNameComponent } from './user-display-name/user-display-name.component';
 import { UserSettingsComponent } from './user-settings/user-settings.component';
+import { UserSettingComponent } from './user-setting/user-setting.component';
 import { CamerasListComponent } from './cameras-list/cameras-list.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
@@ -44,6 +45,7 @@ import { AccessTokensComponent } from './access-tokens/access-tokens.component';
     UserAreaContainerComponent,
     UserDashboardComponent,
     UserDisplayNameComponent,
+    UserSettingComponent,
     UserSettingsComponent,
     AccessTokensComponent,
     RecordModeIndicatorComponent,

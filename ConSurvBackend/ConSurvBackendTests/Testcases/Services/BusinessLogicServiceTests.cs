@@ -228,7 +228,7 @@ namespace ConSurvBackend.Tests.Testcases.Services
             Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.SetThemeOfUser(userId, "neon-green"));
 
             // assert: the setting of the user is untouched
-            Assert.AreEqual(CodeUnitSpecificConstants.ThemeSystem, businessLogicService.GetThemeOfUser(userId));
+            Assert.IsNull(businessLogicService.GetThemeOfUser(userId));
         }
 
         [TestMethod(DisplayName = nameof(SetThemeOfUserStoresEveryAcceptedColorSchemeTest))]
@@ -249,12 +249,12 @@ namespace ConSurvBackend.Tests.Testcases.Services
         }
 
         /// <remarks>
-        /// A user who never chose a color-scheme must get the default instead of null, so that every caller can rely
-        /// on getting a value which is part of the accepted set.
+        /// The color-scheme is optional. A user who never chose one must get no value instead of a default, because
+        /// otherwise the user-interface could not tell a default from a choice of the user.
         /// </remarks>
-        [TestMethod(DisplayName = nameof(GetThemeOfUserReturnsTheDefaultWhenNothingWasChosenTest))]
+        [TestMethod(DisplayName = nameof(GetThemeOfUserReturnsNoValueWhenNothingWasChosenTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
-        public void GetThemeOfUserReturnsTheDefaultWhenNothingWasChosenTest()
+        public void GetThemeOfUserReturnsNoValueWhenNothingWasChosenTest()
         {
             // arrange
             this.InitializeServices(true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IPersistence persistence);
@@ -262,10 +262,10 @@ namespace ConSurvBackend.Tests.Testcases.Services
             string userId = businessLogicService.Register("someuser", "somepassword");
 
             // act
-            string theme = businessLogicService.GetThemeOfUser(userId);
+            string? theme = businessLogicService.GetThemeOfUser(userId);
 
             // assert
-            Assert.AreEqual(CodeUnitSpecificConstants.ThemeSystem, theme);
+            Assert.IsNull(theme);
         }
 
         /// <remarks>
@@ -312,6 +312,27 @@ namespace ConSurvBackend.Tests.Testcases.Services
             // assert
             Assert.AreNotEqual(firstId, secondId);
             Assert.AreEqual(amountOfCamerasBefore + 2, businessLogicService.GetAllCameras().Count);
+        }
+
+        /// <remarks>
+        /// A request which is refused because of one of its values must not store the other values of the request.
+        /// </remarks>
+        [TestMethod(DisplayName = nameof(RefusedPreferencesDoNotChangeAnyPreferenceTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public void RefusedPreferencesDoNotChangeAnyPreferenceTest()
+        {
+            // arrange
+            this.InitializeServices(true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IPersistence _);
+            initializationService.Initialize(new CommandlineParameter());
+            string userId = businessLogicService.Register("someuser", "somepassword");
+            businessLogicService.SetPreferencesOfUser(userId, "European", "de-AT");
+
+            // act
+            Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.SetPreferencesOfUser(userId, "American", "not a culture"));
+
+            // assert
+            Assert.AreEqual("European", businessLogicService.GetTimeFormatOfUser(userId)?.ToString(), "The time-format of a refused request must not be stored.");
+            Assert.AreEqual("de-AT", businessLogicService.GetCultureOfUser(userId));
         }
 
         //TODO write testcases for the things which are not allowed to verify the user is really not able to do certain things

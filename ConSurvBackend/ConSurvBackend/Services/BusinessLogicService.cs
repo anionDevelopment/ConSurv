@@ -99,21 +99,26 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public string GetThemeOfUser(string userId)
+        public string? GetThemeOfUser(string userId)
         {
-            // A value which is not stored (or which is not valid anymore because the set of the accepted values
-            // changed) is treated as the default, so that the user-interface never has to deal with an unknown value.
+            // A value which is not valid anymore (because the set of the accepted values changed) is treated like a
+            // value which was never chosen, so that the user-interface never has to deal with an unknown value.
             string? value = this._Persistence.GetThemeOfUser(userId);
             if (value == null || !Constants.CodeUnitSpecificConstants.Themes.Contains(value))
             {
-                return Constants.CodeUnitSpecificConstants.ThemeSystem;
+                return null;
             }
             return value;
         }
 
         /// <inheritdoc />
-        public void SetThemeOfUser(string userId, string theme)
+        public void SetThemeOfUser(string userId, string? theme)
         {
+            if (theme == null)
+            {
+                this._Persistence.RemoveThemeOfUser(userId);
+                return;
+            }
             if (!Constants.CodeUnitSpecificConstants.Themes.Contains(theme))
             {
                 throw new BadRequestException($"'{theme}' is not a valid color-scheme. Valid are: {string.Join(", ", Constants.CodeUnitSpecificConstants.Themes)}.");
@@ -122,20 +127,72 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public TimeFormat GetTimeFormatOfUser(string userId)
+        public TimeFormat? GetTimeFormatOfUser(string userId)
         {
-            return this._Persistence.GetTimeFormatOfUser(userId) ?? TimeFormat.Iso8601;
+            return this._Persistence.GetTimeFormatOfUser(userId);
         }
 
         /// <inheritdoc />
-        public void SetTimeFormatOfUser(string userId, string timeFormat)
+        public void SetTimeFormatOfUser(string userId, string? timeFormat)
+        {
+            if (timeFormat == null)
+            {
+                this._Persistence.RemoveTimeFormatOfUser(userId);
+                return;
+            }
+            this._Persistence.SetTimeFormatOfUser(userId, ParseTimeFormat(timeFormat));
+        }
+
+        private static TimeFormat ParseTimeFormat(string timeFormat)
         {
             //the check for a defined name is required additionally, because the name of a number (for example "7") would be parsed too.
             if (!Enum.TryParse(timeFormat, false, out TimeFormat parsedTimeFormat) || !Enum.IsDefined(parsedTimeFormat) || parsedTimeFormat.ToString() != timeFormat)
             {
                 throw new BadRequestException($"'{timeFormat}' is not a valid time-format. Valid are: {string.Join(", ", Enum.GetNames<TimeFormat>())}.");
             }
-            this._Persistence.SetTimeFormatOfUser(userId, parsedTimeFormat);
+            return parsedTimeFormat;
+        }
+
+        /// <inheritdoc />
+        public string? GetCultureOfUser(string userId)
+        {
+            return this._Persistence.GetCultureOfUser(userId);
+        }
+
+        /// <inheritdoc />
+        public void SetCultureOfUser(string userId, string? culture)
+        {
+            if (culture == null)
+            {
+                this._Persistence.RemoveCultureOfUser(userId);
+                return;
+            }
+            EnsureIsCultureIdentifier(culture);
+            this._Persistence.SetCultureOfUser(userId, culture);
+        }
+
+        /// <inheritdoc />
+        public void SetPreferencesOfUser(string userId, string? timeFormat, string? culture)
+        {
+            //every value is checked before the first one is stored, so that a refused request does not change a part of the preferences.
+            if (timeFormat != null)
+            {
+                ParseTimeFormat(timeFormat);
+            }
+            if (culture != null)
+            {
+                EnsureIsCultureIdentifier(culture);
+            }
+            this.SetTimeFormatOfUser(userId, timeFormat);
+            this.SetCultureOfUser(userId, culture);
+        }
+
+        private static void EnsureIsCultureIdentifier(string culture)
+        {
+            if (!Constants.CodeUnitSpecificConstants.CultureIdentifierRegex().IsMatch(culture))
+            {
+                throw new BadRequestException($"'{culture}' is not a valid culture-identifier. Valid are for example: en, de-AT.");
+            }
         }
 
         public BusinessLogicService(IPersistence persistence, IServerLog log, ITimeService timeService, IAuthenticationService<User> authenticationService, IRandomnessProvider randomnessProvider, IAuditLog auditLog, IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> codeUnitSpecificConfiguration, IRuntimeData runtimeData, IApplicationConstants<Constants.CodeUnitSpecificConstants> constants)

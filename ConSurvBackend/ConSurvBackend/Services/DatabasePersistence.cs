@@ -370,6 +370,17 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
+        public void RemoveThemeOfUser(string userId)
+        {
+            this.RunTransaction(nameof(RemoveThemeOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptRemoveThemeOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
         public TimeFormat? GetTimeFormatOfUser(string userId)
         {
             string? timeFormat = this.GetNameOfTimeFormatOfUser(userId);
@@ -407,6 +418,60 @@ namespace ConSurvBackend.Core.Services
                 cmd.CommandText = this._SQLProvider.GetScriptSetTimeFormatOfUser();
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("TimeFormat", timeFormat.ToString()));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public void RemoveTimeFormatOfUser(string userId)
+        {
+            this.RunTransaction(nameof(RemoveTimeFormatOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptRemoveTimeFormatOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public string? GetCultureOfUser(string userId)
+        {
+            return this.RunTransaction(nameof(GetCultureOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptGetCultureOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                using DbDataReader reader = cmd.ExecuteReader();
+                if (reader.HasRows)
+                {
+                    reader.Read();
+                    return reader.GetString(0);
+                }
+                else
+                {
+                    return null;
+                }
+            })[0];
+        }
+
+        /// <inheritdoc />
+        public void SetCultureOfUser(string userId, string culture)
+        {
+            this.RunTransaction(nameof(SetCultureOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetCultureOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Culture", culture));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public void RemoveCultureOfUser(string userId)
+        {
+            this.RunTransaction(nameof(RemoveCultureOfUser), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptRemoveCultureOfUser();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UserId", userId));
                 cmd.ExecuteNonQuery();
             });
         }
