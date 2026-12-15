@@ -4,9 +4,7 @@
 
 A camera SHALL have the setting `MotionDetectionIsEnabled`. Motion SHALL only be detected for the cameras for which it
 is enabled. The setting SHALL be retrievable with `CameraController/GetMotionDetectionIsEnabled/{cameraId}` by every
-user and changeable with `CameraController/SetMotionDetectionIsEnabled/{cameraId}` by moderators. It SHALL be enabled
-for the cameras which existed before the setting was introduced and for new cameras. Updating the other properties of
-a camera SHALL NOT change it.
+user and changeable with `CameraController/SetMotionDetectionIsEnabled/{cameraId}` by moderators.
 
 #### Scenario: The motion-detection of a camera is disabled
 
@@ -17,6 +15,16 @@ a camera SHALL NOT change it.
 
 - **WHEN** the setting is retrieved or changed for a camera-id which does not exist
 - **THEN** the request is answered with 404
+
+### Requirement: The motion-detection is enabled unless it is disabled explicitly
+
+The setting `MotionDetectionIsEnabled` SHALL be enabled for the cameras which existed before the setting was introduced
+and for new cameras. Updating the other properties of a camera SHALL NOT change it.
+
+#### Scenario: The other properties of a camera are updated
+
+- **WHEN** a moderator updates a camera whose motion-detection is disabled
+- **THEN** the motion-detection of this camera stays disabled
 
 ### Requirement: Every detected motion is stored
 
@@ -33,9 +41,7 @@ together with the camera. A failure of storing SHALL be logged and SHALL NOT sto
 
 `CameraController/GetMotionDetections/{cameraId}` SHALL return the moments at which motion was detected for exactly the
 camera of the url, in ascending order. The optional query-parameters `from` and `until` SHALL restrict the result to the
-moments within the time-frame (both bounds inclusive); a bound which is not given SHALL NOT restrict the result. The
-action SHALL be marked with `ReadOnlyOperation` and SHALL NOT be marked with `RetrievesSensitiveData`, because the
-moments are not sensitive data.
+moments within the time-frame (both bounds inclusive); a bound which is not given SHALL NOT restrict the result.
 
 #### Scenario: No time-frame is given
 
@@ -56,6 +62,11 @@ moments are not sensitive data.
 
 - **WHEN** the moments are retrieved for a camera-id which does not exist
 - **THEN** the request is answered with 404
+
+### Requirement: The detected motions are not sensitive data
+
+The action `GetMotionDetections` SHALL be marked with `ReadOnlyOperation` and SHALL NOT be marked with
+`RetrievesSensitiveData`, because the moments are not sensitive data.
 
 #### Scenario: An access-token without permissions is used
 

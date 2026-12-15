@@ -3,26 +3,8 @@
 ### Requirement: A token is restricted by its permissions
 
 A token SHALL have the permissions `IsAllowedToModify` and `IsAllowedToRetrieveSensitiveData`, which are stored per
-token in the table `UserAccessTokens`. A request which is authenticated with a token SHALL only be permitted if the token
-is allowed to modify whenever the action modifies data and is allowed to retrieve sensitive data whenever the action
-returns sensitive data. An action SHALL be treated as modifying data unless it is marked with `ReadOnlyOperation` and as
-returning sensitive data only if it is marked with `RetrievesSensitiveData` (both attributes of GRYLibrary). The
-access-token of a login SHALL NOT be restricted by this.
-
-The actions which return sensitive data are the preview-picture of a camera, the live-stream, the list, the preview and
-the download of the recorded videos and the list of the running processes.
-
-#### Scenario: A token without the permission to modify calls a modifying action
-
-- **WHEN** a request to an action which is not marked with `ReadOnlyOperation` (for example `CreateCamera`) contains a
-  token with `IsAllowedToModify` = `false`
-- **THEN** the request is answered with 403 and nothing is changed
-
-#### Scenario: A token without the permission to retrieve sensitive data requests sensitive data
-
-- **WHEN** a request to an action which is marked with `RetrievesSensitiveData` (for example the live-stream) contains a
-  token with `IsAllowedToRetrieveSensitiveData` = `false`
-- **THEN** the request is answered with 403
+token in the table `UserAccessTokens`. A request which is authenticated with a token SHALL only be permitted if the
+token has every permission the called action requires. The access-token of a login SHALL NOT be restricted by this.
 
 #### Scenario: A token without any permission reads data which is not sensitive
 
@@ -33,6 +15,30 @@ the download of the recorded videos and the list of the running processes.
 
 - **WHEN** the database is migrated
 - **THEN** every existing token has both permissions
+
+### Requirement: An action modifies data unless it is marked as read-only
+
+An action SHALL be treated as modifying data unless it is marked with `ReadOnlyOperation` (an attribute of GRYLibrary).
+An action which modifies data SHALL require the permission `IsAllowedToModify`.
+
+#### Scenario: A token without the permission to modify calls a modifying action
+
+- **WHEN** a request to an action which is not marked with `ReadOnlyOperation` (for example `CreateCamera`) contains a
+  token with `IsAllowedToModify` = `false`
+- **THEN** the request is answered with 403 and nothing is changed
+
+### Requirement: An action returns sensitive data only if it is marked so
+
+An action SHALL be treated as returning sensitive data only if it is marked with `RetrievesSensitiveData` (an attribute
+of GRYLibrary). Such an action SHALL require the permission `IsAllowedToRetrieveSensitiveData`. The marked actions are
+the preview-picture of a camera, the live-stream, the list, the preview and the download of the recorded videos and the
+list of the running processes.
+
+#### Scenario: A token without the permission to retrieve sensitive data requests sensitive data
+
+- **WHEN** a request to an action which is marked with `RetrievesSensitiveData` (for example the live-stream) contains a
+  token with `IsAllowedToRetrieveSensitiveData` = `false`
+- **THEN** the request is answered with 403
 
 ### Requirement: The permissions are chosen once
 
