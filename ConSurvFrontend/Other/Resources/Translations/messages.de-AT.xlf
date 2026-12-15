@@ -214,7 +214,7 @@
       </notes>
       <segment state="initial" subState="sc:fallback">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>Zulässige Änderung</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="initial" subState="sc:fallback">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>Ermöglicht das Abrufen sensibler Daten</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="initial" subState="sc:fallback">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>Zulässige Änderung</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -323,7 +323,7 @@
       </notes>
       <segment state="initial" subState="sc:fallback">
         <source>Yes</source>
-        <target>Yes</target>
+        <target>Ja</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -333,7 +333,7 @@
       </notes>
       <segment state="initial" subState="sc:fallback">
         <source>No</source>
-        <target>No</target>
+        <target>Nein</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="initial" subState="sc:fallback">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>Ermöglicht das Abrufen sensibler Daten</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">

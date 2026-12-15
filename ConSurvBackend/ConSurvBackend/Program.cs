@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.BackgroundServices;
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Constants;
+using ConSurvBackend.Core.MCP;
 using ConSurvBackend.Core.Middleware;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Misc.Logger;
@@ -110,6 +111,7 @@ namespace ConSurvBackend.Core
                     initializationInformation.ApplicationConstants.AuthorizationMiddleware = typeof(ConSurvAuthorizationMiddleware);
                     initializationInformation.ApplicationConstants.ExceptionManagerMiddleware = typeof(DefaultExceptionHandlerMiddleware);
                     initializationInformation.ApplicationConstants.LoggingMiddleware = typeof(DRequestLoggingMiddleware);
+                    initializationInformation.ApplicationConstants.CustomMiddlewares1.Add(typeof(InternalRequestPipelineMiddleware));
                     initializationInformation.ApplicationConstants.CommonRoutesHostInformation = new HostCommonRoutes();
                     initializationInformation.ApplicationConstants.HostMaintenanceInformation = new HostMaintenanceRoutes();
                     initializationInformation.ApplicationConstants.UseWebSockets = true;
@@ -232,6 +234,14 @@ namespace ConSurvBackend.Core
                         motionDetectionServiceLog.Logger.Configuration.AddLogLevel(LogLevel.Debug);
                     }
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMotionDetectionServiceLog>(motionDetectionServiceLog);
+
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IInternalRequestPipeline, InternalRequestPipeline>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IActionDocumentation, ActionDocumentation>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPToolFactory, MCPToolFactory>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPToolCatalog, MCPToolCatalog>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPToolResultFactory, MCPToolResultFactory>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IControllerActionCaller, ControllerActionCaller>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPServer, MCPServer>();
 
                     bool useDatabase = functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.DatabasePersistenceConfiguration.DatabaseType != null && functionalInformation.InitializationInformation.CommandlineParameter.RealRun && functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.DatabasePersistenceConfiguration.DatabaseType != "Transient";
                     if (useDatabase)

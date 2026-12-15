@@ -31,6 +31,13 @@ namespace ConSurvBackend.Core.Constants
         public const string RolenameModerators = "CameraManagers";
         public const string RolenameUsers = "Users";
         public const string WebControllerRoute = "Web";
+
+        /// <summary>The maximal size of a binary result (for example a video) which a tool of the MCP-server returns (10 MiB). A result is transferred as base64 into the context of an AI, so a larger one would only exhaust it.</summary>
+        public const int MCPMaximalSizeOfBinaryToolResultInBytes = 10 * 1024 * 1024;
+
+        /// <summary>The scheme of the uri which identifies a binary result of a tool of the MCP-server.</summary>
+        public const string MCPResourceScheme = "consurv";
+
         /// <summary>The prefix of the value of every access-token which a user generates (see <see cref="Model.BusinessTypes.UserAccessToken"/>). It lets a client and the authentication recognize such a token.</summary>
         public const string UserAccessTokenPrefix = "consurv";
         /// <summary>The amount of random hex-characters of the value of an access-token which a user generates (256 bit).</summary>
