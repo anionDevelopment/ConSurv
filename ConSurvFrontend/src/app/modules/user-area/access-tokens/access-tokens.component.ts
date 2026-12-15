@@ -6,6 +6,9 @@ import { UserPreferences, UserPreferencesService, defaultUserPreferences } from 
 /**
  * Lets the user generate, see and delete the access-tokens which a client (for example the app ConSurvViewer) can use instead of a login.
  *
+ * The permissions of a token (whether it is allowed to modify and whether it is allowed to retrieve sensitive data) are chosen when the token is
+ * generated. They are shown in the list, but they can not be changed afterwards.
+ *
  * The value of a token is shown only directly after it was generated, because the backend stores only its hash. All of this works only with the
  * access-token of a login, the backend rejects an access-token which a user generated for these actions.
  */
@@ -18,7 +21,7 @@ import { UserPreferences, UserPreferencesService, defaultUserPreferences } from 
 })
 export class AccessTokensComponent implements OnInit {
 
-  readonly displayedColumns: string[] = ['name', 'id', 'expiredMoment', 'options'];
+  readonly displayedColumns: string[] = ['name', 'id', 'expiredMoment', 'isAllowedToModify', 'isAllowedToRetrieveSensitiveData', 'options'];
 
   /** The tokens of the user, without their values. */
   accessTokens: UserAccessTokenDTO[] = [];
@@ -28,6 +31,12 @@ export class AccessTokensComponent implements OnInit {
 
   /** The last day on which the next token is valid, as "yyyy-mm-dd", or an empty string if the token never expires. */
   validUntil: string = '';
+
+  /** Whether the next token is allowed to be used for operations which modify data. */
+  isAllowedToModify: boolean = false;
+
+  /** Whether the next token is allowed to be used for operations which return sensitive data. */
+  isAllowedToRetrieveSensitiveData: boolean = false;
 
   /** The preferences of the user, which define how the expiration-moments are shown. */
   preferences: UserPreferences = defaultUserPreferences;
@@ -47,11 +56,13 @@ export class AccessTokensComponent implements OnInit {
 
   generateAccessToken(): void {
     const name: string | null = this.name.trim() === '' ? null : this.name.trim();
-    this.userService.aPIV3UserControllerGenerateAccessTokenPost(this.storageService.getAccessToken(), { name: name, expiredMoment: toExpiredMoment(this.validUntil) }).subscribe((generated: GeneratedUserAccessTokenDTO) => {
+    this.userService.aPIV3UserControllerGenerateAccessTokenPost(this.storageService.getAccessToken(), { name: name, expiredMoment: toExpiredMoment(this.validUntil), isAllowedToModify: this.isAllowedToModify, isAllowedToRetrieveSensitiveData: this.isAllowedToRetrieveSensitiveData }).subscribe((generated: GeneratedUserAccessTokenDTO) => {
       this.generatedAccessToken = generated;
       this.accessTokens = [...this.accessTokens, generated.token!];
       this.name = '';
       this.validUntil = '';
+      this.isAllowedToModify = false;
+      this.isAllowedToRetrieveSensitiveData = false;
     });
   }
 

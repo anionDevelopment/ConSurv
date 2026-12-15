@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
-        <target>Token dostępu pozwala klientowi takiemu jak aplikacja ConSurvViewer robić wszystko, co możesz, bez nazwy użytkownika i hasła. Nie może zalogować się, zmienić konta ani zarządzać żetonami dostępu.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Token dostępu pozwala klientowi takiemu jak aplikacja ConSurvViewer działać w Twoim imieniu bez nazwy użytkownika i hasła. Może odczytywać dane, które nie są wrażliwe. Czy może on również modyfikować i pobierać wrażliwe dane, takie jak zdjęcia i filmy, jest wybierany, gdy jest generowany i nie może być później zmieniany. Nie może zalogować się, zmienić konta ani zarządzać żetonami dostępu.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -206,6 +206,24 @@
       <segment state="translated">
         <source>Valid until</source>
         <target>Ważne do</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Dozwolone zmiany</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Dopuszczalne do pobierania danych wrażliwych</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -287,6 +305,44 @@
       <segment state="translated">
         <source>Never</source>
         <target>Nigdy</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Dozwolone zmiany</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>Tak</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>Nie</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Dopuszczalne do pobierania danych wrażliwych</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">

@@ -42,6 +42,8 @@ namespace ConSurvBackend.Core.Controller
         [Authenticate]
         [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
         [ProducesResponseType(StatusCodes.Status200OK)]
+        [ReadOnlyOperation]
+        [RetrievesSensitiveData]
         public IActionResult Stream([FromRoute] string streamId, [FromRoute] string filename)
         {
             // Both parts are used to build a path inside the data-folder, so both of them must be

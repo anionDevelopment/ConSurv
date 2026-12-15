@@ -68,6 +68,71 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             }
         }
 
+        public abstract void MotionDetectionIsEnabledIsStoredPerCameraTest();
+        public void MotionDetectionIsEnabledIsStoredPerCamera()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                IPersistence persistence = persistenceD.Persistence;
+                persistence.CreateCamera(new Camera("id1", "name1"));
+                persistence.CreateCamera(new Camera("id2", "name2"));
+                Assert.IsTrue(persistence.GetAllCameras()["id1"].MotionDetectionIsEnabled);
+                Assert.IsTrue(persistence.GetAllCameras()["id2"].MotionDetectionIsEnabled);
+
+                //act
+                persistence.SetMotionDetectionIsEnabled("id1", false);
+
+                //assert
+                Assert.IsFalse(persistence.GetAllCameras()["id1"].MotionDetectionIsEnabled);
+                Assert.IsTrue(persistence.GetAllCameras()["id2"].MotionDetectionIsEnabled);
+
+                //updating the camera does not change the value
+                persistence.UpdateCamera(new Camera("id1", "updated-name"));
+                Assert.IsFalse(persistence.GetAllCameras()["id1"].MotionDetectionIsEnabled);
+
+                persistence.SetMotionDetectionIsEnabled("id1", true);
+                Assert.IsTrue(persistence.GetAllCameras()["id1"].MotionDetectionIsEnabled);
+            }
+        }
+
+        public abstract void MotionDetectionsAreStoredPerCameraAndFilteredByTimeFrameTest();
+        public void MotionDetectionsAreStoredPerCameraAndFilteredByTimeFrame()
+        {
+            lock (ConSurvBackend.Tests.TestUtilities.Utilities.LockForTests)
+            {
+                //arrange
+                using PersistenceDisposable persistenceD = this.GetPersistence();
+                IPersistence persistence = persistenceD.Persistence;
+                persistence.CreateCamera(new Camera("id1", "name1"));
+                persistence.CreateCamera(new Camera("id2", "name2"));
+                DateTimeOffset moment1 = new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
+                DateTimeOffset moment2 = new DateTimeOffset(2026, 12, 2, 10, 0, 0, TimeSpan.Zero);
+                DateTimeOffset moment3 = new DateTimeOffset(2026, 12, 3, 10, 0, 0, TimeSpan.Zero);
+                DateTimeOffset momentOfOtherCamera = new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero);
+
+                //act
+                persistence.AddMotionDetection("m3", "id1", moment3);
+                persistence.AddMotionDetection("m1", "id1", moment1);
+                persistence.AddMotionDetection("m2", "id1", moment2);
+                persistence.AddMotionDetection("m4", "id2", momentOfOtherCamera);
+
+                //assert
+                CollectionAssert.AreEqual(new[] { moment1, moment2, moment3 }, persistence.GetMotionDetections("id1", null, null).ToList());
+                CollectionAssert.AreEqual(new[] { momentOfOtherCamera }, persistence.GetMotionDetections("id2", null, null).ToList());
+                CollectionAssert.AreEqual(new[] { moment2, moment3 }, persistence.GetMotionDetections("id1", moment2, null).ToList());
+                CollectionAssert.AreEqual(new[] { moment1, moment2 }, persistence.GetMotionDetections("id1", null, moment2).ToList());
+                CollectionAssert.AreEqual(new[] { moment2 }, persistence.GetMotionDetections("id1", moment1.AddSeconds(1), moment3.AddSeconds(-1)).ToList());
+                Assert.AreEqual(0, persistence.GetMotionDetections("id1", moment3.AddSeconds(1), null).Count);
+
+                //the moments of a camera are removed together with the camera
+                persistence.RemoveCamera("id1");
+                Assert.AreEqual(0, persistence.GetMotionDetections("id1", null, null).Count);
+                CollectionAssert.AreEqual(new[] { momentOfOtherCamera }, persistence.GetMotionDetections("id2", null, null).ToList());
+            }
+        }
+
         public abstract void UpdateCameraTest();
         public void UpdateCamera()
         {
@@ -332,9 +397,9 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
                 Assert.AreEqual(0, businessLogicService.GetUserAccessTokensOfUser(userId).Count);
 
                 //act
-                GeneratedUserAccessToken namedToken = businessLogicService.GenerateUserAccessToken(userId, "  ConSurvViewer on my phone  ", expiredMoment);
-                GeneratedUserAccessToken unnamedToken = businessLogicService.GenerateUserAccessToken(userId, " ", null);
-                GeneratedUserAccessToken tokenOfOtherUser = businessLogicService.GenerateUserAccessToken(otherUserId, null, null);
+                GeneratedUserAccessToken namedToken = businessLogicService.GenerateUserAccessToken(userId, "  ConSurvViewer on my phone  ", expiredMoment, new AccessTokenPermissions(true, false));
+                GeneratedUserAccessToken unnamedToken = businessLogicService.GenerateUserAccessToken(userId, " ", null, new AccessTokenPermissions(false, true));
+                GeneratedUserAccessToken tokenOfOtherUser = businessLogicService.GenerateUserAccessToken(otherUserId, null, null, new AccessTokenPermissions(false, false));
 
                 //assert: the value has the prefix and only its hash is stored.
                 Assert.IsTrue(namedToken.Value.StartsWith(CodeUnitSpecificConstants.UserAccessTokenPrefix + "_", StringComparison.Ordinal));
@@ -354,6 +419,13 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
                 Assert.IsNull(storedUnnamedToken.Name);
                 Assert.IsNull(storedUnnamedToken.ExpiredMoment);
 
+                //assert: the permissions are stored per token.
+                Assert.IsTrue(storedNamedToken.Permissions.IsAllowedToModify);
+                Assert.IsFalse(storedNamedToken.Permissions.IsAllowedToRetrieveSensitiveData);
+                Assert.IsFalse(storedUnnamedToken.Permissions.IsAllowedToModify);
+                Assert.IsTrue(storedUnnamedToken.Permissions.IsAllowedToRetrieveSensitiveData);
+                Assert.IsFalse(businessLogicService.GetUsableUserAccessToken(tokenOfOtherUser.Value)!.Permissions.IsAllowedToModify);
+
                 //assert: a token is found by its value, but not by its hash, by its id or by a changed value.
                 Assert.AreEqual(userId, businessLogicService.GetUsableUserAccessToken(namedToken.Value)!.UserId);
                 Assert.AreEqual(otherUserId, businessLogicService.GetUsableUserAccessToken(tokenOfOtherUser.Value)!.UserId);
@@ -362,12 +434,12 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
                 Assert.IsNull(businessLogicService.GetUsableUserAccessToken(namedToken.Value + "0"));
 
                 //assert: an expiration-moment in the past and a too long name are refused.
-                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GenerateUserAccessToken(userId, null, DateTimeOffset.UtcNow.AddMinutes(-1)));
-                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GenerateUserAccessToken(userId, new string('a', CodeUnitSpecificConstants.UserAccessTokenMaximalNameLength + 1), null));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GenerateUserAccessToken(userId, null, DateTimeOffset.UtcNow.AddMinutes(-1), new AccessTokenPermissions(false, false)));
+                Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GenerateUserAccessToken(userId, new string('a', CodeUnitSpecificConstants.UserAccessTokenMaximalNameLength + 1), null, new AccessTokenPermissions(false, false)));
 
                 //assert: an expired token is rejected but kept.
                 string expiredValue = CodeUnitSpecificConstants.UserAccessTokenPrefix + "_expiredtokenvalue";
-                UserAccessToken expiredToken = new UserAccessToken($"expired-{Guid.NewGuid()}", userId, "expired", GRYLibrary.Core.Misc.Utilities.ByteArrayToHexString(new GRYLibrary.Core.Crypto.SHA256().Hash(GRYLibrary.Core.Misc.Utilities.StringToByteArray(expiredValue))), DateTimeOffset.UtcNow.AddMinutes(-1));
+                UserAccessToken expiredToken = new UserAccessToken($"expired-{Guid.NewGuid()}", userId, "expired", GRYLibrary.Core.Misc.Utilities.ByteArrayToHexString(new GRYLibrary.Core.Crypto.SHA256().Hash(GRYLibrary.Core.Misc.Utilities.StringToByteArray(expiredValue))), DateTimeOffset.UtcNow.AddMinutes(-1), new AccessTokenPermissions(true, true));
                 persistenceD.Persistence.AddUserAccessToken(expiredToken);
                 Assert.IsNull(businessLogicService.GetUsableUserAccessToken(expiredValue));
                 Assert.AreEqual(3, businessLogicService.GetUserAccessTokensOfUser(userId).Count);

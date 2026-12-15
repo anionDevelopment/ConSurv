@@ -44,6 +44,14 @@ components:
           format: date-time
           nullable: true
           type: string
+        isAllowedToModify:
+          description: Whether the access-token can be used for operations which modify
+            data. It can not be changed after the token was generated.
+          type: boolean
+        isAllowedToRetrieveSensitiveData:
+          description: Whether the access-token can be used for operations which return
+            sensitive data. It can not be changed after the token was generated.
+          type: boolean
         name:
           description: The optional name of the token.
           nullable: true
@@ -227,6 +235,14 @@ components:
           description: The id of the token.
           nullable: true
           type: string
+        isAllowedToModify:
+          description: Whether the access-token can be used for operations which modify
+            data.
+          type: boolean
+        isAllowedToRetrieveSensitiveData:
+          description: Whether the access-token can be used for operations which return
+            sensitive data.
+          type: boolean
         name:
           description: The name of the token, or null if it has no name.
           nullable: true
@@ -490,6 +506,128 @@ paths:
         camera.
       tags:
       - Camera
+  /API/v3/CameraController/GetMotionDetectionIsEnabled/{cameraId}:
+    get:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: boolean
+            text/json:
+              schema:
+                type: boolean
+            text/plain:
+              schema:
+                type: boolean
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Returns whether motion is detected for a camera.
+      tags:
+      - Camera
+  /API/v3/CameraController/GetMotionDetections/{cameraId}:
+    get:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: The first moment of the time-frame (inclusive). Without it the
+          time-frame has no lower bound.
+        in: query
+        name: from
+        schema:
+          format: date-time
+          type: string
+      - description: The last moment of the time-frame (inclusive). Without it the
+          time-frame has no upper bound.
+        in: query
+        name: until
+        schema:
+          format: date-time
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  format: date-time
+                  type: string
+                type: array
+            text/json:
+              schema:
+                items:
+                  format: date-time
+                  type: string
+                type: array
+            text/plain:
+              schema:
+                items:
+                  format: date-time
+                  type: string
+                type: array
+          description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Bad Request
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Returns the moments at which motion was detected for a camera, in ascending
+        order.
+      tags:
+      - Camera
   /API/v3/CameraController/GetPreview/{cameraId}:
     get:
       parameters:
@@ -661,6 +799,45 @@ paths:
           description: OK
       summary: Executes an ONVIF command on the specified camera (e.g., PTZ control,
         preset recall).
+      tags:
+      - Camera
+  /API/v3/CameraController/SetMotionDetectionIsEnabled/{cameraId}:
+    put:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: true to detect motion for the camera.
+        in: header
+        name: enabled
+        schema:
+          type: boolean
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Sets whether motion is detected for a camera. While it is enabled,
+        every detected motion is stored (see M:ConSurvBackend.Core.Controller.CameraController.GetMotionDetections(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})).
       tags:
       - Camera
   /API/v3/CameraController/UpdateCamera:

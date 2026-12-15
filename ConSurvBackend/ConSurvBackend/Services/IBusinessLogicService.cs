@@ -1,3 +1,4 @@
+using GRYLibrary.Core.APIServer.Utilities;
 using ConSurvBackend.Core.Model.Base;
 using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
@@ -18,8 +19,9 @@ namespace ConSurvBackend.Core.Services
         /// <param name="userId">The id of the user.</param>
         /// <param name="name">The optional name of the token. It is trimmed; an empty name is treated as no name.</param>
         /// <param name="expiredMoment">The optional moment from which on the token is rejected. It must be in the future.</param>
+        /// <param name="permissions">The permissions of the token. They can not be changed afterwards.</param>
         /// <returns>The stored token and its value, which is available only now.</returns>
-        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment);
+        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment, AccessTokenPermissions permissions);
 
         /// <summary>Returns all access-tokens which the given user generated, including the expired ones.</summary>
         /// <param name="userId">The id of the user.</param>
@@ -122,6 +124,25 @@ namespace ConSurvBackend.Core.Services
         /// <returns>The <see cref="Camera"/> with the specified id.</returns>
         /// <exception cref="System.Collections.Generic.KeyNotFoundException">Thrown when no camera with the given id exists.</exception>
         public Camera GetCameraById(string cameraId);
+
+        /// <summary>Sets whether motion is detected for a camera.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="motionDetectionIsEnabled">Whether motion is detected for the camera.</param>
+        /// <exception cref="KeyNotFoundException">If no camera with the given id exists.</exception>
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled);
+
+        /// <summary>Stores that motion was detected for a camera.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="detectedMoment">The moment at which the motion was detected.</param>
+        public void AddMotionDetection(string cameraId, DateTimeOffset detectedMoment);
+
+        /// <summary>Returns the moments at which motion was detected for a camera, in ascending order.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="fromMoment">The first moment of the time-frame (inclusive), or <see langword="null"/> for no lower bound.</param>
+        /// <param name="untilMoment">The last moment of the time-frame (inclusive), or <see langword="null"/> for no upper bound.</param>
+        /// <exception cref="KeyNotFoundException">If no camera with the given id exists.</exception>
+        /// <exception cref="BadRequestException">If the time-frame ends before it begins.</exception>
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment);
 
         /// <summary>
         /// Returns the amount of defined cameras which currently provide a stream.

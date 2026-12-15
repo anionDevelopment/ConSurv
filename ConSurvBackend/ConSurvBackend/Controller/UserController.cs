@@ -237,7 +237,7 @@ namespace ConSurvBackend.Core.Controller
         [PreventResponseBodyLog]
         public IActionResult GenerateAccessToken([FromBody] GenerateUserAccessTokenDTO request)
         {
-            Model.BusinessTypes.GeneratedUserAccessToken generated = this._BusinessLogicService.GenerateUserAccessToken(this.GetUser().Id, request.Name, request.ExpiredMoment);
+            Model.BusinessTypes.GeneratedUserAccessToken generated = this._BusinessLogicService.GenerateUserAccessToken(this.GetUser().Id, request.Name, request.ExpiredMoment, new AccessTokenPermissions(request.IsAllowedToModify, request.IsAllowedToRetrieveSensitiveData));
             return this.Ok(new GeneratedUserAccessTokenDTO(UserAccessTokenDTO.From(generated.Token), generated.Value));
         }
 

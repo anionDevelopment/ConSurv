@@ -1,3 +1,4 @@
+using GRYLibrary.Core.APIServer.Utilities;
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Model.Base;
@@ -42,7 +43,7 @@ namespace ConSurvBackend.Core.Services
         private readonly IApplicationConstants<Constants.CodeUnitSpecificConstants> _Constants;
 
         /// <inheritdoc />
-        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment)
+        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment, AccessTokenPermissions permissions)
         {
             string? trimmedName = string.IsNullOrWhiteSpace(name) ? null : name.Trim();
             if (trimmedName != null && Constants.CodeUnitSpecificConstants.UserAccessTokenMaximalNameLength < trimmedName.Length)
@@ -54,9 +55,9 @@ namespace ConSurvBackend.Core.Services
                 throw new BadRequestException("The expiration-moment of an access-token must be in the future.");
             }
             string value = GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(Constants.CodeUnitSpecificConstants.UserAccessTokenPrefix, Constants.CodeUnitSpecificConstants.UserAccessTokenAmountOfRandomCharacters);
-            UserAccessToken token = new UserAccessToken(GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(), userId, trimmedName, HashUserAccessTokenValue(value), expiredMoment);
+            UserAccessToken token = new UserAccessToken(GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(), userId, trimmedName, HashUserAccessTokenValue(value), expiredMoment, permissions);
             this._Persistence.AddUserAccessToken(token);
-            this._AuditLog.Logger.Log($"User with id {userId} generated the access-token with id {token.Id}.", LogLevel.Information);
+            this._AuditLog.Logger.Log($"User with id {userId} generated the access-token with id {token.Id} (allowed to modify: {permissions.IsAllowedToModify}, allowed to retrieve sensitive data: {permissions.IsAllowedToRetrieveSensitiveData}).", LogLevel.Information);
             return new GeneratedUserAccessToken(token, value);
         }
 
@@ -409,6 +410,34 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new KeyNotFoundException($"No camera available with id '{cameraId}'.");
             }
+        }
+
+        /// <inheritdoc />
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled) => Semaphore(_Semaphore, () => this.SetMotionDetectionIsEnabledCore(cameraId, motionDetectionIsEnabled));
+        private void SetMotionDetectionIsEnabledCore(string cameraId, bool motionDetectionIsEnabled)
+        {
+            Camera camera = this.GetCameraByIdCore(cameraId);
+            this._Persistence.SetMotionDetectionIsEnabled(camera.Id, motionDetectionIsEnabled);
+            this._AuditLog.Logger.Log($"Motion-detection of camera {camera.Id} was {(motionDetectionIsEnabled ? "enabled" : "disabled")}.", LogLevel.Information);
+        }
+
+        /// <inheritdoc />
+        public void AddMotionDetection(string cameraId, DateTimeOffset detectedMoment) => Semaphore(_Semaphore, () => this.AddMotionDetectionCore(cameraId, detectedMoment));
+        private void AddMotionDetectionCore(string cameraId, DateTimeOffset detectedMoment)
+        {
+            this._Persistence.AddMotionDetection(GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(), cameraId, detectedMoment);
+        }
+
+        /// <inheritdoc />
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment) => Semaphore(_Semaphore, () => this.GetMotionDetectionsCore(cameraId, fromMoment, untilMoment));
+        private IList<DateTimeOffset> GetMotionDetectionsCore(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment)
+        {
+            Camera camera = this.GetCameraByIdCore(cameraId);
+            if (fromMoment.HasValue && untilMoment.HasValue && untilMoment.Value < fromMoment.Value)
+            {
+                throw new BadRequestException("The time-frame must not end before it begins.");
+            }
+            return this._Persistence.GetMotionDetections(camera.Id, fromMoment, untilMoment);
         }
 
         /// <inheritdoc />

@@ -20,6 +20,7 @@ namespace ConSurvBackend.Core.Services
         private readonly IDictionary<string/*key*/, string/*value*/> _Settings = new Dictionary<string, string>();
         private readonly IDictionary<string/*userid*/, ProfilePicture> _ProfilePicturesOfUsers = new Dictionary<string, ProfilePicture>();
         private readonly IDictionary<string/*id*/, UserAccessToken> _UserAccessTokens = new Dictionary<string, UserAccessToken>();
+        private readonly IList<(string CameraId, DateTimeOffset DetectedMoment)> _MotionDetections = new List<(string, DateTimeOffset)>();
         private readonly IAuthenticationServicePersistence<User> _TransientAuthenticationServicePersistence;
 
         public TransientPersistence(IAuthenticationServicePersistence<User> transientAuthenticationServicePersistence)
@@ -43,6 +44,7 @@ namespace ConSurvBackend.Core.Services
             this._Settings.Clear();
             this._ProfilePicturesOfUsers.Clear();
             this._UserAccessTokens.Clear();
+            this._MotionDetections.Clear();
         }
 
         /// <inheritdoc />
@@ -168,12 +170,46 @@ namespace ConSurvBackend.Core.Services
         public void RemoveCamera(string cameraId)
         {
             this._Cameras.Remove(cameraId);
+            //the moments of a camera are removed together with the camera, like in the database.
+            foreach ((string CameraId, DateTimeOffset DetectedMoment) motionDetection in this._MotionDetections.Where(entry => entry.CameraId == cameraId).ToList())
+            {
+                this._MotionDetections.Remove(motionDetection);
+            }
         }
 
         public void UpdateCamera(Camera camera)
         {
-
+            //updating a camera does not change whether motion is detected for it, like in the database.
+            if (this._Cameras.TryGetValue(camera.Id, out Camera? existingCamera))
+            {
+                camera.MotionDetectionIsEnabled = existingCamera.MotionDetectionIsEnabled;
+            }
             this._Cameras[camera.Id] = camera;
+        }
+
+        /// <inheritdoc />
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled)
+        {
+            if (this._Cameras.TryGetValue(cameraId, out Camera? camera))
+            {
+                camera.MotionDetectionIsEnabled = motionDetectionIsEnabled;
+            }
+        }
+
+        /// <inheritdoc />
+        public void AddMotionDetection(string id, string cameraId, DateTimeOffset detectedMoment)
+        {
+            this._MotionDetections.Add((cameraId, detectedMoment));
+        }
+
+        /// <inheritdoc />
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment)
+        {
+            return this._MotionDetections
+                .Where(entry => entry.CameraId == cameraId && (fromMoment == null || fromMoment <= entry.DetectedMoment) && (untilMoment == null || entry.DetectedMoment <= untilMoment))
+                .Select(entry => entry.DetectedMoment)
+                .OrderBy(moment => moment)
+                .ToList();
         }
 
         public void Dispose()

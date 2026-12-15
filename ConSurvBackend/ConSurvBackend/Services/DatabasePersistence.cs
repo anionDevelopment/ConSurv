@@ -173,6 +173,7 @@ namespace ConSurvBackend.Core.Services
                         camera.VideoInformation.ONVIFUrl = DBUtilities.GetNullableValue<string>(reader, 7);
                         camera.VideoInformation.ONVIFUsername = DBUtilities.GetNullableValue<string>(reader, 8);
                         camera.VideoInformation.ONVIFPassword = DBUtilities.GetNullableValue<string>(reader, 9);
+                        camera.MotionDetectionIsEnabled = reader.GetBoolean(10);
                         cameraDictionary[id] = camera;
                     }
                     reader.Close();
@@ -556,6 +557,8 @@ namespace ConSurvBackend.Core.Services
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ValueHash", userAccessToken.ValueHash));
                 //the moment is stored in utc (see ReadUserAccessToken).
                 cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("ExpiredMoment", userAccessToken.ExpiredMoment?.ToUniversalTime(), typeof(DateTimeOffset)));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("IsAllowedToModify", userAccessToken.Permissions.IsAllowedToModify));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("IsAllowedToRetrieveSensitiveData", userAccessToken.Permissions.IsAllowedToRetrieveSensitiveData));
                 cmd.ExecuteNonQuery();
             });
         }
@@ -608,7 +611,7 @@ namespace ConSurvBackend.Core.Services
             })[0];
         }
 
-        /// <summary>Reads a row of the statements which select "Id", "UserId", "Name", "ValueHash" and "ExpiredMoment" of the table "UserAccessTokens".</summary>
+        /// <summary>Reads a row of the statements which select "Id", "UserId", "Name", "ValueHash", "ExpiredMoment", "IsAllowedToModify" and "IsAllowedToRetrieveSensitiveData" of the table "UserAccessTokens".</summary>
         private static UserAccessToken ReadUserAccessToken(DbDataReader reader)
         {
             DateTimeOffset? expiredMoment = null;
@@ -617,7 +620,8 @@ namespace ConSurvBackend.Core.Services
                 //the moment is stored in utc (see AddUserAccessToken).
                 expiredMoment = new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(4), DateTimeKind.Utc));
             }
-            return new UserAccessToken(reader.GetString(0), reader.GetString(1), DBUtilities.GetNullableValue<string>(reader, 2), reader.GetString(3), expiredMoment);
+            AccessTokenPermissions permissions = new AccessTokenPermissions(reader.GetBoolean(5), reader.GetBoolean(6));
+            return new UserAccessToken(reader.GetString(0), reader.GetString(1), DBUtilities.GetNullableValue<string>(reader, 2), reader.GetString(3), expiredMoment, permissions);
         }
 
         public User GetUserById(string userId)
@@ -989,6 +993,52 @@ namespace ConSurvBackend.Core.Services
                     return false;
                 }
             })[0];
+        }
+
+        /// <inheritdoc />
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled)
+        {
+            this.RunTransaction(nameof(SetMotionDetectionIsEnabled), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptSetMotionDetectionIsEnabledOfCamera();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Id", cameraId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("MotionDetectionIsEnabled", motionDetectionIsEnabled));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public void AddMotionDetection(string id, string cameraId, DateTimeOffset detectedMoment)
+        {
+            this.RunTransaction(nameof(AddMotionDetection), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptAddMotionDetection();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("Id", id));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("CameraId", cameraId));
+                //the moment is stored in utc (see GetMotionDetections).
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("DetectedMoment", detectedMoment.ToUniversalTime()));
+                cmd.ExecuteNonQuery();
+            });
+        }
+
+        /// <inheritdoc />
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment)
+        {
+            return this.RunTransaction<IList<DateTimeOffset>>(nameof(GetMotionDetections), true, (cmd) =>
+            {
+                cmd.CommandText = this._SQLProvider.GetScriptGetMotionDetectionsOfCamera();
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("CameraId", cameraId));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("FromMoment", fromMoment?.ToUniversalTime(), typeof(DateTimeOffset)));
+                cmd.Parameters.Add(this._Database.GetGenericDatabaseInteractor().GetParameter("UntilMoment", untilMoment?.ToUniversalTime(), typeof(DateTimeOffset)));
+                using DbDataReader reader = cmd.ExecuteReader();
+                IList<DateTimeOffset> result = new List<DateTimeOffset>();
+                while (reader.Read())
+                {
+                    //the moment is stored in utc (see AddMotionDetection).
+                    result.Add(new DateTimeOffset(DateTime.SpecifyKind(reader.GetDateTime(0), DateTimeKind.Utc)));
+                }
+                return result;
+            })[0]!;
         }
 
         public void Initialize()

@@ -166,7 +166,7 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment>
-        <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -185,9 +185,25 @@
         <source>Valid until</source>
       </segment>
     </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment>
+        <source>Allowed to modify</source>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment>
+        <source>Allowed to retrieve sensitive data</source>
+      </segment>
+    </unit>
     <unit id="user.settings.accesstokens.generate">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:14,17</note>
       </notes>
       <segment>
         <source>Generate access token</source>
@@ -195,7 +211,7 @@
     </unit>
     <unit id="user.settings.accesstokens.generated">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
       </notes>
       <segment>
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
@@ -203,7 +219,7 @@
     </unit>
     <unit id="user.settings.accesstokens.id">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:20,21</note>
       </notes>
       <segment>
         <source>Id</source>
@@ -211,7 +227,7 @@
     </unit>
     <unit id="user.settings.accesstokens.value">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:24,25</note>
       </notes>
       <segment>
         <source>Access token</source>
@@ -219,7 +235,7 @@
     </unit>
     <unit id="user.settings.accesstokens.none">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:29,31</note>
       </notes>
       <segment>
         <source>You have not generated an access token yet.</source>
@@ -227,7 +243,7 @@
     </unit>
     <unit id="user.settings.accesstokens.header.name">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:33,34</note>
       </notes>
       <segment>
         <source>Name</source>
@@ -235,7 +251,7 @@
     </unit>
     <unit id="user.settings.accesstokens.header.id">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:38</note>
       </notes>
       <segment>
         <source>Id</source>
@@ -243,7 +259,7 @@
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:41,43</note>
       </notes>
       <segment>
         <source>Expires</source>
@@ -251,15 +267,49 @@
     </unit>
     <unit id="user.settings.accesstokens.never">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:46,50</note>
       </notes>
       <segment>
         <source>Never</source>
       </segment>
     </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment>
+        <source>Allowed to modify</source>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment>
+        <source>Yes</source>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment>
+        <source>No</source>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment>
+        <source>Allowed to retrieve sensitive data</source>
+      </segment>
+    </unit>
     <unit id="user.settings.accesstokens.header.options">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:71,73</note>
       </notes>
       <segment>
         <source>Options</source>
@@ -267,8 +317,8 @@
     </unit>
     <unit id="user.settings.accesstokens.delete">
       <notes>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
-        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:73</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:73</note>
       </notes>
       <segment>
         <source>Delete access token</source>

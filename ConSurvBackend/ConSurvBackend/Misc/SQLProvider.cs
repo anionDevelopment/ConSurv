@@ -195,6 +195,21 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("DeleteUserAccessToken");
         }
 
+        public string GetScriptSetMotionDetectionIsEnabledOfCamera()
+        {
+            return this.LoadSQLScript("SetMotionDetectionIsEnabledOfCamera");
+        }
+
+        public string GetScriptAddMotionDetection()
+        {
+            return this.LoadSQLScript("AddMotionDetection");
+        }
+
+        public string GetScriptGetMotionDetectionsOfCamera()
+        {
+            return this.LoadSQLScript("GetMotionDetectionsOfCamera");
+        }
+
         public string GetScriptSetNameOfPersonOfUser()
         {
             return this.LoadSQLScript("SetNameOfPersonOfUser");

@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
-        <target>액세스 토큰은 앱 ConSurvViewer와 같은 클라이언트가 사용자 이름과 암호없이 모든 것을 할 수 있습니다. 로그인, 계정 변경 또는 액세스 토큰을 관리 할 수 없습니다.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>액세스 토큰은 사용자 이름과 암호없이 사용자를 대신하는 앱 ConSurvViewer와 같은 클라이언트를 허용합니다. 그것은 과민하지 않는 자료를 읽을 수 있습니다. 사진과 비디오와 같은 민감한 데이터를 수정하고 검색 할 수 있는지 여부는 생성되고 나중에 변경할 수 없습니다. 로그인, 계정 변경 또는 액세스 토큰을 관리 할 수 없습니다.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -206,6 +206,24 @@
       <segment state="translated">
         <source>Valid until</source>
         <target>유효 기간</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>자주 묻는 질문</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>민감한 데이터를 검색 할 수 있음</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -287,6 +305,44 @@
       <segment state="translated">
         <source>Never</source>
         <target>이름 *</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>자주 묻는 질문</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>이름 *</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>없음</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>민감한 데이터를 검색 할 수 있음</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">

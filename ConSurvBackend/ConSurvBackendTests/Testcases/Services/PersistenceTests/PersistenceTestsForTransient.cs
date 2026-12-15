@@ -29,6 +29,20 @@ namespace ConSurvBackend.Tests.Testcases.Services.PersistenceTests
             this.RemoveCamera();
         }
 
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(MotionDetectionIsEnabledIsStoredPerCameraTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public override void MotionDetectionIsEnabledIsStoredPerCameraTest()
+        {
+            this.MotionDetectionIsEnabledIsStoredPerCamera();
+        }
+
+        [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(MotionDetectionsAreStoredPerCameraAndFilteredByTimeFrameTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public override void MotionDetectionsAreStoredPerCameraAndFilteredByTimeFrameTest()
+        {
+            this.MotionDetectionsAreStoredPerCameraAndFilteredByTimeFrame();
+        }
+
         [TestMethod(DisplayName = nameof(PersistenceTestsForTransient) + "." + nameof(UpdateCameraTest))]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
         public override void UpdateCameraTest()

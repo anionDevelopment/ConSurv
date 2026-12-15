@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
-        <target>Bir giriş token, app ConSurvViewer kimi bir müştəri istifadə edə bilərsiniz, istifadəçiniz və şəkiliniz olmadan. Bu, giriş deyil, hesabınızı dəyişdirmək və ya giriş tonları idarə edə bilər.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Bir giriş token, müştəri kimi app ConSurvViewer istifadəçi adı və şifre olmadan sizin adınıza fəaliyyət göstərir. Ətraflı olmayan data ola bilər. Yadda saxlaya bilərsiniz və fotoşəkillər və video kimi məlumatları dəyişdirmək və sonra dəyişdirilməyə bilər. Bu, giriş deyil, hesabınızı dəyişdirmək və ya giriş tonları idarə edə bilər.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -206,6 +206,24 @@
       <segment state="translated">
         <source>Valid until</source>
         <target>Daxil ol</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Dəyişiklik</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Xüsusi məlumat almaq</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -287,6 +305,44 @@
       <segment state="translated">
         <source>Never</source>
         <target>Never</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Dəyişiklik</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>Qeydiyyat</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>Noyabr</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Xüsusi məlumat almaq</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">

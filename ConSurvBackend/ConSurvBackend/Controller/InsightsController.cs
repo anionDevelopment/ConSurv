@@ -33,6 +33,8 @@ namespace ConSurvBackend.Core.Controller
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CameraDTO))]
         [Route($"{nameof(GetRunningProcesses)}")]
+        [ReadOnlyOperation]
+        [RetrievesSensitiveData]
         public IActionResult GetRunningProcesses()
         {
             return new JsonResult(this._ProcessManager.GetRunningProcesses().Select(p => p.ToDTO()));

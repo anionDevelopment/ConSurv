@@ -15,6 +15,7 @@ entity "Cameras" {
   --
   Certificate : varchar
   Enabled : tinyint <<NOT NULL>>
+  MotionDetectionIsEnabled : tinyint <<NOT NULL>>
   Name : varchar <<NOT NULL>>
   ONVIFPassword : varchar
   ONVIFUrl : varchar
@@ -22,6 +23,13 @@ entity "Cameras" {
   RecordMode : tinyint <<NOT NULL>>
   StreamURL : varchar <<NOT NULL>>
   SupportsPTZViaONVIF : tinyint <<NOT NULL>>
+}
+
+entity "MotionDetections" {
+  * Id : varchar <<PK>>
+  --
+  CameraId : varchar <<NOT NULL>>
+  DetectedMoment : datetime <<NOT NULL>>
 }
 
 entity "RefreshToken" {
@@ -52,6 +60,8 @@ entity "UserAccessTokens" {
   * Id : varchar <<PK>>
   --
   ExpiredMoment : datetime
+  IsAllowedToModify : tinyint <<NOT NULL>>
+  IsAllowedToRetrieveSensitiveData : tinyint <<NOT NULL>>
   Name : varchar
   UserId : varchar <<NOT NULL>>
   ValueHash : varchar <<NOT NULL>>
@@ -106,6 +116,7 @@ entity "Users" {
 }
 
 "AccessToken" }o--|| "Users" : UserId
+"MotionDetections" }o--|| "Cameras" : CameraId
 "RefreshToken" }o--|| "Users" : UserId
 "Role_InheritedRoles" }o--|| "Roles" : InheritedRoleId
 "Role_InheritedRoles" }o--|| "Roles" : RoleId

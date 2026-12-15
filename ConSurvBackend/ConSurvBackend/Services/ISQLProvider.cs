@@ -72,6 +72,15 @@ namespace ConSurvBackend.Core.Services
         /// <summary>Returns the SQL script that deletes an access-token which a user generated, identified by its id and the id of its user.</summary>
         string GetScriptDeleteUserAccessToken();
 
+        /// <summary>Returns the statement which sets whether motion is detected for a camera.</summary>
+        string GetScriptSetMotionDetectionIsEnabledOfCamera();
+
+        /// <summary>Returns the statement which stores a moment at which motion was detected for a camera.</summary>
+        string GetScriptAddMotionDetection();
+
+        /// <summary>Returns the statement which selects the moments at which motion was detected for a camera, optionally restricted to a time-frame.</summary>
+        string GetScriptGetMotionDetectionsOfCamera();
+
         /// <summary>Returns the SQL script that sets the given name and the family name of the person a user belongs to.</summary>
         string GetScriptSetNameOfPersonOfUser();
 

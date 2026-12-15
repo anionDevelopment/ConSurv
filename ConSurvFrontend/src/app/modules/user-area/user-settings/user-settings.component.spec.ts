@@ -33,6 +33,7 @@ import { NgxCultureSelectorComponent } from '@aniondev/ngx-culture-selector';
 import { AccessTokensComponent } from '../access-tokens/access-tokens.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 
 describe('UserSettingsComponent', () => {
@@ -57,6 +58,7 @@ describe('UserSettingsComponent', () => {
         NgxCultureSelectorComponent,
         MatTableModule,
         MatInputModule,
+        MatCheckboxModule,
         FormsModule,
       ],
       declarations: [

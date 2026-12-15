@@ -15,6 +15,7 @@ entity "Cameras" {
   --
   Certificate : character varying
   Enabled : boolean <<NOT NULL>>
+  MotionDetectionIsEnabled : boolean <<NOT NULL>>
   Name : character varying <<NOT NULL>>
   ONVIFPassword : character varying
   ONVIFUrl : character varying
@@ -22,6 +23,13 @@ entity "Cameras" {
   RecordMode : smallint <<NOT NULL>>
   StreamURL : character varying <<NOT NULL>>
   SupportsPTZViaONVIF : boolean <<NOT NULL>>
+}
+
+entity "MotionDetections" {
+  * Id : character varying <<PK>>
+  --
+  CameraId : character varying <<NOT NULL>>
+  DetectedMoment : timestamp with time zone <<NOT NULL>>
 }
 
 entity "RefreshToken" {
@@ -52,6 +60,8 @@ entity "UserAccessTokens" {
   * Id : character varying <<PK>>
   --
   ExpiredMoment : timestamp with time zone
+  IsAllowedToModify : boolean <<NOT NULL>>
+  IsAllowedToRetrieveSensitiveData : boolean <<NOT NULL>>
   Name : character varying
   UserId : character varying <<NOT NULL>>
   ValueHash : character varying <<NOT NULL>>
@@ -106,6 +116,7 @@ entity "Users" {
 }
 
 "AccessToken" }o--|| "Users" : UserId
+"MotionDetections" }o--|| "Cameras" : CameraId
 "RefreshToken" }o--|| "Users" : UserId
 "Role_InheritedRoles" }o--|| "Roles" : InheritedRoleId
 "Role_InheritedRoles" }o--|| "Roles" : RoleId

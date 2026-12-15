@@ -256,6 +256,257 @@
         }
       }
     },
+    "/API/v3/CameraController/GetMotionDetectionIsEnabled/{cameraId}": {
+      "get": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Returns whether motion is detected for a camera.",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/CameraController/SetMotionDetectionIsEnabled/{cameraId}": {
+      "put": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Sets whether motion is detected for a camera. While it is enabled, every detected motion is stored (see M:ConSurvBackend.Core.Controller.CameraController.GetMotionDetections(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})).",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "header",
+            "description": "true to detect motion for the camera.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/CameraController/GetMotionDetections/{cameraId}": {
+      "get": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Returns the moments at which motion was detected for a camera, in ascending order.",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "The first moment of the time-frame (inclusive). Without it the time-frame has no lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "The last moment of the time-frame (inclusive). Without it the time-frame has no upper bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/API/v3/CameraController/Cameras": {
       "get": {
         "tags": [
@@ -1625,6 +1876,14 @@
             "description": "The optional moment from which on the token is rejected. It must be in the future.",
             "format": "date-time",
             "nullable": true
+          },
+          "isAllowedToModify": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which modify data. It can not be changed after the token was generated."
+          },
+          "isAllowedToRetrieveSensitiveData": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which return sensitive data. It can not be changed after the token was generated."
           }
         },
         "additionalProperties": false,
@@ -1833,6 +2092,14 @@
             "description": "The moment from which on the token is rejected, or null if it never expires.",
             "format": "date-time",
             "nullable": true
+          },
+          "isAllowedToModify": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which modify data."
+          },
+          "isAllowedToRetrieveSensitiveData": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which return sensitive data."
           }
         },
         "additionalProperties": false,

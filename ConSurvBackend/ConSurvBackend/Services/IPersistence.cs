@@ -4,6 +4,7 @@ using GRYLibrary.Core.APIServer.CommonDBTypes;
 using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using GRYLibrary.Core.APIServer.Services;
 using GRYLibrary.Core.APIServer.Services.Trans;
+using System;
 using System.Collections.Generic;
 
 namespace ConSurvBackend.Core.Services
@@ -130,6 +131,23 @@ namespace ConSurvBackend.Core.Services
         /// <param name="id">The id to check.</param>
         /// <returns><c>true</c> if the id belongs to a camera; otherwise <c>false</c>.</returns>
         public bool IsCamera(string id);
+
+        /// <summary>Sets whether motion is detected for a camera.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="motionDetectionIsEnabled">Whether motion is detected for the camera.</param>
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled);
+
+        /// <summary>Stores a moment at which motion was detected for a camera.</summary>
+        /// <param name="id">The id of the new entry.</param>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="detectedMoment">The moment at which the motion was detected.</param>
+        public void AddMotionDetection(string id, string cameraId, DateTimeOffset detectedMoment);
+
+        /// <summary>Returns the moments at which motion was detected for a camera, in ascending order.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="fromMoment">The first moment of the time-frame (inclusive), or <see langword="null"/> for no lower bound.</param>
+        /// <param name="untilMoment">The last moment of the time-frame (inclusive), or <see langword="null"/> for no upper bound.</param>
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment);
 
         /// <summary>
         /// Returns the user that is linked to the given external OIDC provider and subject.

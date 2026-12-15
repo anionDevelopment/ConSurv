@@ -38,6 +38,83 @@ namespace ConSurvBackend.Tests.Testcases.Controller
             cameraServiceMock.VerifyNoOtherCalls();
         }
 
+        private static CameraController GetController(Mock<IBusinessLogicService> cameraServiceMock)
+        {
+            return new CameraController(ServerLog.GetTransientLog(), new Mock<IPersistence>().Object, cameraServiceMock.Object, new Mock<IRuntimeData>(MockBehavior.Strict).Object);
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        [DataRow(true)]
+        [DataRow(false)]
+        public void GetMotionDetectionIsEnabled_ReturnsTheValueOfTheCamera(bool motionDetectionIsEnabled)
+        {
+            // arrange
+            Mock<IBusinessLogicService> cameraServiceMock = new Mock<IBusinessLogicService>(MockBehavior.Strict);
+            cameraServiceMock.Setup(mock => mock.GetCameraById("camera1")).Returns(new Camera("camera1", "name") { MotionDetectionIsEnabled = motionDetectionIsEnabled });
+
+            // act
+            IActionResult actualResult = GetController(cameraServiceMock).GetMotionDetectionIsEnabled("camera1");
+
+            // assert
+            Assert.AreEqual(motionDetectionIsEnabled, (bool?)(actualResult as OkObjectResult)?.Value);
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public void SetMotionDetectionIsEnabled_PassesTheValueToTheBusinessLogic()
+        {
+            // arrange
+            Mock<IBusinessLogicService> cameraServiceMock = new Mock<IBusinessLogicService>(MockBehavior.Strict);
+            cameraServiceMock.Setup(mock => mock.SetMotionDetectionIsEnabled("camera1", false));
+
+            // act
+            IActionResult actualResult = GetController(cameraServiceMock).SetMotionDetectionIsEnabled("camera1", false);
+
+            // assert
+            Assert.IsInstanceOfType<OkResult>(actualResult);
+            cameraServiceMock.Verify(mock => mock.SetMotionDetectionIsEnabled("camera1", false), Times.Once);
+            cameraServiceMock.VerifyNoOtherCalls();
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public void GetMotionDetections_PassesTheTimeFrameAndReturnsTheMoments()
+        {
+            // arrange
+            DateTimeOffset from = new DateTimeOffset(2026, 12, 1, 0, 0, 0, TimeSpan.Zero);
+            DateTimeOffset until = new DateTimeOffset(2026, 12, 2, 0, 0, 0, TimeSpan.Zero);
+            DateTimeOffset[] moments = new[] { from.AddHours(1), from.AddHours(2) };
+            Mock<IBusinessLogicService> cameraServiceMock = new Mock<IBusinessLogicService>(MockBehavior.Strict);
+            cameraServiceMock.Setup(mock => mock.GetMotionDetections("camera1", from, until)).Returns(new List<DateTimeOffset>(moments));
+            cameraServiceMock.Setup(mock => mock.GetMotionDetections("camera1", null, null)).Returns(new List<DateTimeOffset>());
+
+            // act
+            IActionResult resultWithTimeFrame = GetController(cameraServiceMock).GetMotionDetections("camera1", from, until);
+            IActionResult resultWithoutTimeFrame = GetController(cameraServiceMock).GetMotionDetections("camera1", null, null);
+
+            // assert
+            CollectionAssert.AreEqual(moments, (DateTimeOffset[]?)(resultWithTimeFrame as OkObjectResult)?.Value);
+            Assert.AreEqual(0, ((DateTimeOffset[]?)(resultWithoutTimeFrame as OkObjectResult)?.Value)?.Length);
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public void MotionDetectionActions_UnknownCamera_ReturnNotFound()
+        {
+            // arrange
+            Mock<IBusinessLogicService> cameraServiceMock = new Mock<IBusinessLogicService>(MockBehavior.Strict);
+            cameraServiceMock.Setup(mock => mock.GetCameraById("unknown")).Throws(new KeyNotFoundException());
+            cameraServiceMock.Setup(mock => mock.SetMotionDetectionIsEnabled("unknown", true)).Throws(new KeyNotFoundException());
+            cameraServiceMock.Setup(mock => mock.GetMotionDetections("unknown", null, null)).Throws(new KeyNotFoundException());
+            CameraController controller = GetController(cameraServiceMock);
+
+            // act & assert
+            Assert.IsInstanceOfType<NotFoundResult>(controller.GetMotionDetectionIsEnabled("unknown"));
+            Assert.IsInstanceOfType<NotFoundResult>(controller.SetMotionDetectionIsEnabled("unknown", true));
+            Assert.IsInstanceOfType<NotFoundResult>(controller.GetMotionDetections("unknown", null, null));
+        }
+
         [TestMethod]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
         public void GetPreview_UnknownCamera_ReturnsNotFound()

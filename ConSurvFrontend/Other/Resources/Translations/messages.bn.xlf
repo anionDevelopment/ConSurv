@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer do everything you can do, without your username and your password. It can not log in, change your account or manage access tokens.</source>
-        <target>অ্যাপ্লিকেশন কনসুরভার-এর মত একজন ক্লায়েন্টকে আপনার সব কাজ করতে দেয়, আপনার নাম এবং পাসওয়ার্ড না লিখে তা ব্যবহার করে। এই অ্যাকাউন্টের মধ্যে লগ-ইন করা সম্ভব নয়, আপনার অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন অথবা টোকেনগুলি পরিচালনা করা সম্ভব নয়।.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>আপনার নাম এবং পাসওয়ার্ড ছাড়া একটি অ্যাক্সেস টোকেন, অ্যাপ্লিকেশন কনসুরভিজার-এর মত একজন ক্লায়েন্টকে আপনার নাম এবং পাসওয়ার্ড দিন। এটি সংবেদনশীল নয় এমন তথ্য পড়তে পারে। এছাড়াও এটি ছবি এবং ভিডিওর মতো সংবেদনশীল তথ্যও পরিবর্তন ও পুনরুদ্ধার করতে পারে, যখন এটি নির্মিত হবে ও পরে পরিবর্তন করা যাবে না। এই অ্যাকাউন্টের মধ্যে লগ-ইন করা সম্ভব নয়, আপনার অ্যাকাউন্টের পাসওয়ার্ড পরিবর্তন অথবা টোকেনগুলি পরিচালনা করা সম্ভব নয়।.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -206,6 +206,24 @@
       <segment state="translated">
         <source>Valid until</source>
         <target>চিহ্নিত সময়ের অবধি বৈধ</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>পরিবর্তন করার জন্য অনুমোদিত</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>সংবেদনশীল তথ্য থেকে প্রাপ্ত করার অনুমতি</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -287,6 +305,44 @@
       <segment state="translated">
         <source>Never</source>
         <target>কখনো নয়</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>পরিবর্তন করার জন্য অনুমোদিত</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>হ্যাঁ</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>না</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>সংবেদনশীল তথ্য থেকে প্রাপ্ত করার অনুমতি</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
