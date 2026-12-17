@@ -11,15 +11,19 @@ leaves the server, regardless of who asks for it and through which channel.
 
 ConSurv SHALL NOT send the following information of a camera to a client under any circumstances: the stream-URL (RTSP-URL,
 including a username and a password it contains), the password of the camera and the ONVIF-password, the ONVIF-address and the
-TLS-certificate of the camera. This applies to every client (the web-ui, the app, an access-token, an administrator, an
-AI-agent which works through the MCP-server) and to every channel (every response of the api, including the ones which
-describe processes, and every response of the MCP-server). A client can only set these values, it can never read them.
+TLS-certificate of the camera. A client can only set these values, it can never read them.
 
 #### Scenario: A client requests a camera
 
 - **WHEN** a client requests one camera or the list of the cameras
 - **THEN** the response contains neither the stream-URL nor the ONVIF-address nor the ONVIF-password nor the TLS-certificate
   of any camera
+
+### Requirement: The secrets of a camera are protected for every client and every channel
+
+The secrets of a camera SHALL NOT leave the server for any client (the web-ui, the app, an access-token, an administrator, an
+AI-agent which works through the MCP-server) and through any channel (every response of the api, including the ones which
+describe processes, and every response of the MCP-server).
 
 #### Scenario: A client requests the running processes
 
