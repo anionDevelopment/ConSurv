@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Adminmenü:</target>
+        <target>Admin-Menü:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Admin Dashboard</target>
+        <target>Admin-Dashboard</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Verwenden Sie die Profilbilder der Benutzer von Gravatar, wenn verfügbar</target>
+        <target>Profilbilder der Benutzer von Gravatar verwenden, falls verfügbar</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>benutzer funktioniert!</target>
+        <target>user works!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -52,7 +52,7 @@
       </notes>
       <segment state="translated">
         <source>users</source>
-        <target>benutzer</target>
+        <target>Benutzer</target>
       </segment>
     </unit>
     <unit id="hint.not-authenticated.message">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Sie müssen für diese Aktion authentifiziert werden.</target>
+        <target>Sie müssen für diese Aktion angemeldet sein.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Sie sind für diese Aktion nicht autorisiert.</target>
+        <target>Sie sind für diese Aktion nicht berechtigt.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Willkommen zurück, bitte anmelden</target>
+        <target>Willkommen zurück, bitte melden Sie sich an</target>
       </segment>
     </unit>
     <unit id="username">
@@ -106,7 +106,7 @@
       </notes>
       <segment state="translated">
         <source>Password</source>
-        <target>Passwort vergessen</target>
+        <target>Passwort</target>
       </segment>
     </unit>
     <unit id="login.button.submit">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Login mit</target>
+        <target>Anmelden mit</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Login mit ausgewähltem Provider</target>
+        <target>Mit ausgewähltem Anbieter anmelden</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Login abschliessen, bitte warten...</target>
+        <target>Anmeldung wird abgeschlossen, bitte warten...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Fehlende OIDC-Rückrufparameter.</target>
+        <target>Fehlende OIDC-Callback-Parameter.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Status der ungültigen OIDC. Bitte versuchen Sie sich erneut einzuloggen.</target>
+        <target>Ungültiger OIDC-Status. Bitte versuchen Sie erneut, sich anzumelden.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Login ist fehlgeschlagen. Bitte versuchen Sie es noch einmal.</target>
+        <target>Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,16 +178,16 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Zugangstoken</target>
+        <target>Zugriffstoken</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
-      <segment state="initial">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Mit einem Zugriffstoken kann ein Client wie die App ConSurvViewer alles tun, was Sie tun können, ohne Ihren Benutzernamen und Ihr Passwort. Es kann sich nicht anmelden, Ihr Konto ändern oder Zugriffstoken verwalten.</target>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Ein Zugriffstoken erlaubt es einem Client wie der App ConSurvViewer, in Ihrem Namen zu handeln, ohne Ihren Benutzernamen und Ihr Passwort zu verwenden. Es kann nicht sensible Daten lesen, zum Beispiel Bilder und Videos. Ob es auch sensible Daten ändern und abrufen darf, wird beim Erzeugen festgelegt und kann danach nicht mehr geändert werden. Es kann sich nicht anmelden, Ihr Konto nicht ändern und keine Zugriffstoken verwalten.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -212,18 +212,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Zulässige Änderung</target>
+        <target>Änderung erlaubt</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Ermöglicht das Abrufen sensibler Daten</target>
+        <target>Abruf sensibler Daten erlaubt</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Generieren von Access Token</target>
+        <target>Zugriffstoken erzeugen</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Kopieren Sie jetzt das neue Access-Token. Es wird nicht wieder gezeigt. Beachten Sie auch seine ID, die Liste unten identifiziert das Token nur durch seine ID.</target>
+        <target>Kopieren Sie das neue Zugriffstoken jetzt. Es wird nicht erneut angezeigt. Notieren Sie auch seine ID, die Liste unten identifiziert das Token nur anhand seiner ID.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Access-Token</target>
+        <target>Zugriffstoken</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Sie haben noch kein Access-Token generiert.</target>
+        <target>Sie haben noch kein Zugriffstoken erzeugt.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -311,9 +311,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Zulässige Änderung</target>
+        <target>Änderung erlaubt</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -321,7 +321,7 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Yes</source>
         <target>Ja</target>
       </segment>
@@ -331,7 +331,7 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No</source>
         <target>Nein</target>
       </segment>
@@ -340,9 +340,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Ermöglicht das Abrufen sensibler Daten</target>
+        <target>Abruf sensibler Daten erlaubt</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>vorschau</target>
+        <target>Vorschau</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>grosse vorschau</target>
+        <target>Grosse Vorschau</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Aufnahmen</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Zeitstempel</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Dateiname</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Dauer</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Aktionen</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Aufnahme ansehen</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Aufnahme herunterladen</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Von dieser Kamera gibt es keine Aufnahmen.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Einträge pro Seite</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Erste Seite</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Vorherige Seite</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Nächste Seite</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Letzte Seite</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Aufwärtsbewegung</target>
+        <target>Nach oben bewegen</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Bewegung nach links</target>
+        <target>Nach links bewegen</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -429,7 +548,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom in</source>
-        <target>Zoom</target>
+        <target>Hineinzoomen</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -439,7 +558,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom out</source>
-        <target>Zoom raus</target>
+        <target>Herauszoomen</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>I</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -484,7 +603,7 @@
       </notes>
       <segment state="translated">
         <source>State</source>
-        <target>Staat</target>
+        <target>Status</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.options">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Strom-URL</target>
+        <target>Stream-URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Beispiel: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Kann ONVIF-Befehle erhalten.</target>
+        <target>Kann ONVIF-Befehle empfangen.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Beispiel: 8000</target>
+        <target>Beispiel: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Keine Aufzeichnung</target>
+        <target>Keine Aufnahme</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Immer wieder</target>
+        <target>Immer aufnehmen</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Aufzeichnung der Bewegungen</target>
+        <target>Bei Bewegung aufnehmen</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Keine Aufzeichnung</target>
+        <target>Keine Aufnahme</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Immer wieder</target>
+        <target>Immer aufnehmen</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Aufzeichnung der Bewegungen</target>
+        <target>Bei Bewegung aufnehmen</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Record-Mode unbekannt</target>
+        <target>Aufnahmemodus unbekannt</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Aufzeichnungszustand nicht verfügbar</target>
+        <target>Aufnahmestatus nicht verfügbar</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>Aufzeichnung</target>
+        <target>Aufnahme läuft</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Idle</target>
+        <target>Inaktiv</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Rekordstand unbekannt</target>
+        <target>Aufnahmestatus unbekannt</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>Benutzer-Menü:</target>
+        <target>Benutzermenü:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -794,25 +924,25 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Anmeldung</target>
+        <target>Abmelden</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>unset</source>
-        <target>entschärft</target>
+        <target>nicht gesetzt</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Nicht eingestellt. Standard:</target>
+        <target>Nicht gesetzt. Standard:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>einstellungen</target>
+        <target>Einstellungen</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -837,7 +967,7 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>System</source>
         <target>System</target>
       </segment>
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>Amerikaner</target>
+        <target>Amerikanisch</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Europa</target>
+        <target>Europäisch</target>
       </segment>
     </unit>
   </file>

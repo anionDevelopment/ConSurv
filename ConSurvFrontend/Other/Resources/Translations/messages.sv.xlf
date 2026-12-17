@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin-meny:</target>
+        <target>Adminmeny:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Admin Dashboard</target>
+        <target>Adminpanel</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Använd användarnas profilbilder från Gravatar när de är tillgängliga</target>
+        <target>Använd användarnas profilbilder från Gravatar när de finns tillgängliga</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>användare fungerar!</target>
+        <target>Användare fungerar!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -52,7 +52,7 @@
       </notes>
       <segment state="translated">
         <source>users</source>
-        <target>användare</target>
+        <target>Användare</target>
       </segment>
     </unit>
     <unit id="hint.not-authenticated.message">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Du måste autentiseras för denna åtgärd.</target>
+        <target>Du måste vara inloggad för den här åtgärden.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Du är inte auktoriserad för denna åtgärd.</target>
+        <target>Du har inte behörighet för den här åtgärden.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Webbplats som inte hittats</target>
+        <target>Sidan hittades inte</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Välkommen tillbaka, vänligen logga in</target>
+        <target>Välkommen tillbaka, logga in</target>
       </segment>
     </unit>
     <unit id="username">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>Login</target>
+        <target>Logga in</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Slutför inloggningen, vänligen vänta...</target>
+        <target>Inloggningen slutförs, vänta...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Missing OIDC callback parametrar.</target>
+        <target>OIDC-callbackparametrar saknas.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Login misslyckades. Försök igen.</target>
+        <target>Inloggningen misslyckades. Försök igen.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Access tokens</target>
+        <target>Åtkomsttokens</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>En åtkomsttoken låter en klient som appen ConSurvViewer agera på din vägnar utan ditt användarnamn och ditt lösenord. Den kan läsa data som inte är känslig. Oavsett om det också kan ändra och hämta känsliga data som bilder och videor väljs när den genereras och inte kan ändras efteråt. Det kan inte logga in, ändra ditt konto eller hantera åtkomsttokens.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>En åtkomsttoken låter en klient som appen ConSurvViewer agera å dina vägnar utan ditt användarnamn och ditt lösenord. Den kan läsa data som inte är känslig, till exempel bilder och videor. Om den också kan ändra och hämta känsliga data väljs när den skapas och kan inte ändras efteråt. Den kan inte logga in, ändra ditt konto eller hantera åtkomsttokens.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -196,7 +196,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Namnnamn</target>
+        <target>Namn</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Giltigt tills</target>
+        <target>Giltig till</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Tillåtet att ändra</target>
+        <target>Får ändra</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Tillåtet att hämta känsliga data</target>
+        <target>Får hämta känsliga data</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Generera åtkomst token</target>
+        <target>Skapa åtkomsttoken</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Kopiera den nya access token nu. Det visas inte igen. Notera dess id också, listan nedan identifierar token endast genom sin id.</target>
+        <target>Kopiera den nya åtkomsttoken nu. Den visas inte igen. Anteckna även dess ID, listan nedan identifierar token endast med dess ID.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Access token</target>
+        <target>Åtkomsttoken</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Du har inte genererat ett åtkomsttoken ännu.</target>
+        <target>Du har inte skapat någon åtkomsttoken ännu.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -277,7 +277,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Namnnamn</target>
+        <target>Namn</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Expires</target>
+        <target>Upphör</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -304,7 +304,7 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>Aldrig aldrig</target>
+        <target>Aldrig</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Tillåtet att ändra</target>
+        <target>Får ändra</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -333,7 +333,7 @@
       </notes>
       <segment state="translated">
         <source>No</source>
-        <target>Ingen</target>
+        <target>Nej</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Tillåtet att hämta känsliga data</target>
+        <target>Får hämta känsliga data</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Ta bort åtkomst token</target>
+        <target>Ta bort åtkomsttoken</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>förhandsgranskning</target>
+        <target>förhandsvisning</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -382,6 +382,125 @@
         <target>stor förhandsvisning</target>
       </segment>
     </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Inspelningar</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Tidpunkt</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Filnamn</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Längd</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Åtgärder</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Visa inspelning</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Ladda ned inspelning</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Det finns inga inspelningar av den här kameran.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Poster per sida</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Första sidan</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Föregående sida</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Nästa sida</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Sista sidan</target>
+      </segment>
+    </unit>
     <unit id="camera.button.move-up">
       <notes>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Flytta upp</target>
+        <target>Flytta uppåt</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Flytta vänster</target>
+        <target>Flytta åt vänster</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Flytta rätt</target>
+        <target>Flytta åt höger</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Flytta ner</target>
+        <target>Flytta nedåt</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -448,7 +567,7 @@
       </notes>
       <segment state="translated">
         <source>Preview</source>
-        <target>Förhandsgranskning</target>
+        <target>Förhandsvisning</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -466,7 +585,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Namnnamn</target>
+        <target>Namn</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.mode">
@@ -475,7 +594,7 @@
       </notes>
       <segment state="translated">
         <source>Mode</source>
-        <target>Mode</target>
+        <target>Läge</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.state">
@@ -484,7 +603,7 @@
       </notes>
       <segment state="translated">
         <source>State</source>
-        <target>Staten</target>
+        <target>Status</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.options">
@@ -541,7 +660,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Namnnamn</target>
+        <target>Namn</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name.placeholder">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Stream-URL</target>
+        <target>Ström-URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Exempel: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Kan få ONVIF-kommandon.</target>
+        <target>Kan ta emot ONVIF-kommandon.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Exempel: 8000</target>
+        <target>Exempel: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ONVIF-Username</target>
+        <target>ONVIF-användarnamn</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ONVIF-Password</target>
+        <target>ONVIF-lösenord</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>Record-mode</target>
+        <target>Inspelningsläge</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Record alltid</target>
+        <target>Spela alltid in</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Rekord på rörelser</target>
+        <target>Spela in vid rörelse</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -667,7 +797,7 @@
       </notes>
       <segment state="translated">
         <source>Cancel</source>
-        <target>Avbokning</target>
+        <target>Avbryt</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.save">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Record alltid</target>
+        <target>Spela alltid in</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Rekord på rörelser</target>
+        <target>Spela in vid rörelse</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Record-mode okänd</target>
+        <target>Inspelningsläge okänt</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Record-state inte tillgänglig</target>
+        <target>Inspelningsstatus inte tillgänglig</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>För närvarande inspelning</target>
+        <target>Spelar in just nu</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Idle</target>
+        <target>Inaktiv</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Record-state okänd</target>
+        <target>Inspelningsstatus okänd</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -776,7 +906,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>Hej</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
@@ -785,7 +915,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>Hej</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Logout</target>
+        <target>Logga ut</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>unset</target>
+        <target>ej angiven</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Inte inställd. Standard:</target>
+        <target>Inte angiven. Standard:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>inställningar</target>
+        <target>Inställningar</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -830,7 +960,7 @@
       </notes>
       <segment state="translated">
         <source>Color scheme</source>
-        <target>Färgsystem</target>
+        <target>Färgschema</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme.system">
@@ -839,7 +969,7 @@
       </notes>
       <segment state="translated">
         <source>System</source>
-        <target>Systemsystem</target>
+        <target>System</target>
       </segment>
     </unit>
     <unit id="user.settings.language">
@@ -848,7 +978,7 @@
       </notes>
       <segment state="translated">
         <source>Language</source>
-        <target>Språkspråk</target>
+        <target>Språk</target>
       </segment>
     </unit>
     <unit id="user.settings.timeformat">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>Time format</target>
+        <target>Tidsformat</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>Amerikansk amerikansk</target>
+        <target>Amerikansk</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Europeiska</target>
+        <target>Europeisk</target>
       </segment>
     </unit>
   </file>

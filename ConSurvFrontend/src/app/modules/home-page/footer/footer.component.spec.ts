@@ -9,6 +9,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { Settings } from '../../../static/Settings';
 import { UserService } from '../../../generated/con-surv-backend';
 
 describe('FooterComponent', () => {
@@ -45,5 +46,11 @@ describe('FooterComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show the name, the version and the commit-id', () => {
+    const expectedText = `${Settings.getAppName()} v${Settings.getAppVersion()} (${Settings.getAppCommitId()})`;
+    expect(component.footer_text).toBe(expectedText);
+    expect(fixture.nativeElement.textContent).toContain(expectedText);
   });
 });

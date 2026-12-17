@@ -1,4 +1,5 @@
 using ConSurvBackend.Core.Constants;
+using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Services;
 using GRYLibrary.Core.APIServer.Services.Logger;
@@ -42,7 +43,6 @@ namespace ConSurvBackend.Core.Controller
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [Route($"{nameof(GetPreview)}/{{{nameof(cameraId)}}}")]
         [ReadOnlyOperation]
-        [RetrievesSensitiveData]
         public IActionResult GetPreview([FromRoute] string cameraId)
         {
             // A preview must only be served for a camera which actually exists; otherwise a caller cannot tell an
@@ -98,7 +98,7 @@ namespace ConSurvBackend.Core.Controller
         [Route(nameof(UpdateCamera))]
         public IActionResult UpdateCamera([FromBody] UpdateCameraDTO updateCameraDTO)
         {
-            this._CameraService.UpdateCamera(updateCameraDTO.ToCamera());
+            this._CameraService.UpdateCamera(updateCameraDTO.ToCamera(this._CameraService.GetCameraById(updateCameraDTO.CameraId)));
             return this.Ok();
         }
 
@@ -241,11 +241,35 @@ namespace ConSurvBackend.Core.Controller
         [ProducesResponseType(StatusCodes.Status200OK)]
         [Route($"{nameof(ListVideos)}")]
         [ReadOnlyOperation]
-        [RetrievesSensitiveData]
         public IActionResult ListVideos()
         {
             IDictionary<string, IList<string>> result = this._CameraService.GetVideos();
             return this.Ok(result);
+        }
+
+        /// <summary>
+        /// Returns the recorded videos of a camera with their duration and the moment at which each of them was started, the newest one first.
+        /// The recording which is currently being written is not contained.
+        /// </summary>
+        /// <param name="cameraId">The unique identifier of the camera.</param>
+        /// <returns>200 OK with the recorded videos; 404 Not Found if the camera does not exist.</returns>
+        [Authenticate]
+        [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
+        [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(VideoFileDTO[]))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(void))]
+        [Route($"{nameof(ListVideosOfCamera)}/{{{nameof(cameraId)}}}")]
+        [ReadOnlyOperation]
+        public IActionResult ListVideosOfCamera([FromRoute] string cameraId)
+        {
+            try
+            {
+                return this.Ok(this._CameraService.GetVideosOfCamera(cameraId).ToArray());
+            }
+            catch (KeyNotFoundException)
+            {
+                return this.NotFound();
+            }
         }
 
         /// <summary>
@@ -260,7 +284,6 @@ namespace ConSurvBackend.Core.Controller
         [ProducesResponseType(StatusCodes.Status200OK)]
         [Route($"{nameof(GetPreviewOfVideo)}{{{nameof(cameraId)}}}/{{{nameof(filename)}}}")]
         [ReadOnlyOperation]
-        [RetrievesSensitiveData]
         public IActionResult GetPreviewOfVideo([FromRoute] string cameraId, [FromRoute] string filename)
         {
             byte[] content = this._CameraService.GetPreviewOfVideo(cameraId, filename);
@@ -272,18 +295,26 @@ namespace ConSurvBackend.Core.Controller
         /// </summary>
         /// <param name="cameraId">The unique identifier of the camera that owns the video.</param>
         /// <param name="filename">The filename of the recorded video to download.</param>
-        /// <returns>200 OK with the video file bytes.</returns>
+        /// <returns>200 OK with the video file bytes (206 Partial Content if only a range is requested); 400 Bad Request if the filename is invalid; 404 Not Found if the camera or the file does not exist.</returns>
         [Authenticate]
         [Authorize(CodeUnitSpecificConstants.RolenameUsers)]
         [HttpGet]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(FileStreamResult), StatusCodes.Status200OK, VideoFile.MimeType)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(void))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(void))]
         [Route($"{nameof(DownloadVideo)}/{{{nameof(cameraId)}}}/{{{nameof(filename)}}}")]
         [ReadOnlyOperation]
-        [RetrievesSensitiveData]
         public IActionResult DownloadVideo([FromRoute] string cameraId, [FromRoute] string filename)
         {
-            byte[] content = this._CameraService.GetVideo(cameraId, filename);
-            throw new System.NotImplementedException();
+            try
+            {
+                // The stream is sent piece by piece and disposed afterwards, so a recording is never in the memory completely.
+                return this.File(this._CameraService.GetVideo(cameraId, filename), VideoFile.MimeType, filename, true);
+            }
+            catch (KeyNotFoundException)
+            {
+                return this.NotFound();
+            }
         }
 
         /// <summary>

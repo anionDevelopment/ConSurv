@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Menú d' administració:</target>
+        <target>Menú d'administració:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Tauler d' administració</target>
+        <target>Tauler d'administració</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Usa les imatges de perfil dels usuaris de Gravatar quan estiguin disponibles</target>
+        <target>Utilitza les imatges de perfil dels usuaris de Gravatar quan estiguin disponibles</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>Arranjament</target>
+        <target>Configuració</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>l' usuari funciona!</target>
+        <target>L'usuari funciona!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Heu d' autenticar- vos per aquesta acció.</target>
+        <target>Heu d'estar autenticat per a aquesta acció.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>No esteu autoritzat per aquesta acció.</target>
+        <target>No teniu autorització per a aquesta acció.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>No s' ha trobat el lloc</target>
+        <target>No s'ha trobat el lloc</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Benvingut de nou, si us plau, inicieu la sessió</target>
+        <target>Us donem la benvinguda de nou, inicieu la sessió</target>
       </segment>
     </unit>
     <unit id="username">
@@ -97,7 +97,7 @@
       </notes>
       <segment state="translated">
         <source>Username</source>
-        <target>Nom d' usuari</target>
+        <target>Nom d'usuari</target>
       </segment>
     </unit>
     <unit id="password">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>Entrada</target>
+        <target>Inicia la sessió</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Connexió amb</target>
+        <target>Inicia la sessió amb</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Entrada amb proveïdor seleccionat</target>
+        <target>Inicia la sessió amb el proveïdor seleccionat</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>S' està composant la sessió, espereu...</target>
+        <target>S'està completant l'inici de sessió, espereu…</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Falta paràmetres de crida OIDC.</target>
+        <target>Falten paràmetres de la crida de retorn d'OIDC.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Estat d' OIDC no vàlid. Si us plau, torneu- ho a provar.</target>
+        <target>Estat d'OIDC no vàlid. Torneu a iniciar la sessió.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>L' accés ha fallat. Torneu-ho a provar.</target>
+        <target>L'inici de sessió ha fallat. Torneu-ho a provar.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Access fitxes</target>
+        <target>Tokens d'accés</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Un testimoni d' accés permet a un client com l'aplicació ConsurvViewer actuar en nom vostre sense el vostre nom d' usuari i la vostra contrasenya. Pot llegir dades que no són sensibles. Si també pot modificar i recuperar dades sensibles com imatges i vídeos quan es genera i no es pot canviar més tard. No pot accedir, canviar el teu compte o gestionar fitxes d'accés.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Un token d'accés permet que un client, com l'aplicació ConSurvViewer, actuï en nom vostre sense el vostre nom d'usuari i contrasenya. Pot llegir dades que no són sensibles, per exemple imatges i vídeos. Si també pot modificar i obtenir dades sensibles es decideix en generar-lo i no es pot canviar després. No pot iniciar la sessió, canviar el vostre compte ni gestionar tokens d'accés.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Vàlid fins</target>
+        <target>Vàlid fins a</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Permet modificar</target>
+        <target>Pot modificar</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Es permet recuperar dades sensibles</target>
+        <target>Pot obtenir dades sensibles</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Genera un testimoni d' accés</target>
+        <target>Genera un token d'accés</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Copia ara el nou testimoni d' accés. No es torna a mostrar. Tingueu en compte el seu identificador també, la llista de sota identifica el testimoni només per la seva identificació.</target>
+        <target>Copieu ara el nou token d'accés. No es tornarà a mostrar. Anoteu també el seu identificador: la llista de sota identifica el token només pel seu identificador.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>Identificador</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Testimoni d' accés</target>
+        <target>Token d'accés</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Encara no heu generat cap testimoni d' accés.</target>
+        <target>Encara no heu generat cap token d'accés.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>Identificador</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Permet modificar</target>
+        <target>Pot modificar</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Es permet recuperar dades sensibles</target>
+        <target>Pot obtenir dades sensibles</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Esborra el testimoni d' accés</target>
+        <target>Elimina el token d'accés</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>vista prèvia</target>
+        <target>previsualització</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>vista prèvia gran</target>
+        <target>previsualització ampliada</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Gravacions</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Data i hora</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Nom del fitxer</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Durada</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Accions</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Mostra la gravació</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Baixa la gravació</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>No hi ha gravacions d'aquesta càmera.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Entrades per pàgina</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Primera pàgina</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Pàgina anterior</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Pàgina següent</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Darrera pàgina</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Mou a l' esquerra</target>
+        <target>Mou a l'esquerra</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -429,7 +548,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom in</source>
-        <target>Amplia</target>
+        <target>Apropa</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -439,7 +558,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom out</source>
-        <target>Redueix</target>
+        <target>Allunya</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
@@ -448,7 +567,7 @@
       </notes>
       <segment state="translated">
         <source>Preview</source>
-        <target>Vista prèvia</target>
+        <target>Previsualització</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>Identificador</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>Elimina càmera</target>
+        <target>Elimina la càmera</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -523,7 +642,7 @@
       </notes>
       <segment state="translated">
         <source>Add camera</source>
-        <target>Afegeix càmera</target>
+        <target>Afegeix una càmera</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Exemple: Entrance- va tornar</target>
+        <target>Exemple: càmera de l'entrada</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>URL del corrent de dades</target>
+        <target>URL del flux</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -568,7 +687,18 @@
       </notes>
       <segment state="translated">
         <source>Example: rtsp://example.com</source>
-        <target>Exemple: rtsp://exemple.com</target>
+        <target>Exemple: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
@@ -577,7 +707,7 @@
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Es poden obtenir les ordres ONVIF.</target>
+        <target>Pot rebre ordres ONVIF.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>URL DE ONVIF</target>
+        <target>URL d'ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Exemple: http://192.168. 1, 100: 800</target>
+        <target>Exemple: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>Nom d' usuari ONVIF</target>
+        <target>Nom d'usuari d'ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -613,7 +743,7 @@
       </notes>
       <segment state="translated">
         <source>Example: admin</source>
-        <target>Exemple: administrador</target>
+        <target>Exemple: admin</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-password">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>AVIF-DeVIF</target>
+        <target>Contrasenya d'ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Enregistra sempre</target>
+        <target>Grava sempre</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Enregistra els moviments</target>
+        <target>Grava en detectar moviment</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -667,7 +797,7 @@
       </notes>
       <segment state="translated">
         <source>Cancel</source>
-        <target>Cancel· la</target>
+        <target>Cancel·la</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.save">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Enregistra sempre</target>
+        <target>Grava sempre</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Enregistra els moviments</target>
+        <target>Grava en detectar moviment</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>El mode de gravació és desconegut</target>
+        <target>Mode de gravació desconegut</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>No està disponible l' estat de registre</target>
+        <target>Estat de gravació no disponible</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>S' està gravant actualment</target>
+        <target>Gravant ara</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Inactiu</target>
+        <target>Inactiva</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Desconegut de registre</target>
+        <target>Estat de gravació desconegut</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>Menú d' usuari:</target>
+        <target>Menú d'usuari:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Surt</target>
+        <target>Tanca la sessió</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>unset</target>
+        <target>sense definir</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>No establert. Omissió:</target>
+        <target>No definit. Valor per defecte:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>arranjament</target>
+        <target>configuració</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -830,7 +960,7 @@
       </notes>
       <segment state="translated">
         <source>Color scheme</source>
-        <target>Esquema de color</target>
+        <target>Esquema de colors</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme.system">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>Format d' hora</target>
+        <target>Format d'hora</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">

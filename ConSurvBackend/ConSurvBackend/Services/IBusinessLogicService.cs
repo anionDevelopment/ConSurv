@@ -9,6 +9,7 @@ using GRYLibrary.Core.APIServer.CommonDBTypes;
 using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net;
 
 namespace ConSurvBackend.Core.Services
@@ -252,6 +253,17 @@ namespace ConSurvBackend.Core.Services
         public IDictionary<string, IList<string>> GetVideos();
 
         /// <summary>
+        /// Returns the recorded videos of a camera, the newest one first. They are read directly from the filesystem.
+        /// </summary>
+        /// <remarks>
+        /// The recording which is currently being written is not contained, because it is not playable until it is finished.
+        /// </remarks>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <returns>The recorded videos with the moment at which each of them was started and their duration.</returns>
+        /// <exception cref="KeyNotFoundException">Thrown when the camera does not exist.</exception>
+        public IList<VideoFileDTO> GetVideosOfCamera(string cameraId);
+
+        /// <summary>
         /// Deletes a specific recorded video for a camera.
         /// </summary>
         /// <param name="cameraId">The id of the camera that owns the video.</param>
@@ -268,12 +280,13 @@ namespace ConSurvBackend.Core.Services
         byte[] GetPreviewOfVideo(string cameraId, string filename);
 
         /// <summary>
-        /// Returns the raw bytes of the specified recorded video file.
+        /// Opens the specified recorded video file. The caller has to dispose the returned stream.
         /// </summary>
         /// <param name="cameraId">The id of the camera that owns the video.</param>
         /// <param name="filename">The filename of the video to retrieve.</param>
-        /// <returns>A byte array containing the video file content.</returns>
-        /// <exception cref="GRYLibrary.Core.Exceptions.BadRequestException">Thrown when the specified file does not exist.</exception>
-        byte[] GetVideo(string cameraId, string filename);
+        /// <returns>A seekable stream with the content of the video file.</returns>
+        /// <exception cref="KeyNotFoundException">Thrown when the camera or the specified file does not exist.</exception>
+        /// <exception cref="GRYLibrary.Core.Exceptions.BadRequestException">Thrown when the filename is not a plain filename.</exception>
+        Stream GetVideo(string cameraId, string filename);
     }
 }

@@ -115,7 +115,8 @@ directly. The MCP-endpoint SHALL NOT decide about permissions itself.
 
 #### Scenario: A tool which returns sensitive data is called with an access-token which is not allowed to retrieve it
 
-- **WHEN** a client with an access-token without the permission `IsAllowedToRetrieveSensitiveData` calls the tool `Camera_ListVideos`
+- **WHEN** a client with an access-token without the permission `IsAllowedToRetrieveSensitiveData` calls a tool
+  whose api-endpoint is marked with `RetrievesSensitiveData`
 - **THEN** the tool-result is an error which names the status `403`, and the api-endpoint is not executed
 
 #### Scenario: A tool is called whose api-endpoint requires a role the user does not have

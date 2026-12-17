@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Þú verður að vera auðkennd(ur) fyrir þessa aðgerð.</target>
+        <target>Þú verður að vera innskráð(ur) til að framkvæma þessa aðgerð.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Velkomin(n) aftur, vinsamlegast skráðu þig inn</target>
+        <target>Velkomin(n) aftur, skráðu þig inn</target>
       </segment>
     </unit>
     <unit id="username">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>Innskráning</target>
+        <target>Skrá inn</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -185,9 +185,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
-      <segment state="initial">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Aðgangslykill leyfir biðlara eins og forritinu ConSurvViewer að gera allt sem þú getur gert, án notandanafns þíns og lykilorðs. Hann getur ekki skráð sig inn, breytt aðganginum þínum eða stjórnað aðgangslyklum.</target>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Aðgangslykill leyfir biðlara, til dæmis forritinu ConSurvViewer, að starfa fyrir þína hönd án notandanafns og lykilorðs. Hann getur lesið gögn sem eru ekki viðkvæm, til dæmis myndir og myndbönd. Hvort hann getur einnig breytt viðkvæmum gögnum og sótt þau er ákveðið þegar hann er búinn til og er ekki hægt að breyta því síðar. Hann getur ekki skráð sig inn, breytt aðganginum þínum eða stjórnað aðgangslyklum.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -196,7 +196,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Nafn</target>
+        <target>Heiti</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
@@ -212,18 +212,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>Má breyta</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>Má sækja viðkvæm gögn</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Afritaðu nýja aðgangslykilinn núna. Hann er ekki sýndur aftur. Skráðu einnig auðkenni hans, listinn hér fyrir neðan auðkennir lykilinn aðeins með auðkenninu.</target>
+        <target>Afritaðu nýja aðgangslykilinn núna. Hann birtist ekki aftur. Skráðu einnig auðkenni hans, því listinn hér fyrir neðan auðkennir lykilinn aðeins með auðkenninu.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>Auðkenni</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -277,7 +277,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Nafn</target>
+        <target>Heiti</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>Auðkenni</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -311,9 +311,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>Má breyta</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -321,9 +321,9 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Yes</source>
-        <target>Yes</target>
+        <target>Já</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -331,18 +331,18 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No</source>
-        <target>No</target>
+        <target>Nei</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>Má sækja viðkvæm gögn</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -380,6 +380,125 @@
       <segment state="translated">
         <source>large preview</source>
         <target>stór forskoðun</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Upptökur</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Tímastimpill</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Skráarheiti</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Lengd</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Aðgerðir</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Skoða upptöku</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Sækja upptöku</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Engar upptökur eru til af þessari myndavél.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Færslur á síðu</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Fyrsta síða</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Fyrri síða</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Næsta síða</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Síðasta síða</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>Auðkenni</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -466,7 +585,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Nafn</target>
+        <target>Heiti</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.mode">
@@ -541,7 +660,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Nafn</target>
+        <target>Heiti</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name.placeholder">
@@ -569,6 +688,17 @@
       <segment state="translated">
         <source>Example: rtsp://example.com</source>
         <target>Dæmi: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
@@ -794,25 +924,25 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Útskráning</target>
+        <target>Skrá út</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>unset</source>
-        <target>unset</target>
+        <target>óstillt</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Not set. Default:</target>
+        <target>Ekki stillt. Sjálfgefið:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -837,9 +967,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>System</source>
-        <target>System</target>
+        <target>Kerfið</target>
       </segment>
     </unit>
     <unit id="user.settings.language">

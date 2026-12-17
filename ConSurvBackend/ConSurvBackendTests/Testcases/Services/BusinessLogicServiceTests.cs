@@ -5,6 +5,9 @@ using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Constants;
 using System.Collections.Generic;
 using System;
+using System.IO;
+using System.Linq;
+using System.Threading;
 using GRYLibrary.Core.Misc;
 using GRYLibrary.Core.Exceptions;
 using GRYLibrary.Core.APIServer.Services.Interfaces;
@@ -21,6 +24,7 @@ using GRYLibrary.Core.APIServer.Services.Logger;
 using GRYLibrary.Core.APIServer;
 using GRYLibrary.Core.ExecutePrograms;
 using ConSurvBackend.Core.Model.Base;
+using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Model.Internals;
 
 namespace ConSurvBackend.Tests.Testcases.Services
@@ -49,7 +53,7 @@ namespace ConSurvBackend.Tests.Testcases.Services
             ITimeService timeService = new TimeService();
             IPersistence persistence = ConSurvBackend.Tests.TestUtilities.Utilities.GetTransientPersistence().Item1;
             persistence.Reset();
-            ServicesForTests.CreateServices(persistence, timeService, true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _, out IRuntimeData runtimeData);
+            ServicesForTests.CreateServices(persistence, timeService, true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _, out IRuntimeData runtimeData, out string _);
             initializationService.Initialize(new CommandlineParameter());
             string cameraId = businessLogicService.CreateCamera("camera", "rtsp://camera.example.com/stream1");
             Camera camera = businessLogicService.GetCameraById(cameraId);
@@ -72,6 +76,123 @@ namespace ConSurvBackend.Tests.Testcases.Services
             (available, exception) = businessLogicService.IsAvailable(camera);
             Assert.IsFalse(available);
             Assert.IsInstanceOfType<DependencyNotAvailableException>(exception);
+        }
+
+        /// <summary>Provides a camera with an empty recordings-folder and removes that folder when the test is finished.</summary>
+        private static void RunWithCameraWhichHasARecordingsFolder(Action<IBusinessLogicService, string, string> test)
+        {
+            IPersistence persistence = ConSurvBackend.Tests.TestUtilities.Utilities.GetTransientPersistence().Item1;
+            persistence.Reset();
+            ServicesForTests.CreateServices(persistence, new TimeService(), true, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> _, out IRuntimeData _, out string dataFolder);
+            initializationService.Initialize(new CommandlineParameter());
+            string cameraId = businessLogicService.CreateCamera("camera", $"rtsp://camera.example.com/{Guid.NewGuid():N}");
+            string cameraFolder = Path.Combine(dataFolder, "CameraData", cameraId);
+            string recordingsFolder = Path.Combine(cameraFolder, "Recordings");
+            Directory.CreateDirectory(recordingsFolder);
+            try
+            {
+                test(businessLogicService, cameraId, recordingsFolder);
+            }
+            finally
+            {
+                Directory.Delete(cameraFolder, true);
+            }
+        }
+
+        /// <summary>Writes a file after a short delay, so that every file has another creation-time.</summary>
+        private static void WriteRecording(string recordingsFolder, string filename, byte[] content)
+        {
+            Thread.Sleep(TimeSpan.FromMilliseconds(50));
+            File.WriteAllBytes(Path.Combine(recordingsFolder, filename), content);
+        }
+
+        [TestMethod(DisplayName = nameof(VideosOfCameraAreReadFromTheFilesystemNewestFirstTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public void VideosOfCameraAreReadFromTheFilesystemNewestFirstTest()
+        {
+            RunWithCameraWhichHasARecordingsFolder((businessLogicService, cameraId, recordingsFolder) =>
+            {
+                // arrange
+                // The names are in another order than the creation, because the order must not depend on the names.
+                DateTimeOffset begin = DateTimeOffset.UtcNow;
+                WriteRecording(recordingsFolder, "b.mp4", VideoTestFile.Complete);
+                WriteRecording(recordingsFolder, "c.mp4", VideoTestFile.Complete);
+                WriteRecording(recordingsFolder, "a.mp4", VideoTestFile.Complete);
+                WriteRecording(recordingsFolder, "other.txt", VideoTestFile.Complete);
+
+                // act
+                IList<VideoFileDTO> videos = businessLogicService.GetVideosOfCamera(cameraId);
+
+                // assert
+                CollectionAssert.AreEqual(new string[] { "a.mp4", "c.mp4", "b.mp4" }, videos.Select(video => video.Filename).ToArray());
+                foreach (VideoFileDTO video in videos)
+                {
+                    Assert.AreEqual(600.5, video.DurationInSeconds);
+                    Assert.AreEqual(TimeSpan.Zero, video.Timestamp.Offset);
+                    Assert.IsTrue((video.Timestamp - begin).Duration() < TimeSpan.FromMinutes(1), $"Unexpected timestamp: {video.Timestamp}");
+                }
+            });
+        }
+
+        /// <remarks>
+        /// FFmpeg makes a recording playable only when it finishes it, so the recording which is currently written must not be offered.
+        /// </remarks>
+        [TestMethod(DisplayName = nameof(VideosOfCameraDoNotContainTheRecordingWhichIsBeingWrittenTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public void VideosOfCameraDoNotContainTheRecordingWhichIsBeingWrittenTest()
+        {
+            RunWithCameraWhichHasARecordingsFolder((businessLogicService, cameraId, recordingsFolder) =>
+            {
+                // arrange
+                WriteRecording(recordingsFolder, "finished.mp4", VideoTestFile.Complete);
+                WriteRecording(recordingsFolder, "current.mp4", VideoTestFile.Incomplete);
+
+                // act
+                IList<VideoFileDTO> videos = businessLogicService.GetVideosOfCamera(cameraId);
+
+                // assert
+                CollectionAssert.AreEqual(new string[] { "finished.mp4" }, videos.Select(video => video.Filename).ToArray());
+            });
+        }
+
+        [TestMethod(DisplayName = nameof(VideosOfCameraWithoutRecordingsFolderAreEmptyTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public void VideosOfCameraWithoutRecordingsFolderAreEmptyTest()
+        {
+            RunWithCameraWhichHasARecordingsFolder((businessLogicService, cameraId, recordingsFolder) =>
+            {
+                Directory.Delete(recordingsFolder);
+                Assert.AreEqual(0, businessLogicService.GetVideosOfCamera(cameraId).Count);
+                Assert.ThrowsExactly<KeyNotFoundException>(() => businessLogicService.GetVideosOfCamera("DoesNotExist"));
+            });
+        }
+
+        [TestMethod(DisplayName = nameof(GetVideoReturnsOnlyRecordingsOfTheCameraTest))]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.IntegrationTest))]
+        public void GetVideoReturnsOnlyRecordingsOfTheCameraTest()
+        {
+            RunWithCameraWhichHasARecordingsFolder((businessLogicService, cameraId, recordingsFolder) =>
+            {
+                // arrange
+                WriteRecording(recordingsFolder, "video.mp4", VideoTestFile.Complete);
+                File.WriteAllText(Path.Combine(recordingsFolder, "..", "secret.mp4"), "secret");
+
+                // act
+                using MemoryStream content = new MemoryStream();
+                using (Stream video = businessLogicService.GetVideo(cameraId, "video.mp4"))
+                {
+                    video.CopyTo(content);
+                }
+
+                // assert
+                CollectionAssert.AreEqual(VideoTestFile.Complete, content.ToArray());
+                Assert.ThrowsExactly<KeyNotFoundException>(() => businessLogicService.GetVideo(cameraId, "DoesNotExist.mp4"));
+                Assert.ThrowsExactly<KeyNotFoundException>(() => businessLogicService.GetVideo("DoesNotExist", "video.mp4"));
+                foreach (string invalidFilename in new string[] { "../secret.mp4", @"..\secret.mp4", "..", "" })
+                {
+                    Assert.ThrowsExactly<BadRequestException>(() => businessLogicService.GetVideo(cameraId, invalidFilename), $"\"{invalidFilename}\" must not be accepted.");
+                }
+            });
         }
 
         [TestMethod(DisplayName = nameof(DatabaseInitializationTest))]

@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>管理者メニュー:</target>
+        <target>管理メニュー:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>管理者ダッシュボード</target>
+        <target>管理ダッシュボード</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Gravatarから利用可能なユーザーのプロファイル写真を使用する</target>
+        <target>利用可能な場合、ユーザーのプロフィール画像にGravatarを使用する</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>コンテンツ</target>
+        <target>設定</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>ユーザー作品!</target>
+        <target>ユーザー機能は動作しています!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>この行動のために認証する必要があります.</target>
+        <target>この操作には認証が必要です。</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>あなたはこの行動のために許可されていません.</target>
+        <target>この操作を行う権限がありません。</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>歓迎の背部、ログインして下さい</target>
+        <target>おかえりなさい。ログインしてください</target>
       </segment>
     </unit>
     <unit id="username">
@@ -97,7 +97,7 @@
       </notes>
       <segment state="translated">
         <source>Username</source>
-        <target>ユーザ名</target>
+        <target>ユーザー名</target>
       </segment>
     </unit>
     <unit id="password">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>ログイン</target>
+        <target>ログイン方法:</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>選択したプロバイダでログイン</target>
+        <target>選択したプロバイダーでログイン</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>ログイン完了後、お待ちください.</target>
+        <target>ログインを完了しています。お待ちください...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>OIDC コールバック パラメータの欠如.</target>
+        <target>OIDCコールバックのパラメーターがありません。</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>無効な OIDC 状態。 再度ログインしてください.</target>
+        <target>OIDCの状態が無効です。もう一度ログインしてください。</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>ログイン失敗しました。 お問い合わせ.</target>
+        <target>ログインに失敗しました。もう一度お試しください。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>アクセストークンは、アプリConSurvViewerのようなクライアントが、ユーザー名とパスワードなしで代わって動作するようにします。 機密でないデータを読むことができます。 生成されたときに、画像や動画などの機密データを変更・取得できるか、その後の変更はできません。 ログアウト、アカウントの変更、アクセストークンの管理はできません.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>アクセストークンを使うと、ConSurvViewerアプリなどのクライアントが、ユーザー名とパスワードなしであなたの代わりに操作できます。画像や動画など、機密性のないデータを読み取れます。変更や機密データの取得も許可するかどうかは生成時に選択し、後から変更することはできません。ログイン、アカウントの変更、アクセストークンの管理はできません。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -196,7 +196,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>お名前 (必須)</target>
+        <target>名前</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>有効まで</target>
+        <target>有効期限</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>機密データを取得できるように</target>
+        <target>機密データの取得を許可</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>アクセストークンの生成</target>
+        <target>アクセストークンを生成</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>新規アクセストークンをコピーします。 再び表示されません。 id と同様に、以下のリストは ID によってのみトークンを識別します.</target>
+        <target>新しいアクセストークンを今すぐコピーしてください。再表示されません。IDも控えてください。下の一覧ではトークンをIDでのみ識別します。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>ログイン</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>アクセストークンはまだ生成されていません.</target>
+        <target>アクセストークンはまだ生成されていません。</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -277,7 +277,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>お名前 (必須)</target>
+        <target>名前</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>ログイン</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>プロモーション</target>
+        <target>有効期限</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -304,7 +304,7 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>決して</target>
+        <target>無期限</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
@@ -323,7 +323,7 @@
       </notes>
       <segment state="translated">
         <source>Yes</source>
-        <target>お問い合わせ</target>
+        <target>はい</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -333,7 +333,7 @@
       </notes>
       <segment state="translated">
         <source>No</source>
-        <target>なし</target>
+        <target>いいえ</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>機密データを取得できるように</target>
+        <target>機密データの取得を許可</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>アクセストークンの削除</target>
+        <target>アクセストークンを削除</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>大型プレビュー</target>
+        <target>大きなプレビュー</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>録画</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>タイムスタンプ</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>ファイル名</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>長さ</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>操作</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>録画を表示</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>録画をダウンロード</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>このカメラの録画はありません。</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>1ページあたりの件数</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>最初のページ</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>前のページ</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>次のページ</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>最後のページ</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>移動する</target>
+        <target>上へ移動</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>左に移動</target>
+        <target>左へ移動</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>右に移動</target>
+        <target>右へ移動</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>移動する</target>
+        <target>下へ移動</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>ログイン</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -466,7 +585,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>お名前 (必須)</target>
+        <target>名前</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.mode">
@@ -484,7 +603,7 @@
       </notes>
       <segment state="translated">
         <source>State</source>
-        <target>ステータス</target>
+        <target>状態</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.options">
@@ -503,7 +622,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>編集カメラ</target>
+        <target>カメラを編集</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>カメラの削除</target>
+        <target>カメラを削除</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -532,7 +651,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>編集カメラ</target>
+        <target>カメラを編集</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
@@ -541,7 +660,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>お名前 (必須)</target>
+        <target>名前</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name.placeholder">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>例:エントランスカメラ</target>
+        <target>例: 玄関カメラ</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -568,7 +687,18 @@
       </notes>
       <segment state="translated">
         <source>Example: rtsp://example.com</source>
-        <target>例:rtsp://example.com</target>
+        <target>例: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
@@ -577,7 +707,7 @@
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>ONVIF-commandsを受け取ることができます.</target>
+        <target>ONVIFコマンドを受信できる</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIFポート</target>
+        <target>ONVIF URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>例:8000</target>
+        <target>例: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -613,7 +743,7 @@
       </notes>
       <segment state="translated">
         <source>Example: admin</source>
-        <target>例:管理者</target>
+        <target>例: admin</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-password">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>記録モード</target>
+        <target>録画モード</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>録音なし</target>
+        <target>録画しない</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>常に記録</target>
+        <target>常時録画</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>動きの記録</target>
+        <target>動きを検知したときに録画</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -676,7 +806,7 @@
       </notes>
       <segment state="translated">
         <source>Save</source>
-        <target>保存する</target>
+        <target>保存</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.no-recording">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>録音なし</target>
+        <target>録画しない</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>常に記録</target>
+        <target>常時録画</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>動きの記録</target>
+        <target>動きを検知したときに録画</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>記録モード 未知の</target>
+        <target>録画モード不明</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>記録状態 利用不可</target>
+        <target>録画状態は利用できません</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>現在レコーディング中です</target>
+        <target>録画中</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>アイドル</target>
+        <target>待機中</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>ご利用いただけません</target>
+        <target>利用できません</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>記録状態不明</target>
+        <target>録画状態不明</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -776,7 +906,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>お問い合わせ</target>
+        <target>こんにちは</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
@@ -785,7 +915,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>お問い合わせ</target>
+        <target>こんにちは</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>ログイン</target>
+        <target>ログアウト</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>パスワード</target>
+        <target>未設定</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>設定しない デフォルト:</target>
+        <target>未設定。デフォルト:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>アクセス</target>
+        <target>設定</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -848,7 +978,7 @@
       </notes>
       <segment state="translated">
         <source>Language</source>
-        <target>用語集</target>
+        <target>言語</target>
       </segment>
     </unit>
     <unit id="user.settings.timeformat">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>時間フォーマット</target>
+        <target>時刻形式</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>アメリカ</target>
+        <target>アメリカ式</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>ヨーロッパ</target>
+        <target>ヨーロッパ式</target>
       </segment>
     </unit>
   </file>

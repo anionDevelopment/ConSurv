@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin-menu:</target>
+        <target>Menyja e administratorit:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Shënim</target>
+        <target>Paneli i administratorit</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Përdor figurat e profilit të përdoruesve nga Gravatar kur është në dispozicion</target>
+        <target>Përdor fotot e profilit të përdoruesve nga Gravatar kur janë të disponueshme</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>Rregullimet</target>
+        <target>Cilësimet</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>përdoruesi punon!</target>
+        <target>përdoruesi funksionon!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Duhet të identifikoheni për këtë veprim.</target>
+        <target>Duhet të jeni të identifikuar për këtë veprim.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Ti nuk je i autorizuar për këtë veprim.</target>
+        <target>Nuk jeni i autorizuar për këtë veprim.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Nuk</target>
+        <target>Faqja nuk u gjet</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Mirë se u ktheve, të lutem</target>
+        <target>Mirë se u ktheve, ju lutemi identifikohuni</target>
       </segment>
     </unit>
     <unit id="username">
@@ -97,7 +97,7 @@
       </notes>
       <segment state="translated">
         <source>Username</source>
-        <target>Përdoruesi</target>
+        <target>Emri i përdoruesit</target>
       </segment>
     </unit>
     <unit id="password">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>Futu</target>
+        <target>Hyr</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Futu</target>
+        <target>Hyr me</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Hyrje me furnizuesin e zgjedhur</target>
+        <target>Hyr me ofruesin e zgjedhur</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Duke u futur, ju lutem prisni...</target>
+        <target>Po përfundon identifikimi, ju lutemi prisni...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Mungon OIDC parametrat.</target>
+        <target>Mungojnë parametrat e kthimit OIDC.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Shteti OIDC i pavlefshëm. Provo të futesh përsëri.</target>
+        <target>Gjendje OIDC e pavlefshme. Ju lutemi provoni të hyni përsëri.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Hyrja dështoi. Ju lutem provoni përsëri.</target>
+        <target>Identifikimi dështoi. Ju lutemi provoni përsëri.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Shenjat e hyrjes</target>
+        <target>Tokenë qasjeje</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Një shenjë hyrjeje lejon një klient si aplikacioni ConSurvViewer të veprojë në emrin tuaj pa emrin dhe fjalëkalimin tuaj. Mund të lexojë të dhëna që nuk janë të ndjeshme. Nëse ai mund të ndryshojë dhe të marrë të dhëna të ndjeshme si figurat dhe videot zgjidhet kur gjenerohet dhe nuk mund të ndryshohet më pas. Nuk mund të futet, të ndryshojë llogarinë tuaj ose të menaxhojë shenjat e hyrjes.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Një token qasjeje i lejon një klienti, si aplikacioni ConSurvViewer, të veprojë në emrin tuaj pa emrin tuaj të përdoruesit dhe fjalëkalimin. Ai mund të lexojë të dhëna jo të ndjeshme, për shembull foto dhe video. Nëse mund të ndryshojë dhe të marrë edhe të dhëna të ndjeshme, zgjidhet gjatë gjenerimit dhe nuk mund të ndryshohet më pas. Ai nuk mund të identifikohet, të ndryshojë llogarinë tuaj ose të menaxhojë tokenë qasjeje.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Deri më</target>
+        <target>I vlefshëm deri më</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Lejohet të ndryshohet</target>
+        <target>Lejohet të ndryshojë</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>I lejuar të marrë të dhëna të ndjeshme</target>
+        <target>Lejohet të marrë të dhëna të ndjeshme</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Krijo</target>
+        <target>Gjenero token qasjeje</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Kopjoni shenjën e re të hyrjes tani. Nuk tregohet më. Vini re edhe ID-në e tij, lista e mëposhtme identifikon shenjën vetëm me ID-në e saj.</target>
+        <target>Kopjojeni tokenin e ri të qasjes tani. Nuk shfaqet më. Shënoni edhe ID-në e tij, sepse lista më poshtë e identifikon tokenin vetëm me ID.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Sinj</target>
+        <target>Token qasjeje</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Nuk keni krijuar akoma një shenjë hyrjeje.</target>
+        <target>Nuk keni gjeneruar ende asnjë token qasjeje.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Skadimi</target>
+        <target>Skadon</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -304,7 +304,7 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>Asnjëherë</target>
+        <target>Kurrë</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Lejohet të ndryshohet</target>
+        <target>Lejohet të ndryshojë</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>I lejuar të marrë të dhëna të ndjeshme</target>
+        <target>Lejohet të marrë të dhëna të ndjeshme</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -351,7 +351,7 @@
       </notes>
       <segment state="translated">
         <source>Options</source>
-        <target>Mundësitë</target>
+        <target>Opsionet</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.delete">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Elemino</target>
+        <target>Fshi tokenin e qasjes</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>pamja e parë</target>
+        <target>pamje paraprake</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>shikoje</target>
+        <target>pamje paraprake e madhe</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Regjistrimet</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Vula kohore</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Emri i skedarit</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Kohëzgjatja</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Veprimet</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Shiko regjistrimin</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Shkarko regjistrimin</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Nuk ka regjistrime të kësaj kamere.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Hyrje për faqe</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Faqja e parë</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Faqja e mëparshme</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Faqja tjetër</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Faqja e fundit</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Lëviz sipër</target>
+        <target>Lëviz lart</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -448,7 +567,7 @@
       </notes>
       <segment state="translated">
         <source>Preview</source>
-        <target>Pamja e parë</target>
+        <target>Pamja paraprake</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -493,7 +612,7 @@
       </notes>
       <segment state="translated">
         <source>Options</source>
-        <target>Mundësitë</target>
+        <target>Opsionet</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.edit">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>Hiq</target>
+        <target>Hiq kamerën</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -523,7 +642,7 @@
       </notes>
       <segment state="translated">
         <source>Add camera</source>
-        <target>Shto</target>
+        <target>Shto kamerë</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Shembull: Entance-kamera</target>
+        <target>Shembull: Kamera e hyrjes</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Rrjedha-URL</target>
+        <target>URL e transmetimit</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -568,7 +687,18 @@
       </notes>
       <segment state="translated">
         <source>Example: rtsp://example.com</source>
-        <target>Shembull: rtsp://exaple.com</target>
+        <target>Shembull: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
@@ -577,7 +707,7 @@
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Mund të marr komanda.</target>
+        <target>Mund të marrë komanda ONVIF.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF-URL</target>
+        <target>URL ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Shembull: http://192.168.1.100: 8000</target>
+        <target>Shembull: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>Përdoruesi:</target>
+        <target>Emri i përdoruesit ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>Fjalëkalimi:</target>
+        <target>Fjalëkalimi ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>File</target>
+        <target>Modaliteti i regjistrimit</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Regjistro mbi lëvizjet</target>
+        <target>Regjistro kur ka lëvizje</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -667,7 +797,7 @@
       </notes>
       <segment state="translated">
         <source>Cancel</source>
-        <target>Anullo</target>
+        <target>Anulo</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.save">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Regjistro mbi lëvizjet</target>
+        <target>Regjistro kur ka lëvizje</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>File</target>
+        <target>Modaliteti i regjistrimit i panjohur</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Jo në dispozicion</target>
+        <target>Gjendja e regjistrimit nuk është e disponueshme</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>Aktualisht</target>
+        <target>Po regjistron aktualisht</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Idle</target>
+        <target>Në pritje</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>Jo në dispozicion</target>
+        <target>Nuk është i disponueshëm</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Regjistrim i panjohur</target>
+        <target>Gjendja e regjistrimit e panjohur</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>Përdoruesi:</target>
+        <target>Menyja e përdoruesit:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Logout</target>
+        <target>Dil</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>anullo</target>
+        <target>e pacaktuar</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Nuk është vendosur. E paracaktuar:</target>
+        <target>Nuk është caktuar. Parazgjedhja:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>rregullimet</target>
+        <target>cilësimet</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>Formati i orës</target>
+        <target>Formati i kohës</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Europa</target>
+        <target>Evropian</target>
       </segment>
     </unit>
   </file>

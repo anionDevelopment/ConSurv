@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Администраторски мени:</target>
+        <target>Админ мени:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Администраторска контролна табла</target>
+        <target>Админ контролна табла</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Морате бити аутентификовани за ову радњу.</target>
+        <target>Морате бити пријављени за ову радњу.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Нисте овлашћени за ову радњу.</target>
+        <target>Немате овлашћење за ову радњу.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Добро дошли назад, пријавите се</target>
+        <target>Добродошли назад, молимо пријавите се</target>
       </segment>
     </unit>
     <unit id="username">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Пријава путем</target>
+        <target>Пријава преко</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Пријава путем изабраног провајдера</target>
+        <target>Пријава преко изабраног провајдера</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Довршавање пријаве, сачекајте...</target>
+        <target>Пријава се завршава, молимо сачекајте...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Неважеће OIDC стање. Покушајте поново да се пријавите.</target>
+        <target>Неважеће OIDC стање. Покушајте да се пријавите поново.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -185,9 +185,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
-      <segment state="initial">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Приступни токен омогућава клијенту као што је апликација ConSurvViewer да ради све што и ви можете, без вашег корисничког имена и лозинке. Не може да се пријави, мења ваш налог нити управља приступним токенима.</target>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Приступни токен омогућава клијенту, као што је апликација ConSurvViewer, да делује у ваше име без вашег корисничког имена и лозинке. Може да чита податке који нису осетљиви, на пример слике и видео снимке. Да ли може и да мења и преузима осетљиве податке бира се приликом генерисања и не може се касније променити. Не може да се пријави, да промени ваш налог нити да управља приступним токенима.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -212,18 +212,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>Дозвољено мењање</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>Дозвољено преузимање осетљивих података</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Копирајте нови приступни токен сада. Неће бити поново приказан. Забележите и његов ID, листа испод идентификује токен само по ID-у.</target>
+        <target>Копирајте нови приступни токен сада. Неће се поново приказати. Запишите и његов ID, јер листа испод идентификује токен само по ID-у.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -304,16 +304,16 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>Никад</target>
+        <target>Никада</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>Дозвољено мењање</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -321,9 +321,9 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Yes</source>
-        <target>Yes</target>
+        <target>Да</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -331,18 +331,18 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No</source>
-        <target>No</target>
+        <target>Не</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>Дозвољено преузимање осетљивих података</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Избриши приступни токен</target>
+        <target>Обриши приступни токен</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -382,6 +382,125 @@
         <target>велики преглед</target>
       </segment>
     </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Снимци</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Време</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Назив датотеке</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Трајање</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Радње</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Прикажи снимак</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Преузми снимак</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Нема снимака ове камере.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Ставки по страници</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Прва страница</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Претходна страница</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Следећа страница</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Последња страница</target>
+      </segment>
+    </unit>
     <unit id="camera.button.move-up">
       <notes>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Помери горе</target>
+        <target>Помери нагоре</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Помери лево</target>
+        <target>Помери улево</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Помери десно</target>
+        <target>Помери удесно</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Помери доле</target>
+        <target>Помери надоле</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -503,7 +622,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Измени камеру</target>
+        <target>Уреди камеру</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -532,7 +651,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Измени камеру</target>
+        <target>Уреди камеру</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Пример: Камера-улаз</target>
+        <target>Пример: Камера на улазу</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Stream-URL</target>
+        <target>URL преноса</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Пример: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Може да прима ONVIF-команде.</target>
+        <target>Може да прима ONVIF команде.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF-URL</target>
+        <target>ONVIF URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ONVIF-корисничко име</target>
+        <target>ONVIF корисничко име</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ONVIF-лозинка</target>
+        <target>ONVIF лозинка</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Увек снимај</target>
+        <target>Снимај увек</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Снимај при кретању</target>
+        <target>Снимај при покрету</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Увек снимај</target>
+        <target>Снимај увек</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Снимај при кретању</target>
+        <target>Снимај при покрету</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Непознат режим снимања</target>
+        <target>Режим снимања је непознат</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Стање снимања није доступно</target>
+        <target>Режим снимања није доступан</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Неактивно</target>
+        <target>Мирује</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Непознато стање снимања</target>
+        <target>Стање снимања је непознато</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -801,18 +931,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>unset</source>
-        <target>unset</target>
+        <target>није подешено</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Not set. Default:</target>
+        <target>Није подешено. Подразумевано:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -837,9 +967,9 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>System</source>
-        <target>System</target>
+        <target>Систем</target>
       </segment>
     </unit>
     <unit id="user.settings.language">

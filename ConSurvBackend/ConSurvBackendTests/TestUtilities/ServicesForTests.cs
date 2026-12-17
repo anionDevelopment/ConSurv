@@ -22,11 +22,12 @@ namespace ConSurvBackend.Tests.TestUtilities
     {
         internal static void CreateServices(IPersistence persistence, ITimeService timeService, bool registrationIsEnabled, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> authenticationService)
         {
-            CreateServices(persistence, timeService, registrationIsEnabled, out businessLogicService, out initializationService, out authenticationService, out IRuntimeData _);
+            CreateServices(persistence, timeService, registrationIsEnabled, out businessLogicService, out initializationService, out authenticationService, out IRuntimeData _, out string _);
         }
 
         /// <param name="runtimeData">The runtime-data which the business-logic uses, so that a test can set the state which the camera-management-service would determine.</param>
-        internal static void CreateServices(IPersistence persistence, ITimeService timeService, bool registrationIsEnabled, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> authenticationService, out IRuntimeData runtimeData)
+        /// <param name="dataFolder">The data-folder which the business-logic uses, so that a test can provide files which the application would have written.</param>
+        internal static void CreateServices(IPersistence persistence, ITimeService timeService, bool registrationIsEnabled, out IBusinessLogicService businessLogicService, out IInitializationService<CommandlineParameter> initializationService, out IAuthenticationService<User> authenticationService, out IRuntimeData runtimeData, out string dataFolder)
         {
             IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> persistedAPIServerConfiguration = new PersistedAPIServerConfiguration<CodeUnitSpecificConfiguration>
             {
@@ -37,6 +38,7 @@ namespace ConSurvBackend.Tests.TestUtilities
             };
             ApplicationConstants<CodeUnitSpecificConstants> constants = new ApplicationConstants<CodeUnitSpecificConstants>(GeneralConstants.CodeUnitName, GeneralConstants.CodeUnitVersion, Version3.Parse(GeneralConstants.CodeUnitVersion), TestRun.Instance, ConSurvBackend.Core.Misc.Utilities.GetEnvironmentTargetType(), new CodeUnitSpecificConstants());
             constants.BaseFolder = APIServer<CodeUnitSpecificConstants, PersistedAPIServerConfiguration<CodeUnitSpecificConfiguration>, CommandlineParameter>.GetDefaultBaseFolder(constants, true);
+            dataFolder = constants.GetDataFolder();
             IServerLog logger = new ServerLog(new GRYLogConfiguration(true), constants.GetLogFolder());
             IAuditLog auditLog = new AuditLog(new GRYLogConfiguration(true), constants.GetLogFolder());
             authenticationService = new PersistentAuthenticationService(timeService, persistence, logger);

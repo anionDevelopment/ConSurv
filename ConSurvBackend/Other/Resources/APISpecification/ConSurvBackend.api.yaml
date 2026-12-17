@@ -218,7 +218,35 @@ components:
         recordModeDTO:
           $ref: '#/components/schemas/RecordModeDTO'
         videoInformationDTO:
-          $ref: '#/components/schemas/VideoInformationDTO'
+          $ref: '#/components/schemas/UpdateVideoInformationDTO'
+      type: object
+    UpdateVideoInformationDTO:
+      additionalProperties: false
+      description: 'Data transfer object with which a client changes the video-source
+        configuration of a camera. It is only ever
+
+        received by the server and never sent, because the stream-URL, the ONVIF-address
+        and the ONVIF-password must
+
+        not leave the server (see ConSurvBackend.Core.Model.DTOs.VideoInformationDTO).
+
+        A client can not read the current values, so a secret which is null or empty
+        is not changed.'
+      properties:
+        onvifPassword:
+          nullable: true
+          type: string
+        onvifUrl:
+          nullable: true
+          type: string
+        onvifUsername:
+          nullable: true
+          type: string
+        streamURL:
+          nullable: true
+          type: string
+        supportsPTZViaONVIF:
+          type: boolean
       type: object
     UserAccessTokenDTO:
       additionalProperties: false
@@ -293,22 +321,42 @@ components:
           nullable: true
           type: string
       type: object
+    VideoFileDTO:
+      additionalProperties: false
+      description: Data transfer object for a recorded video-file of a camera.
+      properties:
+        durationInSeconds:
+          description: The duration of the recording in seconds, or null if it is
+            unknown because the recording was not finished properly.
+          format: double
+          nullable: true
+          type: number
+        filename:
+          description: The plain file-name of the recording.
+          nullable: true
+          type: string
+        timestamp:
+          description: The moment at which the recording was started.
+          format: date-time
+          type: string
+      type: object
     VideoInformationDTO:
       additionalProperties: false
-      description: 'Data transfer object for the video-source configuration of a camera,
+      description: 'Data transfer object for the video-source configuration of a camera
+        which is sent to clients.
 
-        carrying only the fields that are safe to expose over the API.'
+        It carries only what a client needs to know and deliberately has no property
+        for the stream-URL (it can contain a
+
+        username and a password), the ONVIF-address or the ONVIF-password: those are
+        secrets of the camera which the
+
+        server must never send to a client under any circumstances (see the specification
+        "security-architecture").
+
+        A client sets them with ConSurvBackend.Core.Model.DTOs.UpdateVideoInformationDTO.'
       properties:
-        onvifPassword:
-          nullable: true
-          type: string
-        onvifUrl:
-          nullable: true
-          type: string
         onvifUsername:
-          nullable: true
-          type: string
-        streamURL:
           nullable: true
           type: string
         supportsPTZViaONVIF:
@@ -501,7 +549,36 @@ paths:
           type: string
       responses:
         '200':
+          content:
+            video/mp4:
+              schema:
+                format: binary
+                type: string
           description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Bad Request
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
       summary: Downloads the raw bytes of a specific recorded video file for a given
         camera.
       tags:
@@ -716,6 +793,58 @@ paths:
           description: OK
       summary: Returns a dictionary mapping each camera identifier to the list of
         recorded video filenames available for that camera.
+      tags:
+      - Camera
+  /API/v3/CameraController/ListVideosOfCamera/{cameraId}:
+    get:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/VideoFileDTO'
+                type: array
+            text/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/VideoFileDTO'
+                type: array
+            text/plain:
+              schema:
+                items:
+                  $ref: '#/components/schemas/VideoFileDTO'
+                type: array
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: 'Returns the recorded videos of a camera with their duration and the
+        moment at which each of them was started, the newest one first.
+
+        The recording which is currently being written is not contained.'
       tags:
       - Camera
   /API/v3/CameraController/RemoveCamera/{cameraId}:

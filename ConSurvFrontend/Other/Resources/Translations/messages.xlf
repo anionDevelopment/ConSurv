@@ -166,7 +166,7 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment>
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -340,6 +340,112 @@
         <source>large preview</source>
       </segment>
     </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment>
+        <source>Recordings</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment>
+        <source>Timestamp</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment>
+        <source>Filename</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment>
+        <source>Duration</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment>
+        <source>Actions</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment>
+        <source>View recording</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment>
+        <source>Download recording</source>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,35</note>
+      </notes>
+      <segment>
+        <source>There are no recordings of this camera.</source>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment>
+        <source>Entries per page</source>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment>
+        <source>First page</source>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment>
+        <source>Previous page</source>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment>
+        <source>Next page</source>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment>
+        <source>Last page</source>
+      </segment>
+    </unit>
     <unit id="camera.button.move-up">
       <notes>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
@@ -509,9 +615,19 @@
         <source>Example: rtsp://example.com</source>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment>
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:15,16</note>
       </notes>
       <segment>
         <source>Can receive ONVIF-commands.</source>
@@ -519,7 +635,7 @@
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19,20</note>
       </notes>
       <segment>
         <source>ONVIF-URL</source>
@@ -527,7 +643,7 @@
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:20</note>
       </notes>
       <segment>
         <source>Example: http://192.168.1.100:8000</source>
@@ -535,7 +651,7 @@
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:25,26</note>
       </notes>
       <segment>
         <source>ONVIF-Username</source>
@@ -543,7 +659,7 @@
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:26</note>
       </notes>
       <segment>
         <source>Example: admin</source>
@@ -551,7 +667,7 @@
     </unit>
     <unit id="edit-camera-dialog.field.onvif-password">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:30,31</note>
       </notes>
       <segment>
         <source>ONVIF-Password</source>
@@ -559,7 +675,7 @@
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
       </notes>
       <segment>
         <source>Record-mode</source>
@@ -567,7 +683,7 @@
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:40,41</note>
       </notes>
       <segment>
         <source>No recording</source>
@@ -575,7 +691,7 @@
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:41,42</note>
       </notes>
       <segment>
         <source>Record always</source>
@@ -583,7 +699,7 @@
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:42,45</note>
       </notes>
       <segment>
         <source>Record on movements</source>
@@ -591,7 +707,7 @@
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:48,49</note>
       </notes>
       <segment>
         <source>Cancel</source>
@@ -599,7 +715,7 @@
     </unit>
     <unit id="edit-camera-dialog.button.save">
       <notes>
-        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:49,50</note>
       </notes>
       <segment>
         <source>Save</source>

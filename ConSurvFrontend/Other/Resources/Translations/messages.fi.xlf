@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin-menu:</target>
+        <target>Ylläpitovalikko:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Admin kojelauta</target>
+        <target>Ylläpidon kojelauta</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Käytä Gravatarin käyttäjien profiilikuvia, jos saatavilla</target>
+        <target>Käytä käyttäjien profiilikuvia Gravatarista, kun ne ovat saatavilla</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Teidät on todistettava oikeaksi.</target>
+        <target>Sinun on kirjauduttava sisään tätä toimintoa varten.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Teillä ei ole valtuuksia tähän.</target>
+        <target>Sinulla ei ole oikeutta tähän toimintoon.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Kohdetta ei löytynyt</target>
+        <target>Sivua ei löytynyt</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Kirjaudu sisään</target>
+        <target>Kirjaudu palvelulla</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Kirjaudu sisään valitun palveluntarjoajan kanssa</target>
+        <target>Kirjaudu valitulla palveluntarjoajalla</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Täydellinen sisäänkirjautuminen, ole hyvä ja odota...</target>
+        <target>Viimeistellään kirjautumista, odota...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>OIDC-hälytysparametri puuttuu.</target>
+        <target>OIDC-callback-parametrit puuttuvat.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Kulkukortit</target>
+        <target>Käyttöoikeustunnukset</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Pääsypoletin avulla asiakas kuten sovellus ConSurvViewer toimii puolestasi ilman käyttäjätunnusta ja salasanaa. Se voi lukea tietoja, jotka eivät ole arkaluonteisia. Se, voiko se myös muokata ja noutaa arkaluonteisia tietoja, kuten kuvia ja videoita, valitaan, kun se luodaan eikä sitä voi muuttaa jälkikäteen. Se ei voi kirjautua sisään, vaihtaa tiliä tai hallita käyttötunnuksia.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Käyttöoikeustunnuksen avulla asiakasohjelma, kuten ConSurvViewer-sovellus, voi toimia puolestasi ilman käyttäjätunnustasi ja salasanaasi. Se voi lukea tietoja, jotka eivät ole arkaluonteisia, esimerkiksi kuvia ja videoita. Se, voiko se myös muokata ja hakea arkaluonteisia tietoja, valitaan tunnusta luotaessa, eikä sitä voi muuttaa jälkikäteen. Tunnuksella ei voi kirjautua sisään, muuttaa tiliäsi tai hallita käyttöoikeustunnuksia.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Voimassa kunnes</target>
+        <target>Voimassa asti</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Sallittu muokkaamaan</target>
+        <target>Saa muokata</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Sallittu arkaluonteisten tietojen hakemiseen</target>
+        <target>Saa hakea arkaluonteisia tietoja</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Luo tunnusluku</target>
+        <target>Luo käyttöoikeustunnus</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Kopioi uusi kulkulupa. Sitä ei näytetä uudelleen. Huomaa sen tunnus samoin, luettelo alla tunnistaa token vain sen tunnus.</target>
+        <target>Kopioi uusi käyttöoikeustunnus nyt. Sitä ei näytetä uudelleen. Merkitse muistiin myös sen ID, sillä alla oleva luettelo tunnistaa tunnuksen vain ID:n perusteella.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Pääsytunnus</target>
+        <target>Käyttöoikeustunnus</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Et ole vielä luonut kulkulupaa.</target>
+        <target>Et ole vielä luonut käyttöoikeustunnusta.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Päättyy</target>
+        <target>Vanhenee</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Sallittu muokkaamaan</target>
+        <target>Saa muokata</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Sallittu arkaluonteisten tietojen hakemiseen</target>
+        <target>Saa hakea arkaluonteisia tietoja</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Poista tunniste</target>
+        <target>Poista käyttöoikeustunnus</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -382,6 +382,125 @@
         <target>suuri esikatselu</target>
       </segment>
     </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Tallenteet</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Aikaleima</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Tiedostonimi</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Kesto</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Toiminnot</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Katso tallenne</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Lataa tallenne</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Tästä kamerasta ei ole tallenteita.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Merkintöjä sivulla</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Ensimmäinen sivu</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Edellinen sivu</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Seuraava sivu</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Viimeinen sivu</target>
+      </segment>
+    </unit>
     <unit id="camera.button.move-up">
       <notes>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Ylös</target>
+        <target>Siirrä ylös</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Siirry oikealle</target>
+        <target>Siirrä oikealle</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Siirry alas</target>
+        <target>Siirrä alas</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Tunniste</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Esimerkki: Sisäänkäynti-kamera</target>
+        <target>Esimerkki: Sisäänkäynnin kamera</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Stream-URL</target>
+        <target>Streamin URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Esimerkki: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Saamme ONVIF-komennot.</target>
+        <target>Voi vastaanottaa ONVIF-komentoja.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF-portti</target>
+        <target>ONVIF-URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Esimerkki: 8000</target>
+        <target>Esimerkki: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ONVIF-käyttäjänimi</target>
+        <target>ONVIF-käyttäjätunnus</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ONVIF-password</target>
+        <target>ONVIF-salasana</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Ei nauhoitusta</target>
+        <target>Ei tallennusta</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Siirtojen kirjaaminen</target>
+        <target>Tallenna liikkeestä</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Ei nauhoitusta</target>
+        <target>Ei tallennusta</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Siirtojen kirjaaminen</target>
+        <target>Tallenna liikkeestä</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Tiedostoa ei ole saatavilla</target>
+        <target>Tallennustila ei ole saatavilla</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>Tällä hetkellä tallennus</target>
+        <target>Tallentaa parhaillaan</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Joutokäynti</target>
+        <target>Lepotilassa</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>Käännöstä ei ole vielä</target>
+        <target>Ei saatavilla</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Ennätystila tuntematon</target>
+        <target>Tallennuksen tila tuntematon</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>nollaa</target>
+        <target>poista asetus</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Ei valmiina. Oletus:</target>
+        <target>Ei asetettu. Oletus:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -830,7 +960,7 @@
       </notes>
       <segment state="translated">
         <source>Color scheme</source>
-        <target>Värimalli</target>
+        <target>Väriteema</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme.system">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Euroopan</target>
+        <target>Eurooppalainen</target>
       </segment>
     </unit>
   </file>

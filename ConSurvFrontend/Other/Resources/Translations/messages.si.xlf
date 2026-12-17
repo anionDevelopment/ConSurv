@@ -5,315 +5,315 @@
       <notes>
         <note category="location">src/app/modules/admin-area/admin-area-container/admin-area-container.component.html:4,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin-menu:</target>
+        <target>පරිපාලක මෙනුව:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
       <notes>
         <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Admin dashboard</target>
+        <target>පරිපාලක උපකරණ පුවරුව</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
       <notes>
         <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Use the profile-pictures of the users from Gravatar when available</target>
+        <target>ලබා ගත හැකි විට පරිශීලකයන්ගේ පැතිකඩ පින්තූර Gravatar වෙතින් භාවිත කරන්න</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
       <notes>
         <note category="location">src/app/modules/admin-area/admin-settings/admin-settings.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Settings</source>
-        <target>Settings</target>
+        <target>සැකසුම්</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
       <notes>
         <note category="location">src/app/modules/admin-area/user/user.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>user works!</source>
-        <target>user works!</target>
+        <target>පරිශීලක ක්‍රියා කරයි!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
       <notes>
         <note category="location">src/app/modules/admin-area/users-list/users-list.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>users</source>
-        <target>users</target>
+        <target>පරිශීලකයන්</target>
       </segment>
     </unit>
     <unit id="hint.not-authenticated.message">
       <notes>
         <note category="location">src/app/modules/home-page/hint-not-authenticated/hint-not-authenticated.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>You must be authenticated for this action.</target>
+        <target>මෙම ක්‍රියාව සඳහා ඔබ සත්‍යාපනය වී සිටිය යුතුය.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
       <notes>
         <note category="location">src/app/modules/home-page/hint-not-authorized/hint-not-authorized.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>You are not authorized for this action.</target>
+        <target>මෙම ක්‍රියාව සඳහා ඔබට අවසරයක් නැත.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
       <notes>
         <note category="location">src/app/modules/home-page/hint-not-found/hint-not-found.component.html:3,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Site not found</source>
-        <target>Site not found</target>
+        <target>අඩවිය හමු නොවීය</target>
       </segment>
     </unit>
     <unit id="logingreeting">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:2,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Welcome back, please login</target>
+        <target>නැවත සාදරයෙන් පිළිගනිමු, කරුණාකර පිවිසෙන්න</target>
       </segment>
     </unit>
     <unit id="username">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Username</source>
-        <target>Username</target>
+        <target>පරිශීලක නාමය</target>
       </segment>
     </unit>
     <unit id="password">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:10,11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Password</source>
-        <target>Password</target>
+        <target>මුරපදය</target>
       </segment>
     </unit>
     <unit id="login.button.submit">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:14,16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login</source>
-        <target>Login</target>
+        <target>පිවිසෙන්න</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login with</source>
-        <target>Login with</target>
+        <target>මෙයින් පිවිසෙන්න</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
       <notes>
         <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Login with selected provider</target>
+        <target>තෝරාගත් සපයන්නා මගින් පිවිසෙන්න</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Completing login, please wait...</target>
+        <target>පිවිසීම සම්පූර්ණ කරමින්, කරුණාකර රැඳී සිටින්න...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Missing OIDC callback parameters.</target>
+        <target>OIDC callback පරාමිති අස්ථානගතයි.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Invalid OIDC state. Please try logging in again.</target>
+        <target>වලංගු නොවන OIDC තත්ත්වය. කරුණාකර නැවත පිවිසීමට උත්සාහ කරන්න.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
       <notes>
         <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Login failed. Please try again.</target>
+        <target>පිවිසීම අසාර්ථක විය. කරුණාකර නැවත උත්සාහ කරන්න.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Access tokens</source>
-        <target>Access tokens</target>
+        <target>ප්‍රවේශ ටෝකන</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</target>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>ප්‍රවේශ ටෝකනයක් මඟින් ConSurvViewer යෙදුම වැනි සේවාදායකයකට ඔබේ පරිශීලක නාමය සහ මුරපදය නොමැතිව ඔබ වෙනුවෙන් ක්‍රියා කිරීමට හැකි වේ. එයට රූප සහ වීඩියෝ වැනි සංවේදී නොවන දත්ත කියවිය හැක. එයට සංවේදී දත්ත වෙනස් කිරීමට සහ ලබා ගැනීමටද හැකිද යන්න එය උත්පාදනය කරන විට තෝරන අතර පසුව වෙනස් කළ නොහැක. එයට පිවිසීමට, ඔබේ ගිණුම වෙනස් කිරීමට හෝ ප්‍රවේශ ටෝකන කළමනාකරණය කිරීමට නොහැක.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>නම</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Valid until</source>
-        <target>Valid until</target>
+        <target>වලංගු වන දිනය</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>වෙනස් කිරීමට අවසරයි</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>සංවේදී දත්ත ලබා ගැනීමට අවසරයි</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Generate access token</source>
-        <target>Generate access token</target>
+        <target>ප්‍රවේශ ටෝකනය උත්පාදනය කරන්න</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</target>
+        <target>නව ප්‍රවේශ ටෝකනය දැන්ම පිටපත් කරන්න. එය නැවත පෙන්වන්නේ නැත. එහි හැඳුනුම්අංකයද සටහන් කරගන්න, පහත ලැයිස්තුව ටෝකනය හඳුනා ගන්නේ හැඳුනුම්අංකයෙන් පමණි.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>හැඳුනුම්අංකය</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Access token</source>
-        <target>Access token</target>
+        <target>ප්‍රවේශ ටෝකනය</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>You have not generated an access token yet.</target>
+        <target>ඔබ තවමත් ප්‍රවේශ ටෝකනයක් උත්පාදනය කර නැත.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>නම</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>හැඳුනුම්අංකය</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Expires</source>
-        <target>Expires</target>
+        <target>කල් ඉකුත් වේ</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Never</source>
-        <target>Never</target>
+        <target>කිසිදා නැත</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Allowed to modify</target>
+        <target>වෙනස් කිරීමට අවසරයි</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -321,9 +321,9 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Yes</source>
-        <target>Yes</target>
+        <target>ඔව්</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -331,27 +331,27 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No</source>
-        <target>No</target>
+        <target>නැත</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Allowed to retrieve sensitive data</target>
+        <target>සංවේදී දත්ත ලබා ගැනීමට අවසරයි</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
       <notes>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Options</source>
-        <target>Options</target>
+        <target>විකල්ප</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.delete">
@@ -359,27 +359,146 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Delete access token</source>
-        <target>Delete access token</target>
+        <target>ප්‍රවේශ ටෝකනය මකන්න</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
       <notes>
         <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:2</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>preview</source>
-        <target>preview</target>
+        <target>පෙරදසුන</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
       <notes>
         <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>large preview</source>
-        <target>large preview</target>
+        <target>විශාල පෙරදසුන</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>පටිගත කිරීම්</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>කාල මුද්‍රාව</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>ගොනු නාමය</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>කාලසීමාව</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>ක්‍රියා</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>පටිගත කිරීම බලන්න</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>පටිගත කිරීම බාගන්න</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>මෙම කැමරාවේ පටිගත කිරීම් නැත.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>පිටුවකට ඇතුළත් කිරීම්</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>පළමු පිටුව</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>පෙර පිටුව</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>ඊළඟ පිටුව</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>අවසාන පිටුව</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -387,9 +506,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move up</source>
-        <target>Move up</target>
+        <target>ඉහළට</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -397,9 +516,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move left</source>
-        <target>Move left</target>
+        <target>වමට</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -407,9 +526,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move right</source>
-        <target>Move right</target>
+        <target>දකුණට</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -417,9 +536,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Move down</source>
-        <target>Move down</target>
+        <target>පහළට</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -427,9 +546,9 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Zoom in</source>
-        <target>Zoom in</target>
+        <target>විශාල කරන්න</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -437,63 +556,63 @@
         <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Zoom out</source>
-        <target>Zoom out</target>
+        <target>කුඩා කරන්න</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Preview</source>
-        <target>Preview</target>
+        <target>පෙරදසුන</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:12</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>හැඳුනුම්අංකය</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:15,16</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>නම</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.mode">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:21,22</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Mode</source>
-        <target>Mode</target>
+        <target>ප්‍රකාරය</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.state">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:27,28</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>State</source>
-        <target>State</target>
+        <target>තත්ත්වය</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.options">
       <notes>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:33,34</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Options</source>
-        <target>Options</target>
+        <target>විකල්ප</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.edit">
@@ -501,9 +620,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Edit camera</source>
-        <target>Edit camera</target>
+        <target>කැමරාව සංස්කරණය කරන්න</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -511,9 +630,9 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Remove camera</source>
-        <target>Remove camera</target>
+        <target>කැමරාව ඉවත් කරන්න</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -521,225 +640,236 @@
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
         <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Add camera</source>
-        <target>Add camera</target>
+        <target>කැමරාව එක් කරන්න</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:1,3</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Edit camera</source>
-        <target>Edit camera</target>
+        <target>කැමරාව සංස්කරණය කරන්න</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Name</source>
-        <target>Name</target>
+        <target>නම</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name.placeholder">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Example: Entrance-camera</target>
+        <target>උදාහරණය: ප්‍රවේශ දොරටු කැමරාව</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:10,11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Stream-URL</source>
-        <target>Stream-URL</target>
+        <target>ප්‍රවාහ URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: rtsp://example.com</source>
-        <target>Example: rtsp://example.com</target>
+        <target>උදාහරණය: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Can receive ONVIF-commands.</target>
+        <target>ONVIF විධාන ලබා ගත හැක.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF-URL</target>
+        <target>ONVIF URL</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Example: http://192.168.1.100:8000</target>
+        <target>උදාහරණය: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ONVIF-Username</target>
+        <target>ONVIF පරිශීලක නාමය</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Example: admin</source>
-        <target>Example: admin</target>
+        <target>උදාහරණය: admin</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-password">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ONVIF-Password</target>
+        <target>ONVIF මුරපදය</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-mode</source>
-        <target>Record-mode</target>
+        <target>පටිගත කිරීමේ ප්‍රකාරය</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No recording</source>
-        <target>No recording</target>
+        <target>පටිගත නොකරන්න</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record always</source>
-        <target>Record always</target>
+        <target>සැමවිටම පටිගත කරන්න</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record on movements</source>
-        <target>Record on movements</target>
+        <target>චලනයන් අනුව පටිගත කරන්න</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Cancel</source>
-        <target>Cancel</target>
+        <target>අවලංගු කරන්න</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.save">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Save</source>
-        <target>Save</target>
+        <target>සුරකින්න</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.no-recording">
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>No recording</source>
-        <target>No recording</target>
+        <target>පටිගත නොකරයි</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record always</source>
-        <target>Record always</target>
+        <target>සැමවිටම පටිගත කරයි</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record on movements</source>
-        <target>Record on movements</target>
+        <target>චලනයන් අනුව පටිගත කරයි</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Record-mode unknown</target>
+        <target>පටිගත කිරීමේ ප්‍රකාරය නොදනී</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
       <notes>
         <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-state not available</source>
-        <target>Record-state not available</target>
+        <target>පටිගත කිරීමේ ප්‍රකාරය ලබා ගත නොහැක</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
       <notes>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Currently recording</source>
-        <target>Currently recording</target>
+        <target>දැන් පටිගත කරමින්</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
       <notes>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Idle</source>
-        <target>Idle</target>
+        <target>අක්‍රිය</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -747,108 +877,108 @@
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:8</note>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:15</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Not available</source>
-        <target>Not available</target>
+        <target>ලබා ගත නොහැක</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
       <notes>
         <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Record-state unknown</target>
+        <target>පටිගත කිරීමේ තත්ත්වය නොදනී</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
       <notes>
         <note category="location">src/app/modules/user-area/user-area-container/user-area-container.component.html:4,5</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>User-menu:</source>
-        <target>User-menu:</target>
+        <target>පරිශීලක මෙනුව:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
       <notes>
         <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>ආයුබෝවන්</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
       <notes>
         <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Hello</source>
-        <target>Hello</target>
+        <target>ආයුබෝවන්</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
       <notes>
         <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:10,11</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Logout</source>
-        <target>Logout</target>
+        <target>ඉවත් වන්න</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>unset</source>
-        <target>unset</target>
+        <target>සකසා නැත</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
       <notes>
         <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Not set. Default:</target>
+        <target>සකසා නැත. පෙරනිමිය:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:3,4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>settings</source>
-        <target>settings</target>
+        <target>සැකසුම්</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:5,6</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Color scheme</source>
-        <target>Color scheme</target>
+        <target>වර්ණ යෝජනා ක්‍රමය</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme.system">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>System</source>
-        <target>System</target>
+        <target>පද්ධතිය</target>
       </segment>
     </unit>
     <unit id="user.settings.language">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:9,10</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Language</source>
-        <target>Language</target>
+        <target>භාෂාව</target>
       </segment>
     </unit>
     <unit id="user.settings.timeformat">
@@ -856,9 +986,9 @@
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14,15</note>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:17</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>Time format</source>
-        <target>Time format</target>
+        <target>වේලා ආකෘතිය</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -874,18 +1004,18 @@
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:25,27</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>American</source>
-        <target>American</target>
+        <target>ඇමරිකානු</target>
       </segment>
     </unit>
     <unit id="time_format_european">
       <notes>
         <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:31,33</note>
       </notes>
-      <segment state="initial" subState="sc:fallback">
+      <segment state="translated">
         <source>European</source>
-        <target>European</target>
+        <target>යුරෝපීය</target>
       </segment>
     </unit>
   </file>

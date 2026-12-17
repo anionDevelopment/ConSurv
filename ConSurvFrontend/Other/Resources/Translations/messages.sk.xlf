@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin- menu:</target>
+        <target>Menu správcu:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Admin prístrojová doska</target>
+        <target>Prehľad správcu</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Ak sú dostupné, použite profilové obrázky používateľov z Gravataru</target>
+        <target>Používať profilové obrázky používateľov zo služby Gravatar, ak sú dostupné</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>Nastavenie</target>
+        <target>Nastavenia</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>užívateľ funguje!</target>
+        <target>používateľ funguje!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -52,7 +52,7 @@
       </notes>
       <segment state="translated">
         <source>users</source>
-        <target>používatelia</target>
+        <target>Používatelia</target>
       </segment>
     </unit>
     <unit id="hint.not-authenticated.message">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Musíte byť overený pre túto akciu.</target>
+        <target>Pre túto akciu musíte byť prihlásený.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Miesto nenájdené</target>
+        <target>Stránka sa nenašla</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Vitajte späť, prosím prihláste sa</target>
+        <target>Vitajte späť, prosím, prihláste sa</target>
       </segment>
     </unit>
     <unit id="username">
@@ -97,7 +97,7 @@
       </notes>
       <segment state="translated">
         <source>Username</source>
-        <target>Užívateľské meno</target>
+        <target>Používateľské meno</target>
       </segment>
     </unit>
     <unit id="password">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>Prihlásenie</target>
+        <target>Prihlásiť sa</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Prihlásenie</target>
+        <target>Prihlásiť sa cez</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Prihlásenie s vybraným poskytovateľom</target>
+        <target>Prihlásiť sa cez vybraného poskytovateľa</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Dokončiť prihlásenie, prosím počkajte...</target>
+        <target>Dokončuje sa prihlásenie, prosím, počkajte...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Chýbajúce parametre OIDC callback.</target>
+        <target>Chýbajú parametre spätného volania OIDC.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Neplatný stav OIDC. Prosím, skúste sa znovu prihlásiť.</target>
+        <target>Neplatný stav OIDC. Skúste sa prosím prihlásiť znova.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Prihlásenie zlyhalo. Prosím, skúste to znova.</target>
+        <target>Prihlásenie zlyhalo. Skúste to prosím znova.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Prístupový token umožňuje klientovi, ako je aplikácia ConSurvViewer, konať vo vašom mene bez používateľského mena a hesla. Dokáže čítať údaje, ktoré nie sú citlivé. Či je možné tiež upraviť a získať citlivé dáta, ako sú obrázky a videá, je vybraný, keď je generovaný a nemôže byť zmenený neskôr. Nemôže sa prihlásiť, zmeniť účet alebo spravovať prístupové žetóny.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Prístupový token umožňuje klientovi, napríklad aplikácii ConSurvViewer, konať vo vašom mene bez používateľského mena a hesla. Môže čítať údaje, ktoré nie sú citlivé, napríklad obrázky a videá. Či môže údaje aj upravovať a získavať citlivé údaje, sa určuje pri jeho vygenerovaní a neskôr sa to nedá zmeniť. Nemôže sa prihlásiť, zmeniť váš účet ani spravovať prístupové tokeny.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Platí do</target>
+        <target>Platný do</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Povolené na úpravu</target>
+        <target>Môže upravovať</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Povolené na získanie citlivých údajov</target>
+        <target>Môže získavať citlivé údaje</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Generovať token prístupu</target>
+        <target>Vygenerovať prístupový token</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Skopírujte nový token. Neukazuje sa znovu. Všimnite si aj jeho id, nižšie uvedený zoznam identifikuje žetón len jeho id.</target>
+        <target>Skopírujte si nový prístupový token teraz. Už sa nezobrazí znova. Poznačte si aj jeho ID, zoznam nižšie identifikuje token iba podľa ID.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Ešte ste nevytvorili token prístupu.</target>
+        <target>Zatiaľ ste nevygenerovali žiadny prístupový token.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Platí</target>
+        <target>Platnosť končí</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Povolené na úpravu</target>
+        <target>Môže upravovať</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Povolené na získanie citlivých údajov</target>
+        <target>Môže získavať citlivé údaje</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Odstrániť token prístupu</target>
+        <target>Odstrániť prístupový token</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -382,6 +382,125 @@
         <target>veľký náhľad</target>
       </segment>
     </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Nahrávky</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Časová pečiatka</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Názov súboru</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Trvanie</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Akcie</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Zobraziť nahrávku</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Stiahnuť nahrávku</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Pre túto kameru neexistujú žiadne nahrávky.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Položiek na stránku</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Prvá stránka</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Predchádzajúca stránka</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Nasledujúca stránka</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Posledná stránka</target>
+      </segment>
+    </unit>
     <unit id="camera.button.move-up">
       <notes>
         <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Hore</target>
+        <target>Posunúť nahor</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Presunúť doľava</target>
+        <target>Posunúť doľava</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Pohyb doprava</target>
+        <target>Posunúť doprava</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Posuň sa dole</target>
+        <target>Posunúť nadol</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -503,7 +622,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Upraviť fotoaparát</target>
+        <target>Upraviť kameru</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>Odstrániť fotoaparát</target>
+        <target>Odstrániť kameru</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -523,7 +642,7 @@
       </notes>
       <segment state="translated">
         <source>Add camera</source>
-        <target>Pridať fotoaparát</target>
+        <target>Pridať kameru</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
@@ -532,7 +651,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Upraviť fotoaparát</target>
+        <target>Upraviť kameru</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Príklad: Vstupná kamera</target>
+        <target>Príklad: Kamera pri vchode</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Stream- URL</target>
+        <target>URL streamu</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Príklad: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Môžete prijímať príkazy ONF.</target>
+        <target>Prijíma príkazy ONVIF.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF-URL</target>
+        <target>URL ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ONVIF- Užívateľské meno</target>
+        <target>Používateľské meno ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ONVIF-Heslo</target>
+        <target>Heslo ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>Režim záznamu</target>
+        <target>Režim nahrávania</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Žiadne nahrávanie</target>
+        <target>Bez nahrávania</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Záznam vždy</target>
+        <target>Nahrávať vždy</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Záznam o pohybe</target>
+        <target>Nahrávať pri pohybe</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Žiadne nahrávanie</target>
+        <target>Bez nahrávania</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Záznam vždy</target>
+        <target>Nahrávať vždy</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Záznam o pohybe</target>
+        <target>Nahrávať pri pohybe</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Režim záznamu neznámy</target>
+        <target>Režim nahrávania je neznámy</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Stav záznamu nie je k dispozícii</target>
+        <target>Stav nahrávania nie je dostupný</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>Aktuálne nahrávanie</target>
+        <target>Práve nahráva</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Voľnobeh</target>
+        <target>Nečinná</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>Nie je k dispozícii</target>
+        <target>Nie je dostupné</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Zaznamenaný stav</target>
+        <target>Stav nahrávania je neznámy</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>Užívateľské menu:</target>
+        <target>Menu používateľa:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -776,7 +906,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Ahoj</target>
+        <target>Dobrý deň</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
@@ -785,7 +915,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Ahoj</target>
+        <target>Dobrý deň</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Odhlásenie</target>
+        <target>Odhlásiť sa</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>deset</target>
+        <target>zrušiť nastavenie</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Nie je nastavená. Štandardné:</target>
+        <target>Nenastavené. Predvolené:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>nastavenie</target>
+        <target>Nastavenia</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -839,7 +969,7 @@
       </notes>
       <segment state="translated">
         <source>System</source>
-        <target>Systém</target>
+        <target>Systémová</target>
       </segment>
     </unit>
     <unit id="user.settings.language">
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>Američan</target>
+        <target>Americký</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Európska</target>
+        <target>Európsky</target>
       </segment>
     </unit>
   </file>

@@ -32,6 +32,7 @@ namespace ConSurvBackend.Core.Services
     public class BusinessLogicService : IBusinessLogicService
     {
         private static readonly SemaphoreSlim _Semaphore = new SemaphoreSlim(1, 1);
+        private const int _AmountOfRecordingsWhichAreReadAtTheSameTime = 8;
         private readonly IGRYLog _Log;
         private readonly IAuthenticationService<User> _AuthenticationService;
         private readonly IPersistence _Persistence;
@@ -672,18 +673,47 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public byte[] GetVideo(string cameraId, string filename) => Semaphore(_Semaphore, () => this.GetVideoCore(cameraId, filename));
-        private byte[] GetVideoCore(string cameraId, string filename)
+        public IList<VideoFileDTO> GetVideosOfCamera(string cameraId)
         {
-            string fullPath = this.GetRecordingFile(cameraId, filename);
-            if (File.Exists(fullPath))
+            // Only the camera is looked up inside of the semaphore: a camera can have thousands of recordings, and reading
+            // their information from the filesystem must not block everything else.
+            Camera camera = this.GetCameraById(cameraId);
+            DirectoryInfo recordingsFolder = new DirectoryInfo(Path.Combine(this._Constants.GetDataFolder(), "CameraData", camera.Id, "Recordings"));
+            // The recordings-folder only exists for cameras which are (or were) recording, so its absence is a regular state.
+            if (!recordingsFolder.Exists)
             {
-                return File.ReadAllBytes(fullPath);
+                return new List<VideoFileDTO>();
             }
-            else
+            List<VideoFile> videos = recordingsFolder.GetFiles($"*{VideoFile.FileExtension}")
+                .Select(file => new VideoFile(file))
+                .Where(video => video.Exists)
+                .OrderByDescending(video => video.Timestamp)
+                .ThenByDescending(video => video.Filename, StringComparer.Ordinal)
+                .ToList();
+            // Only the newest recording can be one which is still being written. It is not playable until it is finished.
+            if (videos.Count > 0 && !videos[0].IsComplete())
             {
-                throw new BadRequestException($"File \"{filename}\" does not exist for camera \"{cameraId}\".");
+                videos.RemoveAt(0);
             }
+            // Every file has to be opened to read its duration. The time for this is mostly spent on waiting for the filesystem, which is
+            // noticeable for thousands of recordings, so several files are read at the same time.
+            return videos
+                .AsParallel()
+                .AsOrdered()
+                .WithDegreeOfParallelism(_AmountOfRecordingsWhichAreReadAtTheSameTime)
+                .Select(video => new VideoFileDTO(video.Filename, video.Timestamp, video.GetDuration()?.TotalSeconds))
+                .ToList();
+        }
+
+        /// <inheritdoc />
+        public Stream GetVideo(string cameraId, string filename)
+        {
+            VideoFile video = new VideoFile(new FileInfo(Semaphore(_Semaphore, () => this.GetRecordingFile(cameraId, filename))));
+            if (!video.Exists)
+            {
+                throw new KeyNotFoundException($"File \"{filename}\" does not exist for camera \"{cameraId}\".");
+            }
+            return video.Open();
         }
     }
 }

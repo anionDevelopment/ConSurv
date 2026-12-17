@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin-menu:</target>
+        <target>เมนูผู้ดูแลระบบ:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>แถบชุดลวดลายStencils</target>
+        <target>แดชบอร์ดผู้ดูแลระบบ</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>ใช้รูปแบบโพรไฟล์ของผู้ใช้จาก Gravatar เมื่อมี</target>
+        <target>ใช้รูปโปรไฟล์ของผู้ใช้จาก Gravatar เมื่อมี</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>ตั้งค่า</target>
+        <target>การตั้งค่า</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>ผู้ใช้ทํางาน!</target>
+        <target>user works!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>คุณต้องยืนยันการกระทํานี้.</target>
+        <target>คุณต้องยืนยันตัวตนก่อนจึงจะดำเนินการนี้ได้</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>คุณไม่ได้รับอนุมัติสําหรับการกระทํานี้.</target>
+        <target>คุณไม่มีสิทธิ์ดำเนินการนี้</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>ไม่พบไซต์</target>
+        <target>ไม่พบเว็บไซต์</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>ยินดีต้อนรับกลับ โปรดล็อกอิน</target>
+        <target>ยินดีต้อนรับกลับ กรุณาเข้าสู่ระบบ</target>
       </segment>
     </unit>
     <unit id="username">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>ล็อกอิน</target>
+        <target>เข้าสู่ระบบ</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>ล็อกอินด้วย</target>
+        <target>เข้าสู่ระบบด้วย</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>ล็อกอินด้วยผู้ให้บริการที่เลือก</target>
+        <target>เข้าสู่ระบบด้วยผู้ให้บริการที่เลือก</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>กําลังทําการล็อกอิน โปรดรอสักครู่...</target>
+        <target>กำลังดำเนินการเข้าสู่ระบบให้เสร็จสิ้น กรุณารอสักครู่...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>ตัวแปรการเรียกตัว OIDC หายไป.</target>
+        <target>ไม่มีพารามิเตอร์ callback ของ OIDC</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>สถานะ OIDC ไม่ถูกต้อง กรุณาลองเข้าไปอีกครั้ง.</target>
+        <target>สถานะ OIDC ไม่ถูกต้อง กรุณาลองเข้าสู่ระบบอีกครั้ง</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>การล็อกอินล้มเหลว กรุณาลองอีกครั้ง.</target>
+        <target>เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>สัญลักษณ์เข้าใช้</target>
+        <target>โทเคนการเข้าถึง</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>สัญลักษณ์เข้าใช้จะทําให้โปรแกรมลูกข่ายเช่น โปรแกรม ConSurvViewer ทําหน้าที่แทนคุณโดยไม่มีชื่อผู้ใช้และรหัสผ่านของคุณ มันสามารถอ่านข้อมูลที่ไม่ละเอียดอ่อน จะทําการแก้ไขและรับข้อมูลสําคัญเช่นภาพและวิดีโอ เมื่อภาพถูกสร้างและไม่สามารถเปลี่ยนแปลงได้ในภายหลังหรือไม่ ไม่สามารถล็อกอินได้ เปลี่ยนบัญชีผู้ใช้ หรือจัดการการเข้าใช้.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>โทเคนการเข้าถึงช่วยให้ไคลเอนต์ เช่น แอป ConSurvViewer ดำเนินการแทนคุณได้โดยไม่ต้องใช้ชื่อผู้ใช้และรหัสผ่าน โทเคนอ่านข้อมูลที่ไม่ละเอียดอ่อนได้ เช่น รูปภาพและวิดีโอ ส่วนการแก้ไขและการเรียกข้อมูลที่ละเอียดอ่อนนั้นจะเลือกตอนสร้างโทเคนและเปลี่ยนภายหลังไม่ได้ โทเคนไม่สามารถเข้าสู่ระบบ เปลี่ยนแปลงบัญชีของคุณ หรือจัดการโทเคนการเข้าถึงได้</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>ใช้ได้จนถึง</target>
+        <target>ใช้ได้ถึง</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>อนุญาตให้รับข้อมูลสําคัญได้</target>
+        <target>อนุญาตให้เรียกข้อมูลที่ละเอียดอ่อน</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>สร้างสัญลักษณ์เข้าใช้</target>
+        <target>สร้างโทเคนการเข้าถึง</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>คัดลอกเครื่องหมายเข้าใหม่เดี๋ยวนี้ มันไม่ได้แสดงอีกครั้ง โปรด สังเกต บัตร ประจํา ตัว มัน ด้วย เช่น กัน รายการ ข้าง ล่าง นี้ ระบุ เครื่องหมาย เฉพาะ แต่ โดย บัตร.</target>
+        <target>คัดลอกโทเคนการเข้าถึงใหม่ตอนนี้ โทเคนจะไม่แสดงอีก จดรหัสของโทเคนไว้ด้วย เพราะรายการด้านล่างระบุโทเคนด้วยรหัสเท่านั้น</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>หมายเลข</target>
+        <target>รหัส</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>ตั๋วเข้าใช้</target>
+        <target>โทเคนการเข้าถึง</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>คุณยังไม่ได้สร้างสัญลักษณ์เข้าใช้.</target>
+        <target>คุณยังไม่ได้สร้างโทเคนการเข้าถึง</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>หมายเลข</target>
+        <target>รหัส</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -304,7 +304,7 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>ไม่เลย</target>
+        <target>ไม่มีวันหมดอายุ</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>อนุญาตให้รับข้อมูลสําคัญได้</target>
+        <target>อนุญาตให้เรียกข้อมูลที่ละเอียดอ่อน</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>ลบสัญลักษณ์เข้าใช้</target>
+        <target>ลบโทเคนการเข้าถึง</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>แสดงตัวอย่าง</target>
+        <target>ตัวอย่าง</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>แสดงตัวอย่างขนาดใหญ่</target>
+        <target>ตัวอย่างขนาดใหญ่</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>การบันทึก</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>เวลา</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>ชื่อไฟล์</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>ระยะเวลา</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>การดำเนินการ</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>ดูการบันทึก</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>ดาวน์โหลดการบันทึก</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>ไม่มีการบันทึกของกล้องนี้</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>รายการต่อหน้า</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>หน้าแรก</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>หน้าก่อนหน้า</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>หน้าถัดไป</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>หน้าสุดท้าย</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>ย้ายไปทางซ้าย</target>
+        <target>เลื่อนไปทางซ้าย</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>ย้ายไปทางขวา</target>
+        <target>เลื่อนไปทางขวา</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>ย้ายลง</target>
+        <target>เลื่อนลง</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -429,7 +548,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom in</source>
-        <target>ขยายขนาด</target>
+        <target>ซูมเข้า</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -439,7 +558,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom out</source>
-        <target>ย่อ/ ขยาย</target>
+        <target>ซูมออก</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
@@ -448,7 +567,7 @@
       </notes>
       <segment state="translated">
         <source>Preview</source>
-        <target>แสดงตัวอย่าง</target>
+        <target>ตัวอย่าง</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>หมายเลข</target>
+        <target>รหัส</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>ลบกล้องออก</target>
+        <target>นำกล้องออก</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>ตัวอย่าง:</target>
+        <target>ตัวอย่าง: กล้องทางเข้า</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>ทําซ้ําไปเรื่อย ๆ</target>
+        <target>URL ของสตรีม</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -568,7 +687,18 @@
       </notes>
       <segment state="translated">
         <source>Example: rtsp://example.com</source>
-        <target>ตัวอย่าง: Rtspknown Exception.com</target>
+        <target>ตัวอย่าง: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
@@ -577,7 +707,7 @@
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>สามารถรับคําสั่ง ONVIF.</target>
+        <target>รับคำสั่ง ONVIF ได้</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF- Port</target>
+        <target>URL ของ ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>ตัว อย่าง: 8000 คน</target>
+        <target>ตัวอย่าง: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ผู้ใช้OWIF</target>
+        <target>ชื่อผู้ใช้ ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>INVIF- Password</target>
+        <target>รหัสผ่าน ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>บันทึกรูปแบบ</target>
+        <target>โหมดการบันทึก</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>ไม่มีการบันทึกเสียง</target>
+        <target>ไม่บันทึก</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>บันทึกเสมอ</target>
+        <target>บันทึกตลอดเวลา</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>บันทึกการเคลื่อนไหว</target>
+        <target>บันทึกเมื่อมีการเคลื่อนไหว</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>ไม่มีการบันทึกเสียง</target>
+        <target>ไม่บันทึก</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>บันทึกเสมอ</target>
+        <target>บันทึกตลอดเวลา</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>บันทึกการเคลื่อนไหว</target>
+        <target>บันทึกเมื่อมีการเคลื่อนไหว</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>ไม่ทราบรูปแบบการบันทึก</target>
+        <target>ไม่ทราบโหมดการบันทึก</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>ไม่มีบันทึกสถานะอยู่</target>
+        <target>ไม่มีสถานะการบันทึก</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>บันทึกปัจจุบัน</target>
+        <target>กำลังบันทึก</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>ไม่มี</target>
+        <target>ไม่พร้อมใช้งาน</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>ผู้ใช้:</target>
+        <target>เมนูผู้ใช้:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>เลิกตั้งค่า</target>
+        <target>ไม่ได้ตั้งค่า</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>ไม่ใช่ฉาก ค่าปริยาย:</target>
+        <target>ไม่ได้ตั้งค่า ค่าเริ่มต้น:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>ตั้งค่า</target>
+        <target>การตั้งค่า</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>อเมริกัน</target>
+        <target>แบบอเมริกัน</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>ยุโรป</target>
+        <target>แบบยุโรป</target>
       </segment>
     </unit>
   </file>

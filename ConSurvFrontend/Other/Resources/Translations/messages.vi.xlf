@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Quản trị:</target>
+        <target>Menu quản trị:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Bảng điều khiển</target>
+        <target>Bảng điều khiển quản trị</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Dùng hình ảnh hồ sơ của người dùng từ Gravatar khi sẵn sàng</target>
+        <target>Dùng ảnh đại diện của người dùng từ Gravatar khi có</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>Thiết lập</target>
+        <target>Cài đặt</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>người dùng làm việc!</target>
+        <target>user works!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -52,7 +52,7 @@
       </notes>
       <segment state="translated">
         <source>users</source>
-        <target>người dùng</target>
+        <target>Người dùng</target>
       </segment>
     </unit>
     <unit id="hint.not-authenticated.message">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Bạn phải được xác thực cho hành động này.</target>
+        <target>Bạn phải đăng nhập để thực hiện thao tác này.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Anh không được phép hành động này.</target>
+        <target>Bạn không có quyền thực hiện thao tác này.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Không tìm thấy chỗ ngồi</target>
+        <target>Không tìm thấy trang</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Chào mừng trở lại, xin vui lòng đăng nhập</target>
+        <target>Chào mừng trở lại, vui lòng đăng nhập</target>
       </segment>
     </unit>
     <unit id="username">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Đăng nhập với</target>
+        <target>Đăng nhập bằng</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Đăng nhập với nhà cung cấp đã chọn</target>
+        <target>Đăng nhập bằng nhà cung cấp đã chọn</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Đang hoàn tất việc đăng nhập, xin đợi...</target>
+        <target>Đang hoàn tất đăng nhập, vui lòng đợi...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Thiếu thông số gọi ngược của OIDC.</target>
+        <target>Thiếu tham số callback OIDC.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Tình trạng OIDC không hợp lệ Hãy thử đăng nhập lần nữa.</target>
+        <target>Trạng thái OIDC không hợp lệ. Vui lòng thử đăng nhập lại.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Lỗi đăng nhập. Xin hãy thử lại.</target>
+        <target>Đăng nhập không thành công. Vui lòng thử lại.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Huy hiệu truy cập</target>
+        <target>Token truy cập</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Một bảng điều khiển truy cập cho phép trình khách như ứng dụng ConsuếtViewer hành động thay mặt bạn mà không cần tên người dùng và mật khẩu của bạn. Nó có thể đọc dữ liệu không nhạy cảm. Liệu nó có thể thay đổi và thu thập dữ liệu nhạy cảm như hình ảnh và video được chọn khi nó được tạo ra và không thể thay đổi sau đó. Nó không thể đăng nhập, thay đổi tài khoản hoặc quản lý thẻ truy cập.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Token truy cập cho phép một ứng dụng khách như ứng dụng ConSurvViewer hành động thay mặt bạn mà không cần tên người dùng và mật khẩu của bạn. Token có thể đọc dữ liệu không nhạy cảm, ví dụ ảnh và video. Việc token có thể sửa đổi và truy xuất dữ liệu nhạy cảm hay không được chọn khi tạo và không thể thay đổi sau đó. Token không thể đăng nhập, thay đổi tài khoản của bạn hoặc quản lý token truy cập.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Hợp lệ đến</target>
+        <target>Có hiệu lực đến</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Cho phép sửa đổi</target>
+        <target>Được phép sửa đổi</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Cho phép lấy dữ liệu nhạy cảm</target>
+        <target>Được phép truy xuất dữ liệu nhạy cảm</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Tạo ra hiệu bài truy cập</target>
+        <target>Tạo token truy cập</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Sao chép thẻ truy cập mới ngay. Nó không được chiếu lại. Hãy lưu ý rằng danh sách dưới đây chỉ cho biết dấu hiệu này.</target>
+        <target>Hãy sao chép token truy cập mới ngay bây giờ. Token sẽ không được hiển thị lại. Hãy ghi lại cả ID của nó, vì danh sách bên dưới chỉ nhận diện token qua ID.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Ký hiệu truy cập</target>
+        <target>Token truy cập</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Anh vẫn chưa tạo ra một bảng điều khiển truy cập.</target>
+        <target>Bạn chưa tạo token truy cập nào.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Hạn sử dụng</target>
+        <target>Hết hạn</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Cho phép sửa đổi</target>
+        <target>Được phép sửa đổi</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -323,7 +323,7 @@
       </notes>
       <segment state="translated">
         <source>Yes</source>
-        <target>Vâng</target>
+        <target>Có</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Cho phép lấy dữ liệu nhạy cảm</target>
+        <target>Được phép truy xuất dữ liệu nhạy cảm</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Xoá thẻ truy cập</target>
+        <target>Xóa token truy cập</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>ô xem thử</target>
+        <target>bản xem trước</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>ô xem thử lớn</target>
+        <target>bản xem trước lớn</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Bản ghi hình</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Thời điểm</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Tên tệp</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Thời lượng</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Thao tác</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Xem bản ghi hình</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Tải xuống bản ghi hình</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Camera này chưa có bản ghi hình nào.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Số mục mỗi trang</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Trang đầu</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Trang trước</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Trang sau</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Trang cuối</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Chuyển</target>
+        <target>Di chuyển lên</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Chuyển trái</target>
+        <target>Di chuyển sang trái</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Chuyển bên phải</target>
+        <target>Di chuyển sang phải</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Chuyển</target>
+        <target>Di chuyển xuống</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -448,7 +567,7 @@
       </notes>
       <segment state="translated">
         <source>Preview</source>
-        <target>Xem thử</target>
+        <target>Xem trước</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Id</target>
+        <target>ID</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -475,7 +594,7 @@
       </notes>
       <segment state="translated">
         <source>Mode</source>
-        <target>Phương thức</target>
+        <target>Chế độ</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.state">
@@ -484,7 +603,7 @@
       </notes>
       <segment state="translated">
         <source>State</source>
-        <target>Tình trạng</target>
+        <target>Trạng thái</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.options">
@@ -503,7 +622,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Sửa máy ảnh</target>
+        <target>Sửa camera</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>Bỏ máy ảnh</target>
+        <target>Xóa camera</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -523,7 +642,7 @@
       </notes>
       <segment state="translated">
         <source>Add camera</source>
-        <target>Thêm máy ảnh</target>
+        <target>Thêm camera</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
@@ -532,7 +651,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Sửa máy ảnh</target>
+        <target>Sửa camera</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Ví dụ:</target>
+        <target>Ví dụ: Camera cửa ra vào</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>UL luồng</target>
+        <target>URL luồng</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -568,7 +687,18 @@
       </notes>
       <segment state="translated">
         <source>Example: rtsp://example.com</source>
-        <target>Ví dụ: rtsp vội.com</target>
+        <target>Ví dụ: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif">
@@ -577,7 +707,7 @@
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Có thể nhận được lệnh AVIF.</target>
+        <target>Có thể nhận lệnh ONVIF.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>Áp dụng kiểu</target>
+        <target>URL ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Ví dụ: 8000</target>
+        <target>Ví dụ: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -613,7 +743,7 @@
       </notes>
       <segment state="translated">
         <source>Example: admin</source>
-        <target>Ví dụ: Quản trị</target>
+        <target>Ví dụ: admin</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-password">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>Từ khoá ONVIF</target>
+        <target>Mật khẩu ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>Bộ ghi âm</target>
+        <target>Chế độ ghi hình</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Không thu</target>
+        <target>Không ghi hình</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Luôn ghi</target>
+        <target>Luôn ghi hình</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Thu khi chuyển động</target>
+        <target>Ghi hình khi có chuyển động</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -667,7 +797,7 @@
       </notes>
       <segment state="translated">
         <source>Cancel</source>
-        <target>Thôi</target>
+        <target>Hủy</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.save">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Không thu</target>
+        <target>Không ghi hình</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Luôn ghi</target>
+        <target>Luôn ghi hình</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Thu khi chuyển động</target>
+        <target>Ghi hình khi có chuyển động</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Không rõ chế độ thu</target>
+        <target>Chế độ ghi hình không rõ</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Trường thu không sẵn sàng</target>
+        <target>Trạng thái chế độ ghi hình không khả dụng</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>Đang thu</target>
+        <target>Đang ghi hình</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Nghỉ</target>
+        <target>Nhàn rỗi</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>Không sẵn sàng</target>
+        <target>Không khả dụng</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Không rõ trạng thái thu</target>
+        <target>Trạng thái ghi hình không rõ</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>Người dùng- menu:</target>
+        <target>Menu người dùng:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>bỏ đặt</target>
+        <target>chưa đặt</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Chưa xong. Mặc định</target>
+        <target>Chưa đặt. Mặc định:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>thiết lập</target>
+        <target>Cài đặt</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -830,7 +960,7 @@
       </notes>
       <segment state="translated">
         <source>Color scheme</source>
-        <target>Bộ màu</target>
+        <target>Bảng màu</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme.system">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>Định dạng giờ</target>
+        <target>Định dạng thời gian</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>Mỹ</target>
+        <target>Kiểu Mỹ</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Âu Châu</target>
+        <target>Kiểu châu Âu</target>
       </segment>
     </unit>
   </file>

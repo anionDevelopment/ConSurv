@@ -29,11 +29,11 @@ MCP-server, and nothing else.
 Generate an access-token on the settings-page of the web-application (section "Access-tokens"). Its value is shown only
 once. Choose its permissions as narrow as the task of the AI allows:
 
-| Permission                         | Meaning for the AI                                                                                                                          |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| (none)                             | The AI can only use tools which read data which is not sensitive.                                                                           |
-| `IsAllowedToRetrieveSensitiveData` | The AI can additionally use tools which return preview-pictures, the live-stream, the recorded videos or the list of the running processes. |
-| `IsAllowedToModify`                | The AI can additionally use tools which modify data.                                                                                        |
+| Permission                         | Meaning for the AI                                                                                        |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| (none)                             | The AI can only use tools which read data which is not sensitive.                                         |
+| `IsAllowedToRetrieveSensitiveData` | The AI can additionally use tools which return sensitive data. Currently no tool is classified like this. |
+| `IsAllowedToModify`                | The AI can additionally use tools which modify data.                                                      |
 
 A tool-call which exceeds the permissions of the access-token is refused with the status `403`. The description of every tool
 states whether it modifies data and whether it returns sensitive data.
@@ -85,11 +85,11 @@ The following examples show requests to an AI and the tools it uses for them:
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------- |
 | Which cameras exist?                                            | `Camera_Cameras`, `Camera_Camera`                                               | none                                    |
 | When did the camera at the front door detect motion last night? | `Camera_Cameras`, `Camera_GetMotionDetections`                                  | none                                    |
-| Show me what the camera in the garden sees right now.           | `Camera_GetPreview` (returned as image)                                         | sensitive data                          |
-| Which videos were recorded today?                               | `Camera_ListVideos`                                                             | sensitive data                          |
+| Show me what the camera in the garden sees right now.           | `Camera_GetPreview` (returned as image)                                         | none                                    |
+| Which videos were recorded today?                               | `Camera_ListVideosOfCamera`, `Camera_ListVideos`                                | none                                    |
 | Turn the camera in the living-room to the left.                 | `Camera_RunONVIFCommand`                                                        | modify                                  |
 | Switch off the motion-detection of the camera in the garage.    | `Camera_SetMotionDetectionIsEnabled` (requires the role of the camera-managers) | modify                                  |
-| Which processes does the server run for the cameras?            | `Insights_GetRunningProcesses` (requires the role of the camera-managers)       | sensitive data                          |
+| Which processes does the server run for the cameras?            | `Insights_GetRunningProcesses` (requires the role of the camera-managers)       | none                                    |
 
 The complete list of the tools is the answer of `tools/list` (see above); it corresponds to the REST-endpoints of the
 api-specification.

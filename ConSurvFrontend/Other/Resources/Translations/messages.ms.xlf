@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Admin-menu:</target>
+        <target>Menu admin:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Papan dash-board Admin</target>
+        <target>Papan pemuka admin</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Eksekusi profil-foto pengguna dari Gravatar ketika tersedia</target>
+        <target>Gunakan gambar profil pengguna daripada Gravatar apabila tersedia</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -34,7 +34,7 @@
       </notes>
       <segment state="translated">
         <source>Settings</source>
-        <target>Pengaturan</target>
+        <target>Tetapan</target>
       </segment>
     </unit>
     <unit id="admin.user.works">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>penggunanya bekerja!</target>
+        <target>pengguna berfungsi!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Anda mesti diotentikasi untuk tindakan ini.</target>
+        <target>Anda mesti disahkan untuk tindakan ini.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Anda tidak berwenang untuk tindakan ini.</target>
+        <target>Anda tidak dibenarkan untuk tindakan ini.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Situs mata air tidak ditemukan</target>
+        <target>Laman tidak ditemui</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Selamat datang kembali, silakan log masuk</target>
+        <target>Selamat kembali, sila log masuk</target>
       </segment>
     </unit>
     <unit id="username">
@@ -97,7 +97,7 @@
       </notes>
       <segment state="translated">
         <source>Username</source>
-        <target>Namapengguna</target>
+        <target>Nama pengguna</target>
       </segment>
     </unit>
     <unit id="password">
@@ -106,7 +106,7 @@
       </notes>
       <segment state="translated">
         <source>Password</source>
-        <target>Kata Sandi</target>
+        <target>Kata laluan</target>
       </segment>
     </unit>
     <unit id="login.button.submit">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Log masuk dengan penyedia terpilih</target>
+        <target>Log masuk dengan penyedia yang dipilih</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Membiarkan daftar masuk, silakan tunggu...</target>
+        <target>Melengkapkan log masuk, sila tunggu...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Parameter panggilbalik OIDC hilang.</target>
+        <target>Parameter panggil balik OIDC tiada.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Negara OIDC tidak sah. Silakan coba log masuk lagi.</target>
+        <target>State OIDC tidak sah. Sila cuba log masuk semula.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Log masuk gagal. Tolong coba lagi.</target>
+        <target>Log masuk gagal. Sila cuba lagi.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Sebuah token akses memungkinkan klien seperti aplikasi ConSurvViewer bertindak atas nama Anda tanpa nama pengguna dan kata sandi Anda. Ini dapat membaca data yang tidak sensitif. Apakah itu juga dapat memodifikasi dan mengambil data sensitif seperti gambar dan video dipilih ketika itu dihasilkan dan tidak dapat diubah sesudahnya. Ini tidak dapat masuk, mengubah akun Anda atau mengelola token akses.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Token akses membolehkan klien seperti aplikasi ConSurvViewer bertindak bagi pihak anda tanpa nama pengguna dan kata laluan anda. Ia boleh membaca data yang tidak sensitif, contohnya gambar dan video. Sama ada ia juga boleh mengubah suai dan mendapatkan data sensitif dipilih semasa ia dijana dan tidak boleh diubah selepas itu. Ia tidak boleh log masuk, menukar akaun anda atau menguruskan token akses.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Kesahihan sampai sah</target>
+        <target>Sah sehingga</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Dibenarkan untuk dimodifikasi</target>
+        <target>Dibenarkan mengubah suai</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Dibenarkan untuk mendapatkan data sensitif</target>
+        <target>Dibenarkan mendapatkan data sensitif</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>IMDB menghasilkan token akses</target>
+        <target>Jana token akses</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Salin token akses baru sekarang. Ini tidak ditampilkan lagi. Perhatikan pula idnya, daftar di bawah ini mengidentifikasi token hanya oleh idnya.</target>
+        <target>Salin token akses baharu sekarang. Ia tidak dipaparkan lagi. Catat juga id-nya, senarai di bawah mengenal pasti token hanya melalui id-nya.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Kau belum menghasilkan token akses.</target>
+        <target>Anda belum menjana sebarang token akses.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Luput</target>
+        <target>Tamat tempoh</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -304,7 +304,7 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>Tak pernah</target>
+        <target>Tidak pernah</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Dibenarkan untuk dimodifikasi</target>
+        <target>Dibenarkan mengubah suai</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Dibenarkan untuk mendapatkan data sensitif</target>
+        <target>Dibenarkan mendapatkan data sensitif</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -351,7 +351,7 @@
       </notes>
       <segment state="translated">
         <source>Options</source>
-        <target>Opsyen</target>
+        <target>Pilihan</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.delete">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Hapus token akses</target>
+        <target>Padam token akses</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>dipratinjau</target>
+        <target>pratonton</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>praja besar</target>
+        <target>pratonton besar</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Rakaman</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Cap masa</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Nama fail</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Tempoh</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Tindakan</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Lihat rakaman</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Muat turun rakaman</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Tiada rakaman bagi kamera ini.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Entri setiap halaman</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Halaman pertama</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Halaman sebelumnya</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Halaman seterusnya</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Halaman terakhir</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Lanjut</target>
+        <target>Gerak ke atas</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Alih ke kiri</target>
+        <target>Gerak ke kiri</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Bergerak ke kanan</target>
+        <target>Gerak ke kanan</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Alih turun</target>
+        <target>Gerak ke bawah</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -429,7 +548,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom in</source>
-        <target>Zoom in</target>
+        <target>Zum masuk</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -439,7 +558,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom out</source>
-        <target>Zoom keluar</target>
+        <target>Zum keluar</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
@@ -475,7 +594,7 @@
       </notes>
       <segment state="translated">
         <source>Mode</source>
-        <target>Mode</target>
+        <target>Mod</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.state">
@@ -484,7 +603,7 @@
       </notes>
       <segment state="translated">
         <source>State</source>
-        <target>Negara Bagian</target>
+        <target>Keadaan</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.options">
@@ -493,7 +612,7 @@
       </notes>
       <segment state="translated">
         <source>Options</source>
-        <target>Opsyen</target>
+        <target>Pilihan</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.edit">
@@ -503,7 +622,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Kamera edit</target>
+        <target>Edit kamera</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>Kamera Buang</target>
+        <target>Buang kamera</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -523,7 +642,7 @@
       </notes>
       <segment state="translated">
         <source>Add camera</source>
-        <target>Kamera</target>
+        <target>Tambah kamera</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.title">
@@ -532,7 +651,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Kamera edit</target>
+        <target>Edit kamera</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Contoh: Entrance-camera</target>
+        <target>Contoh: Kamera pintu masuk</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Stream-URL</target>
+        <target>URL strim</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Contoh: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Bisa menerima perintah ONVIF.</target>
+        <target>Boleh menerima arahan ONVIF.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ONVIF-URL</target>
+        <target>URL ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -595,7 +725,7 @@
       </notes>
       <segment state="translated">
         <source>Example: http://192.168.1.100:8000</source>
-        <target>Contoh: 8000</target>
+        <target>Contoh: http://192.168.1.100:8000</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ONVIF-Kata Sandi</target>
+        <target>Kata laluan ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>Record-mode</target>
+        <target>Mod rakaman</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>No recording</target>
+        <target>Tiada rakaman</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Catatan selalu</target>
+        <target>Rakam sentiasa</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Catatan pada gerakan</target>
+        <target>Rakam semasa pergerakan</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>No recording</target>
+        <target>Tiada rakaman</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Catatan selalu</target>
+        <target>Rakam sentiasa</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Catatan pada gerakan</target>
+        <target>Rakam semasa pergerakan</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Tidak diketahui</target>
+        <target>Mod rakaman tidak diketahui</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Catatan-state tidak tersedia</target>
+        <target>Keadaan rakaman tidak tersedia</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>Catatan kaki saat ini sedang rekaman</target>
+        <target>Sedang merakam</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Andle</target>
+        <target>Melahu</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Tidak diketahui</target>
+        <target>Keadaan rakaman tidak diketahui</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>User-menu:</target>
+        <target>Menu pengguna:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -776,7 +906,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Halo</target>
+        <target>Helo</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
@@ -785,7 +915,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Halo</target>
+        <target>Helo</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Logkeluar</target>
+        <target>Log keluar</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>[ gambar di hlm</target>
+        <target>tidak ditetapkan</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -812,7 +942,7 @@
       </notes>
       <segment state="translated">
         <source>Not set. Default:</source>
-        <target>Tidak ditetapkan. Default:</target>
+        <target>Tidak ditetapkan. Lalai:</target>
       </segment>
     </unit>
     <unit id="user.settings.title">
@@ -821,7 +951,7 @@
       </notes>
       <segment state="translated">
         <source>settings</source>
-        <target>pengaturan punca</target>
+        <target>tetapan</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>Waktu format</target>
+        <target>Format masa</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Uni Eropa</target>
+        <target>Eropah</target>
       </segment>
     </unit>
   </file>

@@ -7,7 +7,7 @@
       </notes>
       <segment state="translated">
         <source>Admin-menu:</source>
-        <target>Адміністратор-меню:</target>
+        <target>Меню адміністратора:</target>
       </segment>
     </unit>
     <unit id="admindashobardtitle">
@@ -16,7 +16,7 @@
       </notes>
       <segment state="translated">
         <source>Admin dashboard</source>
-        <target>Статус на сервери</target>
+        <target>Панель адміністратора</target>
       </segment>
     </unit>
     <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
@@ -25,7 +25,7 @@
       </notes>
       <segment state="translated">
         <source>Use the profile-pictures of the users from Gravatar when available</source>
-        <target>Використання профілів користувачів від Gravatar при наявності</target>
+        <target>Використовувати зображення профілів користувачів із Gravatar, якщо вони доступні</target>
       </segment>
     </unit>
     <unit id="admin.settings.title">
@@ -43,7 +43,7 @@
       </notes>
       <segment state="translated">
         <source>user works!</source>
-        <target>робота користувача!</target>
+        <target>користувач працює!</target>
       </segment>
     </unit>
     <unit id="admin.users-list.title">
@@ -61,7 +61,7 @@
       </notes>
       <segment state="translated">
         <source>You must be authenticated for this action.</source>
-        <target>Ви повинні бути використані для цієї дії.</target>
+        <target>Для цієї дії потрібна автентифікація.</target>
       </segment>
     </unit>
     <unit id="hint.not-authorized.message">
@@ -70,7 +70,7 @@
       </notes>
       <segment state="translated">
         <source>You are not authorized for this action.</source>
-        <target>Ви не уповноважені на цю дію.</target>
+        <target>У вас немає прав для цієї дії.</target>
       </segment>
     </unit>
     <unit id="siteNotFound">
@@ -79,7 +79,7 @@
       </notes>
       <segment state="translated">
         <source>Site not found</source>
-        <target>Не знайдено</target>
+        <target>Сторінку не знайдено</target>
       </segment>
     </unit>
     <unit id="logingreeting">
@@ -88,7 +88,7 @@
       </notes>
       <segment state="translated">
         <source>Welcome back, please login</source>
-        <target>Зв'язатися з нами</target>
+        <target>З поверненням, будь ласка, увійдіть</target>
       </segment>
     </unit>
     <unit id="username">
@@ -106,7 +106,7 @@
       </notes>
       <segment state="translated">
         <source>Password</source>
-        <target>Логін</target>
+        <target>Пароль</target>
       </segment>
     </unit>
     <unit id="login.button.submit">
@@ -115,7 +115,7 @@
       </notes>
       <segment state="translated">
         <source>Login</source>
-        <target>Логін</target>
+        <target>Увійти</target>
       </segment>
     </unit>
     <unit id="oidc_provider_label">
@@ -124,7 +124,7 @@
       </notes>
       <segment state="translated">
         <source>Login with</source>
-        <target>Увійти</target>
+        <target>Увійти через</target>
       </segment>
     </unit>
     <unit id="oidc_login_button">
@@ -133,7 +133,7 @@
       </notes>
       <segment state="translated">
         <source>Login with selected provider</source>
-        <target>Увійти з вибраним провайдером</target>
+        <target>Увійти через вибраного провайдера</target>
       </segment>
     </unit>
     <unit id="oidc_callback_loading">
@@ -142,7 +142,7 @@
       </notes>
       <segment state="translated">
         <source>Completing login, please wait...</source>
-        <target>Зняття логіну, будь ласка, почекайте...</target>
+        <target>Завершення входу, будь ласка, зачекайте...</target>
       </segment>
     </unit>
     <unit id="oidc_callback_missing_params">
@@ -151,7 +151,7 @@
       </notes>
       <segment state="translated">
         <source>Missing OIDC callback parameters.</source>
-        <target>Параметри зворотного зв'язку OIDC.</target>
+        <target>Відсутні параметри зворотного виклику OIDC.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_state_mismatch">
@@ -160,7 +160,7 @@
       </notes>
       <segment state="translated">
         <source>Invalid OIDC state. Please try logging in again.</source>
-        <target>Недійсний стан OIDC. Будь ласка, спробуйте знову зайти.</target>
+        <target>Недійсний стан OIDC. Будь ласка, спробуйте увійти ще раз.</target>
       </segment>
     </unit>
     <unit id="oidc_callback_exchange_failed">
@@ -169,7 +169,7 @@
       </notes>
       <segment state="translated">
         <source>Login failed. Please try again.</source>
-        <target>Увійти не вдалося. Будь ласка, спробуйте знову.</target>
+        <target>Не вдалося увійти. Будь ласка, спробуйте ще раз.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.title">
@@ -178,7 +178,7 @@
       </notes>
       <segment state="translated">
         <source>Access tokens</source>
-        <target>Доступ до токени</target>
+        <target>Токени доступу</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.description">
@@ -186,8 +186,8 @@
         <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
       </notes>
       <segment state="translated">
-        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive. Whether it can also modify and retrieve sensitive data like pictures and videos is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
-        <target>Від імені користувача та пароля відправляється клієнту як додаток ConSurvViewer. Чи можна читати дані, які не чутливі. Чи можна також змінювати і отримувати конфіденційні дані, такі як фотографії та відео, коли він генерується і не може бути змінено. Не можна ввійти, змінити обліковий запис або керувати токени доступу.</target>
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Токен доступу дозволяє клієнту, наприклад застосунку ConSurvViewer, діяти від вашого імені без вашого імені користувача та пароля. Він може читати неконфіденційні дані, наприклад зображення та відео. Чи може він також змінювати та отримувати конфіденційні дані, вибирається під час створення і пізніше не може бути змінено. Він не може входити в систему, змінювати ваш обліковий запис або керувати токенами доступу.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.name">
@@ -196,7 +196,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Ім'я</target>
+        <target>Назва</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.validuntil">
@@ -205,7 +205,7 @@
       </notes>
       <segment state="translated">
         <source>Valid until</source>
-        <target>Дійсно до</target>
+        <target>Дійсний до</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtomodify">
@@ -214,7 +214,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Допускається зміна</target>
+        <target>Дозволено змінювати</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
@@ -223,7 +223,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Зроблено для отримання конфіденційних даних</target>
+        <target>Дозволено отримувати конфіденційні дані</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generate">
@@ -232,7 +232,7 @@
       </notes>
       <segment state="translated">
         <source>Generate access token</source>
-        <target>Генерувати токени доступу</target>
+        <target>Створити токен доступу</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.generated">
@@ -241,7 +241,7 @@
       </notes>
       <segment state="translated">
         <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
-        <target>Скопіюйте новий доступ до токена зараз. Не показаний знову. Зауважте, що його ідентифікатор ідентифікує лише його ідентифікатором.</target>
+        <target>Скопіюйте новий токен доступу зараз. Його більше не буде показано. Запишіть також його ідентифікатор: список нижче ідентифікує токен лише за ідентифікатором.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.id">
@@ -250,7 +250,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Ід</target>
+        <target>Ідентифікатор</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.value">
@@ -259,7 +259,7 @@
       </notes>
       <segment state="translated">
         <source>Access token</source>
-        <target>Доступ до токени</target>
+        <target>Токен доступу</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.none">
@@ -268,7 +268,7 @@
       </notes>
       <segment state="translated">
         <source>You have not generated an access token yet.</source>
-        <target>Ви ще не генерували доступ.</target>
+        <target>Ви ще не створили жодного токена доступу.</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.name">
@@ -277,7 +277,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Ім'я</target>
+        <target>Назва</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.id">
@@ -286,7 +286,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Ід</target>
+        <target>Ідентифікатор</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.expiredmoment">
@@ -295,7 +295,7 @@
       </notes>
       <segment state="translated">
         <source>Expires</source>
-        <target>Закінчення</target>
+        <target>Спливає</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.never">
@@ -304,7 +304,7 @@
       </notes>
       <segment state="translated">
         <source>Never</source>
-        <target>Ні</target>
+        <target>Ніколи</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.isallowedtomodify">
@@ -313,7 +313,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to modify</source>
-        <target>Допускається зміна</target>
+        <target>Дозволено змінювати</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.yes">
@@ -323,7 +323,7 @@
       </notes>
       <segment state="translated">
         <source>Yes</source>
-        <target>Я</target>
+        <target>Так</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.no">
@@ -342,7 +342,7 @@
       </notes>
       <segment state="translated">
         <source>Allowed to retrieve sensitive data</source>
-        <target>Зроблено для отримання конфіденційних даних</target>
+        <target>Дозволено отримувати конфіденційні дані</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.header.options">
@@ -351,7 +351,7 @@
       </notes>
       <segment state="translated">
         <source>Options</source>
-        <target>Варіанти</target>
+        <target>Параметри</target>
       </segment>
     </unit>
     <unit id="user.settings.accesstokens.delete">
@@ -361,7 +361,7 @@
       </notes>
       <segment state="translated">
         <source>Delete access token</source>
-        <target>Видалити доступ до токени</target>
+        <target>Видалити токен доступу</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt">
@@ -370,7 +370,7 @@
       </notes>
       <segment state="translated">
         <source>preview</source>
-        <target>огляд</target>
+        <target>попередній перегляд</target>
       </segment>
     </unit>
     <unit id="camera-preview.img.alt.large">
@@ -379,7 +379,126 @@
       </notes>
       <segment state="translated">
         <source>large preview</source>
-        <target>великий перегляд</target>
+        <target>великий попередній перегляд</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Записи</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Позначка часу</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Ім'я файлу</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Тривалість</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Дії</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Переглянути запис</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Завантажити запис</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Записів цієї камери немає.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Записів на сторінці</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Перша сторінка</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Попередня сторінка</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Наступна сторінка</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Остання сторінка</target>
       </segment>
     </unit>
     <unit id="camera.button.move-up">
@@ -389,7 +508,7 @@
       </notes>
       <segment state="translated">
         <source>Move up</source>
-        <target>Перемістити</target>
+        <target>Вгору</target>
       </segment>
     </unit>
     <unit id="camera.button.move-left">
@@ -399,7 +518,7 @@
       </notes>
       <segment state="translated">
         <source>Move left</source>
-        <target>Перемістити зліва</target>
+        <target>Ліворуч</target>
       </segment>
     </unit>
     <unit id="camera.button.move-right">
@@ -409,7 +528,7 @@
       </notes>
       <segment state="translated">
         <source>Move right</source>
-        <target>Перемістити право</target>
+        <target>Праворуч</target>
       </segment>
     </unit>
     <unit id="camera.button.move-down">
@@ -419,7 +538,7 @@
       </notes>
       <segment state="translated">
         <source>Move down</source>
-        <target>Переміщення</target>
+        <target>Вниз</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-in">
@@ -429,7 +548,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom in</source>
-        <target>Зомбі в</target>
+        <target>Збільшити</target>
       </segment>
     </unit>
     <unit id="camera.button.zoom-out">
@@ -439,7 +558,7 @@
       </notes>
       <segment state="translated">
         <source>Zoom out</source>
-        <target>Зомбі</target>
+        <target>Зменшити</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.preview">
@@ -448,7 +567,7 @@
       </notes>
       <segment state="translated">
         <source>Preview</source>
-        <target>Огляд</target>
+        <target>Попередній перегляд</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.id">
@@ -457,7 +576,7 @@
       </notes>
       <segment state="translated">
         <source>Id</source>
-        <target>Ід</target>
+        <target>Ідентифікатор</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.name">
@@ -466,7 +585,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Ім'я</target>
+        <target>Назва</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.mode">
@@ -475,7 +594,7 @@
       </notes>
       <segment state="translated">
         <source>Mode</source>
-        <target>Режими</target>
+        <target>Режим</target>
       </segment>
     </unit>
     <unit id="cameras-list.header.state">
@@ -493,7 +612,7 @@
       </notes>
       <segment state="translated">
         <source>Options</source>
-        <target>Варіанти</target>
+        <target>Параметри</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.edit">
@@ -503,7 +622,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Редагування камери</target>
+        <target>Редагувати камеру</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.remove">
@@ -513,7 +632,7 @@
       </notes>
       <segment state="translated">
         <source>Remove camera</source>
-        <target>Видалити камери</target>
+        <target>Видалити камеру</target>
       </segment>
     </unit>
     <unit id="cameras-list.button.add">
@@ -532,7 +651,7 @@
       </notes>
       <segment state="translated">
         <source>Edit camera</source>
-        <target>Редагування камери</target>
+        <target>Редагувати камеру</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name">
@@ -541,7 +660,7 @@
       </notes>
       <segment state="translated">
         <source>Name</source>
-        <target>Ім'я</target>
+        <target>Назва</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.name.placeholder">
@@ -550,7 +669,7 @@
       </notes>
       <segment state="translated">
         <source>Example: Entrance-camera</source>
-        <target>Приклад: Вхідна камера</target>
+        <target>Приклад: камера входу</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url">
@@ -559,7 +678,7 @@
       </notes>
       <segment state="translated">
         <source>Stream-URL</source>
-        <target>Потоки-УРЛ</target>
+        <target>URL потоку</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.stream-url.placeholder">
@@ -571,13 +690,24 @@
         <target>Приклад: rtsp://example.com</target>
       </segment>
     </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
     <unit id="edit-camera-dialog.field.onvif">
       <notes>
         <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
       </notes>
       <segment state="translated">
         <source>Can receive ONVIF-commands.</source>
-        <target>Чи можна отримати ONVIF-команди.</target>
+        <target>Може приймати команди ONVIF.</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url">
@@ -586,7 +716,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-URL</source>
-        <target>ОНВІФ-УРЛ</target>
+        <target>URL ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-url.placeholder">
@@ -604,7 +734,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Username</source>
-        <target>ONVIF-Ім'я користувача</target>
+        <target>Ім'я користувача ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.onvif-username.placeholder">
@@ -622,7 +752,7 @@
       </notes>
       <segment state="translated">
         <source>ONVIF-Password</source>
-        <target>ОНВІФ-Пас</target>
+        <target>Пароль ONVIF</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.field.record-mode">
@@ -631,7 +761,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode</source>
-        <target>Запис-моде</target>
+        <target>Режим запису</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.no-recording">
@@ -640,7 +770,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Немає запису</target>
+        <target>Без запису</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-always">
@@ -649,7 +779,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Запис завжди</target>
+        <target>Записувати завжди</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.record-mode.record-on-movements">
@@ -658,7 +788,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Запис на рухи</target>
+        <target>Записувати при русі</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.cancel">
@@ -667,7 +797,7 @@
       </notes>
       <segment state="translated">
         <source>Cancel</source>
-        <target>Зареєструватися</target>
+        <target>Скасувати</target>
       </segment>
     </unit>
     <unit id="edit-camera-dialog.button.save">
@@ -685,7 +815,7 @@
       </notes>
       <segment state="translated">
         <source>No recording</source>
-        <target>Немає запису</target>
+        <target>Без запису</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-always">
@@ -694,7 +824,7 @@
       </notes>
       <segment state="translated">
         <source>Record always</source>
-        <target>Запис завжди</target>
+        <target>Записувати завжди</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.record-on-movements">
@@ -703,7 +833,7 @@
       </notes>
       <segment state="translated">
         <source>Record on movements</source>
-        <target>Запис на рухи</target>
+        <target>Записувати при русі</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.unknown">
@@ -712,7 +842,7 @@
       </notes>
       <segment state="translated">
         <source>Record-mode unknown</source>
-        <target>Рекорд-моде невідомо</target>
+        <target>Режим запису невідомий</target>
       </segment>
     </unit>
     <unit id="record-mode-indicator.tooltip.not-available">
@@ -721,7 +851,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state not available</source>
-        <target>Запис не доступний</target>
+        <target>Стан запису недоступний</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.currently-recording">
@@ -730,7 +860,7 @@
       </notes>
       <segment state="translated">
         <source>Currently recording</source>
-        <target>В даний час запис</target>
+        <target>Зараз триває запис</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.idle">
@@ -739,7 +869,7 @@
       </notes>
       <segment state="translated">
         <source>Idle</source>
-        <target>Сонце</target>
+        <target>Очікування</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.not-available">
@@ -749,7 +879,7 @@
       </notes>
       <segment state="translated">
         <source>Not available</source>
-        <target>Не доступний</target>
+        <target>Недоступно</target>
       </segment>
     </unit>
     <unit id="record-state-indicator.tooltip.unknown">
@@ -758,7 +888,7 @@
       </notes>
       <segment state="translated">
         <source>Record-state unknown</source>
-        <target>Невідома інформація</target>
+        <target>Стан запису невідомий</target>
       </segment>
     </unit>
     <unit id="user.menu.title">
@@ -767,7 +897,7 @@
       </notes>
       <segment state="translated">
         <source>User-menu:</source>
-        <target>Користувач-меню:</target>
+        <target>Меню користувача:</target>
       </segment>
     </unit>
     <unit id="user.dashboard.greeting">
@@ -776,7 +906,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Привіт</target>
+        <target>Вітаємо</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.greeting">
@@ -785,7 +915,7 @@
       </notes>
       <segment state="translated">
         <source>Hello</source>
-        <target>Привіт</target>
+        <target>Вітаємо</target>
       </segment>
     </unit>
     <unit id="user.icon.menu.logout">
@@ -794,7 +924,7 @@
       </notes>
       <segment state="translated">
         <source>Logout</source>
-        <target>Зареєструватися</target>
+        <target>Вийти</target>
       </segment>
     </unit>
     <unit id="user.settings.unset">
@@ -803,7 +933,7 @@
       </notes>
       <segment state="translated">
         <source>unset</source>
-        <target>непристойна</target>
+        <target>не встановлено</target>
       </segment>
     </unit>
     <unit id="user.settings.notset">
@@ -830,7 +960,7 @@
       </notes>
       <segment state="translated">
         <source>Color scheme</source>
-        <target>Кольори</target>
+        <target>Кольорова схема</target>
       </segment>
     </unit>
     <unit id="user.settings.colorscheme.system">
@@ -839,7 +969,7 @@
       </notes>
       <segment state="translated">
         <source>System</source>
-        <target>Система</target>
+        <target>Системна</target>
       </segment>
     </unit>
     <unit id="user.settings.language">
@@ -848,7 +978,7 @@
       </notes>
       <segment state="translated">
         <source>Language</source>
-        <target>Українська</target>
+        <target>Мова</target>
       </segment>
     </unit>
     <unit id="user.settings.timeformat">
@@ -858,7 +988,7 @@
       </notes>
       <segment state="translated">
         <source>Time format</source>
-        <target>Формат</target>
+        <target>Формат часу</target>
       </segment>
     </unit>
     <unit id="time_format_iso8601">
@@ -876,7 +1006,7 @@
       </notes>
       <segment state="translated">
         <source>American</source>
-        <target>Американський</target>
+        <target>американський</target>
       </segment>
     </unit>
     <unit id="time_format_european">
@@ -885,7 +1015,7 @@
       </notes>
       <segment state="translated">
         <source>European</source>
-        <target>Європейська</target>
+        <target>європейський</target>
       </segment>
     </unit>
   </file>

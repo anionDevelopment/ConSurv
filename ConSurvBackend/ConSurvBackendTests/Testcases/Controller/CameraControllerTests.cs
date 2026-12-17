@@ -174,13 +174,14 @@ namespace ConSurvBackend.Tests.Testcases.Controller
             {
                 CameraId = cameraId,
                 Name = "Updated camera",
-                VideoInformationDTO = new VideoInformationDTO
+                VideoInformationDTO = new UpdateVideoInformationDTO
                 {
                     StreamURL = "rtsp://updated.example.com/stream",
                     SupportsPTZViaONVIF = false,
                 },
                 RecordModeDTO = new RecordModeDTO { RecordMode = nameof(RecordAlways) },
             };
+            cameraServiceMock.Setup(mock => mock.GetCameraById(cameraId)).Returns(new Camera(cameraId, "Camera"));
             cameraServiceMock.Setup(mock => mock.UpdateCamera(It.Is<Camera>(c => c.Id == cameraId)));
             CameraController controller = new CameraController(ServerLog.GetTransientLog(), persistence.Object, cameraServiceMock.Object, runtimeData.Object);
 
@@ -190,6 +191,7 @@ namespace ConSurvBackend.Tests.Testcases.Controller
             // assert
             OkResult? okResult = actualResult as OkResult;
             Assert.IsNotNull(okResult);
+            cameraServiceMock.Verify(mock => mock.GetCameraById(cameraId), Times.Once);
             cameraServiceMock.Verify(mock => mock.UpdateCamera(It.Is<Camera>(c => c.Id == cameraId)), Times.Once);
             cameraServiceMock.VerifyNoOtherCalls();
         }
@@ -277,6 +279,51 @@ namespace ConSurvBackend.Tests.Testcases.Controller
             Assert.AreEqual(videos, okObjectResult.Value);
             cameraServiceMock.Verify(mock => mock.GetVideos(), Times.Once);
             cameraServiceMock.VerifyNoOtherCalls();
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public void TestListVideosOfCamera()
+        {
+            // arrange
+            Mock<IBusinessLogicService> cameraServiceMock = new Mock<IBusinessLogicService>(MockBehavior.Strict);
+            VideoFileDTO video = new VideoFileDTO("video1.mp4", DateTimeOffset.UtcNow, 600);
+            cameraServiceMock.Setup(mock => mock.GetVideosOfCamera("camera1")).Returns(new List<VideoFileDTO> { video });
+            cameraServiceMock.Setup(mock => mock.GetVideosOfCamera("DoesNotExist")).Throws(new KeyNotFoundException());
+            CameraController controller = new CameraController(ServerLog.GetTransientLog(), new Mock<IPersistence>().Object, cameraServiceMock.Object, new Mock<IRuntimeData>(MockBehavior.Strict).Object);
+
+            // act
+            OkObjectResult? result = controller.ListVideosOfCamera("camera1") as OkObjectResult;
+            IActionResult resultForUnknownCamera = controller.ListVideosOfCamera("DoesNotExist");
+
+            // assert
+            Assert.IsNotNull(result);
+            CollectionAssert.AreEqual(new VideoFileDTO[] { video }, (VideoFileDTO[])result.Value!);
+            Assert.IsInstanceOfType<NotFoundResult>(resultForUnknownCamera);
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public void TestDownloadVideo()
+        {
+            // arrange
+            Mock<IBusinessLogicService> cameraServiceMock = new Mock<IBusinessLogicService>(MockBehavior.Strict);
+            using System.IO.MemoryStream content = new System.IO.MemoryStream(new byte[] { 1, 2, 3 });
+            cameraServiceMock.Setup(mock => mock.GetVideo("camera1", "video1.mp4")).Returns(content);
+            cameraServiceMock.Setup(mock => mock.GetVideo("camera1", "DoesNotExist.mp4")).Throws(new KeyNotFoundException());
+            CameraController controller = new CameraController(ServerLog.GetTransientLog(), new Mock<IPersistence>().Object, cameraServiceMock.Object, new Mock<IRuntimeData>(MockBehavior.Strict).Object);
+
+            // act
+            FileStreamResult? result = controller.DownloadVideo("camera1", "video1.mp4") as FileStreamResult;
+            IActionResult resultForUnknownFile = controller.DownloadVideo("camera1", "DoesNotExist.mp4");
+
+            // assert
+            Assert.IsNotNull(result);
+            Assert.AreSame(content, result.FileStream);
+            Assert.AreEqual("video/mp4", result.ContentType);
+            Assert.AreEqual("video1.mp4", result.FileDownloadName);
+            Assert.IsTrue(result.EnableRangeProcessing);
+            Assert.IsInstanceOfType<NotFoundResult>(resultForUnknownFile);
         }
 
         [TestMethod]

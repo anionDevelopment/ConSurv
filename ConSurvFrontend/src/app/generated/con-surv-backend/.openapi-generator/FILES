@@ -31,9 +31,11 @@ model/profilePictureDTO.ts
 model/recordModeDTO.ts
 model/recordStateDTO.ts
 model/updateCameraDTO.ts
+model/updateVideoInformationDTO.ts
 model/userAccessTokenDTO.ts
 model/userInformationDTO.ts
 model/userPreferencesDTO.ts
+model/videoFileDTO.ts
 model/videoInformationDTO.ts
 param.ts
 provide-api.ts

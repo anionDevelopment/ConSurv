@@ -28,13 +28,12 @@ namespace ConSurvBackend.Core.Model.Base
 
         /// <summary>
         /// Creates a <see cref="ProcessInformationDTO"/> snapshot of this instance suitable for
-        /// transfer to clients. Basic-auth passwords in the command-line argument are escaped
-        /// before being included in the DTO.
+        /// transfer to clients. The command-line argument is not included, because it contains the stream-URL of a camera.
         /// </summary>
         /// <returns>A DTO representing the current state of this process.</returns>
         public ProcessInformationDTO ToDTO()
         {
-            return new ProcessInformationDTO(this.Purpose, this.ProcessId,(uint)this.ExternalProgramExecutor.ProcessId, this.ExternalProgramExecutor.Configuration.Program, Misc.Utilities.EscapeBasicAuthPasswords(this.ExternalProgramExecutor.Configuration.Argument));
+            return new ProcessInformationDTO(this.Purpose, this.ProcessId,(uint)this.ExternalProgramExecutor.ProcessId, this.ExternalProgramExecutor.Configuration.Program);
         }
     }
 }

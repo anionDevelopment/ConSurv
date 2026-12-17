@@ -30,14 +30,14 @@ An action which modifies data SHALL require the permission `IsAllowedToModify`.
 ### Requirement: An action returns sensitive data only if it is marked so
 
 An action SHALL be treated as returning sensitive data only if it is marked with `RetrievesSensitiveData` (an attribute
-of GRYLibrary). Such an action SHALL require the permission `IsAllowedToRetrieveSensitiveData`. The marked actions are
-the preview-picture of a camera, the live-stream, the list, the preview and the download of the recorded videos and the
-list of the running processes.
+of GRYLibrary). Such an action SHALL require the permission `IsAllowedToRetrieveSensitiveData`. No
+action of the api is marked currently, because none of them returns data which is considered as sensitive: neither the
+preview-pictures, the live-stream and the recorded videos nor the list of the running processes.
 
 #### Scenario: A token without the permission to retrieve sensitive data requests sensitive data
 
-- **WHEN** a request to an action which is marked with `RetrievesSensitiveData` (for example the live-stream) contains a
-  token with `IsAllowedToRetrieveSensitiveData` = `false`
+- **WHEN** a request to an action which is marked with `RetrievesSensitiveData` contains a token with
+  `IsAllowedToRetrieveSensitiveData` = `false`
 - **THEN** the request is answered with 403
 
 ### Requirement: The permissions are chosen once

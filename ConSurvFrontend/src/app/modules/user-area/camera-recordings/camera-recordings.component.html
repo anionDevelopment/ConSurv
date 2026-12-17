@@ -1,0 +1,35 @@
+<h2 i18n="@@camera-recordings.title">Recordings</h2>
+@if (recordings.data.length > 0) {
+<table mat-table [dataSource]="recordings" matSort matSortActive="timestamp" matSortDirection="desc" matSortDisableClear>
+  <ng-container matColumnDef="timestamp">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header i18n="@@camera-recordings.header.timestamp">Timestamp</th>
+    <td mat-cell *matCellDef="let element">
+      <app-timestamp [timestamp]="element.timestamp" [timeFormat]="preferences.timeFormat"></app-timestamp>
+    </td>
+  </ng-container>
+  <ng-container matColumnDef="filename">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header i18n="@@camera-recordings.header.filename">Filename</th>
+    <td mat-cell *matCellDef="let element">{{element.filename}}</td>
+  </ng-container>
+  <ng-container matColumnDef="duration">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header i18n="@@camera-recordings.header.duration">Duration</th>
+    <td mat-cell *matCellDef="let element">{{formatDuration(element.durationInSeconds)}}</td>
+  </ng-container>
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef i18n="@@camera-recordings.header.actions">Actions</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button class="view-recording" [disabled]="isBeingLoaded(element)" (click)="viewRecording(element)" aria-label="View recording" i18n-aria-label="@@camera-recordings.button.view" matTooltip="View recording" i18n-matTooltip="@@camera-recordings.button.view">
+        <mat-icon>play_arrow</mat-icon>
+      </button>
+      <button mat-icon-button class="download-recording" [disabled]="isBeingLoaded(element)" (click)="downloadRecording(element)" aria-label="Download recording" i18n-aria-label="@@camera-recordings.button.download" matTooltip="Download recording" i18n-matTooltip="@@camera-recordings.button.download">
+        <mat-icon>download</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+<mat-paginator [pageSize]="25" [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+} @else if (recordingsAreLoaded) {
+<p class="no-recordings" i18n="@@camera-recordings.none">There are no recordings of this camera.</p>
+}

@@ -140,7 +140,7 @@ namespace ConSurvBackend.Tests.Testcases.Controller
                 JsonObject listVideos = (JsonObject)tools.Single(tool => (string)tool!["name"]! == "Camera_ListVideos")!;
                 Assert.IsTrue((bool)listVideos["annotations"]!["readOnlyHint"]!);
                 StringAssert.Contains((string)listVideos["description"]!, "GET /API/v");
-                StringAssert.Contains((string)listVideos["description"]!, "This tool returns sensitive data.");
+                Assert.IsFalse(((string)listVideos["description"]!).Contains("This tool returns sensitive data."));
 
                 JsonObject runONVIFCommand = (JsonObject)tools.Single(tool => (string)tool!["name"]! == "Camera_RunONVIFCommand")!;
                 Assert.IsFalse((bool)runONVIFCommand["annotations"]!["readOnlyHint"]!);
@@ -189,20 +189,16 @@ namespace ConSurvBackend.Tests.Testcases.Controller
                 using IntegrationTestFramework testFramework = StartServer();
                 User user = CreateUser(testFramework);
                 using HttpClient clientWithoutPermissions = GetClientWithUserAccessToken(testFramework, user, false, false);
-                using HttpClient clientWhichMayRetrieveSensitiveData = GetClientWithUserAccessToken(testFramework, user, false, true);
                 JsonObject onvifCommandArguments = new JsonObject() { ["cameraId"] = "DoesNotExist", ["onvifCommandDTO"] = new JsonObject() { ["commandType"] = "Zoom", ["direction"] = "ZoomIn" } };
 
                 // act
                 JsonObject camerasResult = CallTool(testFramework, clientWithoutPermissions, "Camera_Cameras", new JsonObject());
-                JsonObject listVideosResultWithoutPermission = CallTool(testFramework, clientWithoutPermissions, "Camera_ListVideos", new JsonObject());
-                JsonObject listVideosResultWithPermission = CallTool(testFramework, clientWhichMayRetrieveSensitiveData, "Camera_ListVideos", new JsonObject());
-                JsonObject modifyingResultWithoutPermission = CallTool(testFramework, clientWhichMayRetrieveSensitiveData, "Camera_RunONVIFCommand", onvifCommandArguments);
+                JsonObject listVideosResult = CallTool(testFramework, clientWithoutPermissions, "Camera_ListVideos", new JsonObject());
+                JsonObject modifyingResultWithoutPermission = CallTool(testFramework, clientWithoutPermissions, "Camera_RunONVIFCommand", onvifCommandArguments);
 
                 // assert
                 Assert.IsFalse((bool)camerasResult["isError"]!, camerasResult.ToJsonString());
-                Assert.IsTrue((bool)listVideosResultWithoutPermission["isError"]!);
-                StringAssert.Contains(GetText(listVideosResultWithoutPermission), "403");
-                Assert.IsFalse((bool)listVideosResultWithPermission["isError"]!, listVideosResultWithPermission.ToJsonString());
+                Assert.IsFalse((bool)listVideosResult["isError"]!, listVideosResult.ToJsonString());
                 Assert.IsTrue((bool)modifyingResultWithoutPermission["isError"]!);
                 StringAssert.Contains(GetText(modifyingResultWithoutPermission), "403");
             }
