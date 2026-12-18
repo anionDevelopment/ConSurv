@@ -17,11 +17,8 @@ const cameraWithAnOwnPage = {
     cameraId: '00000000-0000-0000-0000-000000000201',
     name: 'Entrance',
     videoInformationDTO: {
-        streamURL: 'rtsp://camera.example.local/entrance',
         supportsPTZViaONVIF: true,
-        onvifUrl: 'http://camera.example.local/onvif',
-        onvifUsername: 'Exampleuser',
-        onvifPassword: null
+        onvifUsername: 'Exampleuser'
     },
     recordModeDTO: { recordMode: 'RecordAlways' },
     recordStateDTO: { recordState: 'CurrentlyRecording' }
@@ -35,15 +32,21 @@ const cameraWhichIsNotRecording = {
     cameraId: '00000000-0000-0000-0000-000000000202',
     name: 'Parking-lot',
     videoInformationDTO: {
-        streamURL: 'rtsp://camera.example.local/parking-lot',
         supportsPTZViaONVIF: false,
-        onvifUrl: null,
-        onvifUsername: null,
-        onvifPassword: null
+        onvifUsername: null
     },
     recordModeDTO: { recordMode: 'NoRecording' },
     recordStateDTO: { recordState: 'Idle' }
 };
+
+/*
+ * The recordings of the camera which has an own page. The moments are fixed, because they are displayed.
+ */
+const recordingsOfTheCameraWithAnOwnPage = [
+    { filename: 'Camera_Entrance_2026-01-01-10-20-00.mp4', timestamp: '2026-01-01T10:20:00+00:00', durationInSeconds: 600 },
+    { filename: 'Camera_Entrance_2026-01-01-10-10-00.mp4', timestamp: '2026-01-01T10:10:00+00:00', durationInSeconds: 600 },
+    { filename: 'Camera_Entrance_2026-01-01-10-00-00.mp4', timestamp: '2026-01-01T10:00:00+00:00', durationInSeconds: 600 }
+];
 
 export const idOfTheCameraWithAnOwnPage: string = cameraWithAnOwnPage.cameraId;
 
@@ -56,6 +59,7 @@ export const idOfTheCameraWithAnOwnPage: string = cameraWithAnOwnPage.cameraId;
 export async function simulateCameras(page: Page): Promise<void> {
     await respondWith(page, '**/API/v3/CameraController/Cameras', [cameraWithAnOwnPage, cameraWhichIsNotRecording]);
     await respondWith(page, `**/API/v3/CameraController/Camera/${idOfTheCameraWithAnOwnPage}`, cameraWithAnOwnPage);
+    await respondWith(page, `**/API/v3/CameraController/ListVideosOfCamera/${idOfTheCameraWithAnOwnPage}`, recordingsOfTheCameraWithAnOwnPage);
     /* This endpoint does not return an object but the image itself, encoded as base64. */
     await respondWith(page, '**/API/v3/CameraController/GetPreview/*', previewImageAsBase64);
 }

@@ -48,26 +48,26 @@ namespace ConSurvBackend.Core.Controller
         /// <summary>
         /// Returns the color-scheme which the currently authenticated user chose.
         /// </summary>
-        /// <returns>200 OK with a <see cref="StringValueDTO"/> containing "system", "light" or "dark". A user who did not choose a color-scheme yet gets "system", which follows the setting of the operating-system of that user.</returns>
+        /// <returns>200 OK with an <see cref="OptionalStringValueDTO"/> containing "system", "light" or "dark", or no value if the user did not choose a color-scheme; which color-scheme applies then is decided by the client.</returns>
         [Authenticate]
         [HttpGet]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(StringValueDTO))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OptionalStringValueDTO))]
         [Route(nameof(GetTheme))]
         public IActionResult GetTheme()
         {
-            return this.Ok(new StringValueDTO() { Value = this._BusinessLogicService.GetThemeOfUser(this.GetUser().Id) });
+            return this.Ok(new OptionalStringValueDTO() { Value = this._BusinessLogicService.GetThemeOfUser(this.GetUser().Id) });
         }
 
         /// <summary>
         /// Sets the color-scheme of the currently authenticated user, so that the choice is available again on another device and after a new login.
         /// </summary>
-        /// <param name="theme">The color-scheme to store: "system", "light" or "dark".</param>
-        /// <returns>200 OK if the color-scheme was stored.</returns>
+        /// <param name="theme">The color-scheme to store: "system", "light" or "dark". Without a value the color-scheme of the user is removed, so that the user has not chosen one anymore.</param>
+        /// <returns>200 OK if the color-scheme was stored or removed.</returns>
         [Authenticate]
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [Route(nameof(SetTheme))]
-        public IActionResult SetTheme([FromBody] StringValueDTO theme)
+        public IActionResult SetTheme([FromBody] OptionalStringValueDTO theme)
         {
             this._BusinessLogicService.SetThemeOfUser(this.GetUser().Id, theme.Value);
             return this.Ok();
@@ -76,20 +76,21 @@ namespace ConSurvBackend.Core.Controller
         /// <summary>
         /// Returns the preferences which the currently authenticated user chose for themselves.
         /// </summary>
-        /// <returns>200 OK with a <see cref="UserPreferencesDTO"/>. A user who did not choose a time-format gets "Iso8601".</returns>
+        /// <returns>200 OK with a <see cref="UserPreferencesDTO"/>. A preference which the user did not choose is <see langword="null"/>; which value applies then is decided by the client.</returns>
         [Authenticate]
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UserPreferencesDTO))]
         [Route(nameof(GetUserPreferences))]
         public IActionResult GetUserPreferences()
         {
-            return this.Ok(new UserPreferencesDTO(this._BusinessLogicService.GetTimeFormatOfUser(this.GetUser().Id).ToString()));
+            string userId = this.GetUser().Id;
+            return this.Ok(new UserPreferencesDTO(this._BusinessLogicService.GetTimeFormatOfUser(userId)?.ToString(), this._BusinessLogicService.GetCultureOfUser(userId)));
         }
 
         /// <summary>
         /// Sets the preferences of the currently authenticated user.
         /// </summary>
-        /// <param name="preferences">The preferences to store. The time-format is "Iso8601", "American" or "European".</param>
+        /// <param name="preferences">The preferences to store. The time-format is "Iso8601", "American" or "European". The culture is a culture-identifier like "en" or "de-AT". A preference which is <see langword="null"/> is removed, so that the user has not chosen a value for it anymore.</param>
         /// <returns>200 OK if the preferences were stored.</returns>
         [Authenticate]
         [HttpPut]
@@ -97,7 +98,8 @@ namespace ConSurvBackend.Core.Controller
         [Route(nameof(SetUserPreferences))]
         public IActionResult SetUserPreferences([FromBody] UserPreferencesDTO preferences)
         {
-            this._BusinessLogicService.SetTimeFormatOfUser(this.GetUser().Id, preferences.TimeFormat);
+            string userId = this.GetUser().Id;
+            this._BusinessLogicService.SetPreferencesOfUser(userId, preferences.TimeFormat, preferences.Culture);
             return this.Ok();
         }
 
@@ -235,7 +237,7 @@ namespace ConSurvBackend.Core.Controller
         [PreventResponseBodyLog]
         public IActionResult GenerateAccessToken([FromBody] GenerateUserAccessTokenDTO request)
         {
-            Model.BusinessTypes.GeneratedUserAccessToken generated = this._BusinessLogicService.GenerateUserAccessToken(this.GetUser().Id, request.Name, request.ExpiredMoment);
+            Model.BusinessTypes.GeneratedUserAccessToken generated = this._BusinessLogicService.GenerateUserAccessToken(this.GetUser().Id, request.Name, request.ExpiredMoment, new AccessTokenPermissions(request.IsAllowedToModify, request.IsAllowedToRetrieveSensitiveData));
             return this.Ok(new GeneratedUserAccessTokenDTO(UserAccessTokenDTO.From(generated.Token), generated.Value));
         }
 

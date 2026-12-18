@@ -8,6 +8,7 @@ import { TimestampComponent } from './timestamp/timestamp.component';
 import { UserDashboardComponent } from './user-dashboard/user-dashboard.component';
 import { UserDisplayNameComponent } from './user-display-name/user-display-name.component';
 import { UserSettingsComponent } from './user-settings/user-settings.component';
+import { UserSettingComponent } from './user-setting/user-setting.component';
 import { CamerasListComponent } from './cameras-list/cameras-list.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
@@ -20,6 +21,8 @@ import { UserIconComponent } from './user-icon/user-icon.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatPaginatorModule } from '@angular/material/paginator';
 import { RecordModeIndicatorComponent } from "./record-mode-indicator/record-mode-indicator.component";
 import { RecordStateIndicatorComponent } from './record-state-indicator/record-state-indicator.component';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -29,6 +32,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
+import { CameraRecordingsComponent } from './camera-recordings/camera-recordings.component';
 import { CameraPreviewComponent } from './camera-preview/camera-preview.component';
 import { AccessTokensComponent } from './access-tokens/access-tokens.component';
 
@@ -38,12 +42,14 @@ import { AccessTokensComponent } from './access-tokens/access-tokens.component';
     CameraComponent,
     CamerasListComponent,
     CameraPreviewComponent,
+    CameraRecordingsComponent,
     EditCameraDialogComponent,
     UserIconComponent,
     ProfilePictureComponent,
     UserAreaContainerComponent,
     UserDashboardComponent,
     UserDisplayNameComponent,
+    UserSettingComponent,
     UserSettingsComponent,
     AccessTokensComponent,
     RecordModeIndicatorComponent,
@@ -65,6 +71,8 @@ import { AccessTokensComponent } from './access-tokens/access-tokens.component';
     MatDialogModule,
     MatIconModule,
     MatTableModule,
+    MatSortModule,
+    MatPaginatorModule,
     MatSidenavModule,
     MatButtonModule,
     MatTabsModule,

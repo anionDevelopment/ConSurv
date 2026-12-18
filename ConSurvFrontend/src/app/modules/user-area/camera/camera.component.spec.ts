@@ -42,6 +42,7 @@ describe('CameraComponent', () => {
               cameraId: "1",
               name: "camera",
             }),
+            aPIV3CameraControllerListVideosOfCameraCameraIdGet: () => of([]),
           }
         },
         {
@@ -91,6 +92,11 @@ describe('CameraComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should show the recordings of the camera', () => {
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-camera-recordings')).not.toBeNull();
   });
 
   it('should add the access-token to the requests of the player only as long as the component exists', () => {

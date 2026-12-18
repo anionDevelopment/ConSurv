@@ -2,7 +2,7 @@
 
 ConSurvBackend is the backend for ConSurv.
 
-The version of the OpenAPI document: v3.0.43
+The version of the OpenAPI document: v3.0.44
 
 ## Building
 

@@ -1,3 +1,4 @@
+using GRYLibrary.Core.APIServer.Utilities;
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Model.Base;
@@ -31,6 +32,7 @@ namespace ConSurvBackend.Core.Services
     public class BusinessLogicService : IBusinessLogicService
     {
         private static readonly SemaphoreSlim _Semaphore = new SemaphoreSlim(1, 1);
+        private const int _AmountOfRecordingsWhichAreReadAtTheSameTime = 8;
         private readonly IGRYLog _Log;
         private readonly IAuthenticationService<User> _AuthenticationService;
         private readonly IPersistence _Persistence;
@@ -42,7 +44,7 @@ namespace ConSurvBackend.Core.Services
         private readonly IApplicationConstants<Constants.CodeUnitSpecificConstants> _Constants;
 
         /// <inheritdoc />
-        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment)
+        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment, AccessTokenPermissions permissions)
         {
             string? trimmedName = string.IsNullOrWhiteSpace(name) ? null : name.Trim();
             if (trimmedName != null && Constants.CodeUnitSpecificConstants.UserAccessTokenMaximalNameLength < trimmedName.Length)
@@ -54,9 +56,9 @@ namespace ConSurvBackend.Core.Services
                 throw new BadRequestException("The expiration-moment of an access-token must be in the future.");
             }
             string value = GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(Constants.CodeUnitSpecificConstants.UserAccessTokenPrefix, Constants.CodeUnitSpecificConstants.UserAccessTokenAmountOfRandomCharacters);
-            UserAccessToken token = new UserAccessToken(GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(), userId, trimmedName, HashUserAccessTokenValue(value), expiredMoment);
+            UserAccessToken token = new UserAccessToken(GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(), userId, trimmedName, HashUserAccessTokenValue(value), expiredMoment, permissions);
             this._Persistence.AddUserAccessToken(token);
-            this._AuditLog.Logger.Log($"User with id {userId} generated the access-token with id {token.Id}.", LogLevel.Information);
+            this._AuditLog.Logger.Log($"User with id {userId} generated the access-token with id {token.Id} (allowed to modify: {permissions.IsAllowedToModify}, allowed to retrieve sensitive data: {permissions.IsAllowedToRetrieveSensitiveData}).", LogLevel.Information);
             return new GeneratedUserAccessToken(token, value);
         }
 
@@ -99,21 +101,26 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public string GetThemeOfUser(string userId)
+        public string? GetThemeOfUser(string userId)
         {
-            // A value which is not stored (or which is not valid anymore because the set of the accepted values
-            // changed) is treated as the default, so that the user-interface never has to deal with an unknown value.
+            // A value which is not valid anymore (because the set of the accepted values changed) is treated like a
+            // value which was never chosen, so that the user-interface never has to deal with an unknown value.
             string? value = this._Persistence.GetThemeOfUser(userId);
             if (value == null || !Constants.CodeUnitSpecificConstants.Themes.Contains(value))
             {
-                return Constants.CodeUnitSpecificConstants.ThemeSystem;
+                return null;
             }
             return value;
         }
 
         /// <inheritdoc />
-        public void SetThemeOfUser(string userId, string theme)
+        public void SetThemeOfUser(string userId, string? theme)
         {
+            if (theme == null)
+            {
+                this._Persistence.RemoveThemeOfUser(userId);
+                return;
+            }
             if (!Constants.CodeUnitSpecificConstants.Themes.Contains(theme))
             {
                 throw new BadRequestException($"'{theme}' is not a valid color-scheme. Valid are: {string.Join(", ", Constants.CodeUnitSpecificConstants.Themes)}.");
@@ -122,20 +129,72 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public TimeFormat GetTimeFormatOfUser(string userId)
+        public TimeFormat? GetTimeFormatOfUser(string userId)
         {
-            return this._Persistence.GetTimeFormatOfUser(userId) ?? TimeFormat.Iso8601;
+            return this._Persistence.GetTimeFormatOfUser(userId);
         }
 
         /// <inheritdoc />
-        public void SetTimeFormatOfUser(string userId, string timeFormat)
+        public void SetTimeFormatOfUser(string userId, string? timeFormat)
+        {
+            if (timeFormat == null)
+            {
+                this._Persistence.RemoveTimeFormatOfUser(userId);
+                return;
+            }
+            this._Persistence.SetTimeFormatOfUser(userId, ParseTimeFormat(timeFormat));
+        }
+
+        private static TimeFormat ParseTimeFormat(string timeFormat)
         {
             //the check for a defined name is required additionally, because the name of a number (for example "7") would be parsed too.
             if (!Enum.TryParse(timeFormat, false, out TimeFormat parsedTimeFormat) || !Enum.IsDefined(parsedTimeFormat) || parsedTimeFormat.ToString() != timeFormat)
             {
                 throw new BadRequestException($"'{timeFormat}' is not a valid time-format. Valid are: {string.Join(", ", Enum.GetNames<TimeFormat>())}.");
             }
-            this._Persistence.SetTimeFormatOfUser(userId, parsedTimeFormat);
+            return parsedTimeFormat;
+        }
+
+        /// <inheritdoc />
+        public string? GetCultureOfUser(string userId)
+        {
+            return this._Persistence.GetCultureOfUser(userId);
+        }
+
+        /// <inheritdoc />
+        public void SetCultureOfUser(string userId, string? culture)
+        {
+            if (culture == null)
+            {
+                this._Persistence.RemoveCultureOfUser(userId);
+                return;
+            }
+            EnsureIsCultureIdentifier(culture);
+            this._Persistence.SetCultureOfUser(userId, culture);
+        }
+
+        /// <inheritdoc />
+        public void SetPreferencesOfUser(string userId, string? timeFormat, string? culture)
+        {
+            //every value is checked before the first one is stored, so that a refused request does not change a part of the preferences.
+            if (timeFormat != null)
+            {
+                ParseTimeFormat(timeFormat);
+            }
+            if (culture != null)
+            {
+                EnsureIsCultureIdentifier(culture);
+            }
+            this.SetTimeFormatOfUser(userId, timeFormat);
+            this.SetCultureOfUser(userId, culture);
+        }
+
+        private static void EnsureIsCultureIdentifier(string culture)
+        {
+            if (!Constants.CodeUnitSpecificConstants.CultureIdentifierRegex().IsMatch(culture))
+            {
+                throw new BadRequestException($"'{culture}' is not a valid culture-identifier. Valid are for example: en, de-AT.");
+            }
         }
 
         public BusinessLogicService(IPersistence persistence, IServerLog log, ITimeService timeService, IAuthenticationService<User> authenticationService, IRandomnessProvider randomnessProvider, IAuditLog auditLog, IPersistedAPIServerConfiguration<CodeUnitSpecificConfiguration> codeUnitSpecificConfiguration, IRuntimeData runtimeData, IApplicationConstants<Constants.CodeUnitSpecificConstants> constants)
@@ -352,6 +411,34 @@ namespace ConSurvBackend.Core.Services
             {
                 throw new KeyNotFoundException($"No camera available with id '{cameraId}'.");
             }
+        }
+
+        /// <inheritdoc />
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled) => Semaphore(_Semaphore, () => this.SetMotionDetectionIsEnabledCore(cameraId, motionDetectionIsEnabled));
+        private void SetMotionDetectionIsEnabledCore(string cameraId, bool motionDetectionIsEnabled)
+        {
+            Camera camera = this.GetCameraByIdCore(cameraId);
+            this._Persistence.SetMotionDetectionIsEnabled(camera.Id, motionDetectionIsEnabled);
+            this._AuditLog.Logger.Log($"Motion-detection of camera {camera.Id} was {(motionDetectionIsEnabled ? "enabled" : "disabled")}.", LogLevel.Information);
+        }
+
+        /// <inheritdoc />
+        public void AddMotionDetection(string cameraId, DateTimeOffset detectedMoment) => Semaphore(_Semaphore, () => this.AddMotionDetectionCore(cameraId, detectedMoment));
+        private void AddMotionDetectionCore(string cameraId, DateTimeOffset detectedMoment)
+        {
+            this._Persistence.AddMotionDetection(GRYLibrary.Core.Misc.Utilities.GenerateSecureRandomValue(), cameraId, detectedMoment);
+        }
+
+        /// <inheritdoc />
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment) => Semaphore(_Semaphore, () => this.GetMotionDetectionsCore(cameraId, fromMoment, untilMoment));
+        private IList<DateTimeOffset> GetMotionDetectionsCore(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment)
+        {
+            Camera camera = this.GetCameraByIdCore(cameraId);
+            if (fromMoment.HasValue && untilMoment.HasValue && untilMoment.Value < fromMoment.Value)
+            {
+                throw new BadRequestException("The time-frame must not end before it begins.");
+            }
+            return this._Persistence.GetMotionDetections(camera.Id, fromMoment, untilMoment);
         }
 
         /// <inheritdoc />
@@ -586,18 +673,47 @@ namespace ConSurvBackend.Core.Services
         }
 
         /// <inheritdoc />
-        public byte[] GetVideo(string cameraId, string filename) => Semaphore(_Semaphore, () => this.GetVideoCore(cameraId, filename));
-        private byte[] GetVideoCore(string cameraId, string filename)
+        public IList<VideoFileDTO> GetVideosOfCamera(string cameraId)
         {
-            string fullPath = this.GetRecordingFile(cameraId, filename);
-            if (File.Exists(fullPath))
+            // Only the camera is looked up inside of the semaphore: a camera can have thousands of recordings, and reading
+            // their information from the filesystem must not block everything else.
+            Camera camera = this.GetCameraById(cameraId);
+            DirectoryInfo recordingsFolder = new DirectoryInfo(Path.Combine(this._Constants.GetDataFolder(), "CameraData", camera.Id, "Recordings"));
+            // The recordings-folder only exists for cameras which are (or were) recording, so its absence is a regular state.
+            if (!recordingsFolder.Exists)
             {
-                return File.ReadAllBytes(fullPath);
+                return new List<VideoFileDTO>();
             }
-            else
+            List<VideoFile> videos = recordingsFolder.GetFiles($"*{VideoFile.FileExtension}")
+                .Select(file => new VideoFile(file))
+                .Where(video => video.Exists)
+                .OrderByDescending(video => video.Timestamp)
+                .ThenByDescending(video => video.Filename, StringComparer.Ordinal)
+                .ToList();
+            // Only the newest recording can be one which is still being written. It is not playable until it is finished.
+            if (videos.Count > 0 && !videos[0].IsComplete())
             {
-                throw new BadRequestException($"File \"{filename}\" does not exist for camera \"{cameraId}\".");
+                videos.RemoveAt(0);
             }
+            // Every file has to be opened to read its duration. The time for this is mostly spent on waiting for the filesystem, which is
+            // noticeable for thousands of recordings, so several files are read at the same time.
+            return videos
+                .AsParallel()
+                .AsOrdered()
+                .WithDegreeOfParallelism(_AmountOfRecordingsWhichAreReadAtTheSameTime)
+                .Select(video => new VideoFileDTO(video.Filename, video.Timestamp, video.GetDuration()?.TotalSeconds))
+                .ToList();
+        }
+
+        /// <inheritdoc />
+        public Stream GetVideo(string cameraId, string filename)
+        {
+            VideoFile video = new VideoFile(new FileInfo(Semaphore(_Semaphore, () => this.GetRecordingFile(cameraId, filename))));
+            if (!video.Exists)
+            {
+                throw new KeyNotFoundException($"File \"{filename}\" does not exist for camera \"{cameraId}\".");
+            }
+            return video.Open();
         }
     }
 }

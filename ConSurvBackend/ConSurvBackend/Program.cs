@@ -1,6 +1,7 @@
 using ConSurvBackend.Core.BackgroundServices;
 using ConSurvBackend.Core.Configuration;
 using ConSurvBackend.Core.Constants;
+using ConSurvBackend.Core.MCP;
 using ConSurvBackend.Core.Middleware;
 using ConSurvBackend.Core.Misc;
 using ConSurvBackend.Core.Misc.Logger;
@@ -36,6 +37,7 @@ using GRYLibrary.Core.APIServer.Settings.Configuration;
 using GRYLibrary.Core.APIServer.Utilities;
 using GRYLibrary.Core.Logging.GRYLogger;
 using GRYLibrary.Core.Misc;
+using GRYLibrary.Core.Misc.MetaConfiguration.Migrations;
 using GRYLibrary.Core.Misc.FilePath;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -109,6 +111,7 @@ namespace ConSurvBackend.Core
                     initializationInformation.ApplicationConstants.AuthorizationMiddleware = typeof(ConSurvAuthorizationMiddleware);
                     initializationInformation.ApplicationConstants.ExceptionManagerMiddleware = typeof(DefaultExceptionHandlerMiddleware);
                     initializationInformation.ApplicationConstants.LoggingMiddleware = typeof(DRequestLoggingMiddleware);
+                    initializationInformation.ApplicationConstants.CustomMiddlewares1.Add(typeof(InternalRequestPipelineMiddleware));
                     initializationInformation.ApplicationConstants.CommonRoutesHostInformation = new HostCommonRoutes();
                     initializationInformation.ApplicationConstants.HostMaintenanceInformation = new HostMaintenanceRoutes();
                     initializationInformation.ApplicationConstants.UseWebSockets = true;
@@ -179,6 +182,14 @@ namespace ConSurvBackend.Core
                     initializationInformation.InitialApplicationConfiguration.ServerConfiguration.DevelopmentCertificatePFXHex = GeneralConstants.DevelopmentCertificatePFXHex;
                     string initialCameraAddressesJoined = string.Join(", ", initializationInformation.CommandlineParameter.InitialCameraAddresses ?? new List<string>());
                     this._Log.Log($"{nameof(initializationInformation.CommandlineParameter.InitialCameraAddresses)}: {{{initialCameraAddressesJoined}}}", LogLevel.Debug);//this is initial log
+                    initializationInformation.ApplicationConstants.CustomConfigurationFileMigrations = ConfigurationFileMigration.LoadFromEmbeddedResources(typeof(Program).Assembly, CodeUnitSpecificConstants.ConfigurationFileMigrationsResourceNamePrefix);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.ConfigurationForDLoggingMiddleware.RequestsLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.HousekeepingServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.CameraManagementServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.MetricsServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.MotionDetectionServiceLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedLogFilesInDays);
+                    initializationInformation.InitialApplicationConfiguration.ApplicationSpecificConfiguration.AuditLogConfiguration.SetRotationOfLogFiles(CodeUnitSpecificConstants.RotationIntervalOfLogFiles, CodeUnitSpecificConstants.RetentionOfRotatedAuditLogFilesInDays);
                 };
                 apiServerConfiguration.SetFunctionalInformationAction = (functionalInformation) => //technical initialization for every run
                 {
@@ -223,6 +234,14 @@ namespace ConSurvBackend.Core
                         motionDetectionServiceLog.Logger.Configuration.AddLogLevel(LogLevel.Debug);
                     }
                     functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMotionDetectionServiceLog>(motionDetectionServiceLog);
+
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IInternalRequestPipeline, InternalRequestPipeline>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IActionDocumentation, ActionDocumentation>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPToolFactory, MCPToolFactory>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPToolCatalog, MCPToolCatalog>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPToolResultFactory, MCPToolResultFactory>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IControllerActionCaller, ControllerActionCaller>();
+                    functionalInformation.WebApplicationBuilder.Services.AddSingleton<IMCPServer, MCPServer>();
 
                     bool useDatabase = functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.DatabasePersistenceConfiguration.DatabaseType != null && functionalInformation.InitializationInformation.CommandlineParameter.RealRun && functionalInformation.PersistedAPIServerConfiguration.ApplicationSpecificConfiguration.DatabasePersistenceConfiguration.DatabaseType != "Transient";
                     if (useDatabase)

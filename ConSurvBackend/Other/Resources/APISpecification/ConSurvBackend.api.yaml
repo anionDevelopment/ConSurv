@@ -44,6 +44,14 @@ components:
           format: date-time
           nullable: true
           type: string
+        isAllowedToModify:
+          description: Whether the access-token can be used for operations which modify
+            data. It can not be changed after the token was generated.
+          type: boolean
+        isAllowedToRetrieveSensitiveData:
+          description: Whether the access-token can be used for operations which return
+            sensitive data. It can not be changed after the token was generated.
+          type: boolean
         name:
           description: The optional name of the token.
           nullable: true
@@ -129,6 +137,16 @@ components:
           nullable: true
           type: string
       type: object
+    OptionalStringValueDTO:
+      additionalProperties: false
+      description: Data transfer object for an operation whose payload is a single
+        string-value which is optional.
+      properties:
+        value:
+          description: The transported value, or null if there is none.
+          nullable: true
+          type: string
+      type: object
     ProblemDetails:
       additionalProperties: {}
       properties:
@@ -186,16 +204,6 @@ components:
           nullable: true
           type: string
       type: object
-    StringValueDTO:
-      additionalProperties: false
-      description: Data transfer object for an operation whose payload is a single
-        string-value.
-      properties:
-        value:
-          description: The transported value.
-          nullable: true
-          type: string
-      type: object
     UpdateCameraDTO:
       additionalProperties: false
       description: Data transfer object that carries the fields a client wishes to
@@ -210,7 +218,35 @@ components:
         recordModeDTO:
           $ref: '#/components/schemas/RecordModeDTO'
         videoInformationDTO:
-          $ref: '#/components/schemas/VideoInformationDTO'
+          $ref: '#/components/schemas/UpdateVideoInformationDTO'
+      type: object
+    UpdateVideoInformationDTO:
+      additionalProperties: false
+      description: 'Data transfer object with which a client changes the video-source
+        configuration of a camera. It is only ever
+
+        received by the server and never sent, because the stream-URL, the ONVIF-address
+        and the ONVIF-password must
+
+        not leave the server (see ConSurvBackend.Core.Model.DTOs.VideoInformationDTO).
+
+        A client can not read the current values, so a secret which is null or empty
+        is not changed.'
+      properties:
+        onvifPassword:
+          nullable: true
+          type: string
+        onvifUrl:
+          nullable: true
+          type: string
+        onvifUsername:
+          nullable: true
+          type: string
+        streamURL:
+          nullable: true
+          type: string
+        supportsPTZViaONVIF:
+          type: boolean
       type: object
     UserAccessTokenDTO:
       additionalProperties: false
@@ -227,6 +263,14 @@ components:
           description: The id of the token.
           nullable: true
           type: string
+        isAllowedToModify:
+          description: Whether the access-token can be used for operations which modify
+            data.
+          type: boolean
+        isAllowedToRetrieveSensitiveData:
+          description: Whether the access-token can be used for operations which return
+            sensitive data.
+          type: boolean
         name:
           description: The name of the token, or null if it has no name.
           nullable: true
@@ -262,31 +306,57 @@ components:
       type: object
     UserPreferencesDTO:
       additionalProperties: false
-      description: Data transfer object for the preferences which a user chose for
-        themselves.
+      description: 'Data transfer object for the preferences which a user chose for
+        themselves. Every preference is optional: null states that the user did not
+        choose a value.'
       properties:
+        culture:
+          description: The culture-identifier (for example "en" or "de-AT") of the
+            language of the user-interface, or null if the user did not choose one.
+          nullable: true
+          type: string
         timeFormat:
           description: 'The format in which timestamps are shown: "Iso8601", "American"
-            or "European".'
+            or "European", or null if the user did not choose one.'
           nullable: true
+          type: string
+      type: object
+    VideoFileDTO:
+      additionalProperties: false
+      description: Data transfer object for a recorded video-file of a camera.
+      properties:
+        durationInSeconds:
+          description: The duration of the recording in seconds, or null if it is
+            unknown because the recording was not finished properly.
+          format: double
+          nullable: true
+          type: number
+        filename:
+          description: The plain file-name of the recording.
+          nullable: true
+          type: string
+        timestamp:
+          description: The moment at which the recording was started.
+          format: date-time
           type: string
       type: object
     VideoInformationDTO:
       additionalProperties: false
-      description: 'Data transfer object for the video-source configuration of a camera,
+      description: 'Data transfer object for the video-source configuration of a camera
+        which is sent to clients.
 
-        carrying only the fields that are safe to expose over the API.'
+        It carries only what a client needs to know and deliberately has no property
+        for the stream-URL (it can contain a
+
+        username and a password), the ONVIF-address or the ONVIF-password: those are
+        secrets of the camera which the
+
+        server must never send to a client under any circumstances (see the specification
+        "security-architecture").
+
+        A client sets them with ConSurvBackend.Core.Model.DTOs.UpdateVideoInformationDTO.'
       properties:
-        onvifPassword:
-          nullable: true
-          type: string
-        onvifUrl:
-          nullable: true
-          type: string
         onvifUsername:
-          nullable: true
-          type: string
-        streamURL:
           nullable: true
           type: string
         supportsPTZViaONVIF:
@@ -301,8 +371,8 @@ info:
     name: License
     url: https://consurvbackend.test.local:443/API/Other/Resources/Information/License
   termsOfService: https://consurvbackend.test.local:443/API/Other/Resources/Information/TermsOfService
-  title: ConSurvBackend v3.0.43 API documentation
-  version: v3.0.43
+  title: ConSurvBackend v3.0.44 API documentation
+  version: v3.0.44
 openapi: 3.0.4
 paths:
   /API/Other/Maintenance/AvailabilityCheck:
@@ -479,9 +549,160 @@ paths:
           type: string
       responses:
         '200':
+          content:
+            video/mp4:
+              schema:
+                format: binary
+                type: string
           description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Bad Request
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
       summary: Downloads the raw bytes of a specific recorded video file for a given
         camera.
+      tags:
+      - Camera
+  /API/v3/CameraController/GetMotionDetectionIsEnabled/{cameraId}:
+    get:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: boolean
+            text/json:
+              schema:
+                type: boolean
+            text/plain:
+              schema:
+                type: boolean
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Returns whether motion is detected for a camera.
+      tags:
+      - Camera
+  /API/v3/CameraController/GetMotionDetections/{cameraId}:
+    get:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: The first moment of the time-frame (inclusive). Without it the
+          time-frame has no lower bound.
+        in: query
+        name: from
+        schema:
+          format: date-time
+          type: string
+      - description: The last moment of the time-frame (inclusive). Without it the
+          time-frame has no upper bound.
+        in: query
+        name: until
+        schema:
+          format: date-time
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  format: date-time
+                  type: string
+                type: array
+            text/json:
+              schema:
+                items:
+                  format: date-time
+                  type: string
+                type: array
+            text/plain:
+              schema:
+                items:
+                  format: date-time
+                  type: string
+                type: array
+          description: OK
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Bad Request
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Returns the moments at which motion was detected for a camera, in ascending
+        order.
       tags:
       - Camera
   /API/v3/CameraController/GetPreview/{cameraId}:
@@ -574,6 +795,58 @@ paths:
         recorded video filenames available for that camera.
       tags:
       - Camera
+  /API/v3/CameraController/ListVideosOfCamera/{cameraId}:
+    get:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/VideoFileDTO'
+                type: array
+            text/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/VideoFileDTO'
+                type: array
+            text/plain:
+              schema:
+                items:
+                  $ref: '#/components/schemas/VideoFileDTO'
+                type: array
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: 'Returns the recorded videos of a camera with their duration and the
+        moment at which each of them was started, the newest one first.
+
+        The recording which is currently being written is not contained.'
+      tags:
+      - Camera
   /API/v3/CameraController/RemoveCamera/{cameraId}:
     delete:
       parameters:
@@ -655,6 +928,45 @@ paths:
           description: OK
       summary: Executes an ONVIF command on the specified camera (e.g., PTZ control,
         preset recall).
+      tags:
+      - Camera
+  /API/v3/CameraController/SetMotionDetectionIsEnabled/{cameraId}:
+    put:
+      parameters:
+      - description: The unique identifier of the camera.
+        in: path
+        name: cameraId
+        required: true
+        schema:
+          type: string
+      - description: true to detect motion for the camera.
+        in: header
+        name: enabled
+        schema:
+          type: boolean
+      - description: Access Token
+        in: header
+        name: X-AccessToken
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+          description: Not Found
+      summary: Sets whether motion is detected for a camera. While it is enabled,
+        every detected motion is stored (see M:ConSurvBackend.Core.Controller.CameraController.GetMotionDetections(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})).
       tags:
       - Camera
   /API/v3/CameraController/UpdateCamera:
@@ -1111,13 +1423,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/StringValueDTO'
+                $ref: '#/components/schemas/OptionalStringValueDTO'
             text/json:
               schema:
-                $ref: '#/components/schemas/StringValueDTO'
+                $ref: '#/components/schemas/OptionalStringValueDTO'
             text/plain:
               schema:
-                $ref: '#/components/schemas/StringValueDTO'
+                $ref: '#/components/schemas/OptionalStringValueDTO'
           description: OK
       summary: Returns the color-scheme which the currently authenticated user chose.
       tags:
@@ -1233,14 +1545,16 @@ paths:
         content:
           application/*+json:
             schema:
-              $ref: '#/components/schemas/StringValueDTO'
+              $ref: '#/components/schemas/OptionalStringValueDTO'
           application/json:
             schema:
-              $ref: '#/components/schemas/StringValueDTO'
+              $ref: '#/components/schemas/OptionalStringValueDTO'
           text/json:
             schema:
-              $ref: '#/components/schemas/StringValueDTO'
-        description: 'The color-scheme to store: "system", "light" or "dark".'
+              $ref: '#/components/schemas/OptionalStringValueDTO'
+        description: 'The color-scheme to store: "system", "light" or "dark". Without
+          a value the color-scheme of the user is removed, so that the user has not
+          chosen one anymore.'
       responses:
         '200':
           description: OK
@@ -1269,7 +1583,9 @@ paths:
             schema:
               $ref: '#/components/schemas/UserPreferencesDTO'
         description: The preferences to store. The time-format is "Iso8601", "American"
-          or "European".
+          or "European". The culture is a culture-identifier like "en" or "de-AT".
+          A preference which is null is removed, so that the user has not chosen a
+          value for it anymore.
       responses:
         '200':
           description: OK

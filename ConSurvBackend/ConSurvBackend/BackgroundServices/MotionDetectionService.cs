@@ -78,7 +78,8 @@ namespace ConSurvBackend.Core.BackgroundServices
             }
             foreach (Camera camera in cameras.Values)
             {
-                string? streamUrl = this.GetStreamUrlIfAvailable(camera.Id);
+                //motion is only detected for the cameras for which it is enabled.
+                string? streamUrl = camera.MotionDetectionIsEnabled ? this.GetStreamUrlIfAvailable(camera.Id) : null;
                 if (streamUrl is null)
                 {
                     this.StopDetection(camera.Id);
@@ -120,10 +121,25 @@ namespace ConSurvBackend.Core.BackgroundServices
             {
                 this._AuditLog.Logger.Log($"Motion detected for camera '{camera.Name}'. (Camera-id: {camera.Id})");
                 this._BusinessMetrics.RegisterMotionEvent(camera);
+                this.StoreMotionDetection(camera, e.Timestamp);
             }
             else
             {
                 this._AuditLog.Logger.Log($"Motion ended for camera '{camera.Name}'. (Camera-id: {camera.Id})");
+            }
+        }
+
+        /// <summary>Stores the moment of a detected motion, so that it can be retrieved afterwards when which camera detected motion.</summary>
+        /// <remarks>A failure is only logged, because it must not stop the motion-detector which raised the event.</remarks>
+        private void StoreMotionDetection(Camera camera, DateTimeOffset detectedMoment)
+        {
+            try
+            {
+                this._CameraService.AddMotionDetection(camera.Id, detectedMoment);
+            }
+            catch (Exception exception)
+            {
+                this._Log.Log($"The motion which was detected for camera '{camera.Id}' could not be stored.", exception, LogLevel.Error);
             }
         }
 

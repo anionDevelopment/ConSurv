@@ -1,4 +1,1022 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="be">
-  <file id="ngi18n" original="ng.template" />
+  <file id="ngi18n" original="ng.template">
+    <unit id="admin.menu.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-area-container/admin-area-container.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin-menu:</source>
+        <target>Меню адміністратара:</target>
+      </segment>
+    </unit>
+    <unit id="admindashobardtitle">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin dashboard</source>
+        <target>Панэль адміністратара</target>
+      </segment>
+    </unit>
+    <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Use the profile-pictures of the users from Gravatar when available</source>
+        <target>Выкарыстоўваць выявы профілю карыстальнікаў з Gravatar, калі яны даступныя</target>
+      </segment>
+    </unit>
+    <unit id="admin.settings.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-settings/admin-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Settings</source>
+        <target>Налады</target>
+      </segment>
+    </unit>
+    <unit id="admin.user.works">
+      <notes>
+        <note category="location">src/app/modules/admin-area/user/user.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>user works!</source>
+        <target>user works!</target>
+      </segment>
+    </unit>
+    <unit id="admin.users-list.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/users-list/users-list.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>users</source>
+        <target>карыстальнікі</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authenticated.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authenticated/hint-not-authenticated.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You must be authenticated for this action.</source>
+        <target>Для гэтага дзеяння неабходна прайсці аўтэнтыфікацыю.</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authorized.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authorized/hint-not-authorized.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You are not authorized for this action.</source>
+        <target>У вас няма дазволу на гэта дзеянне.</target>
+      </segment>
+    </unit>
+    <unit id="siteNotFound">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-found/hint-not-found.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Site not found</source>
+        <target>Старонка не знойдзена</target>
+      </segment>
+    </unit>
+    <unit id="logingreeting">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:2,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Welcome back, please login</source>
+        <target>З вяртаннем, увайдзіце, калі ласка</target>
+      </segment>
+    </unit>
+    <unit id="username">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Username</source>
+        <target>Імя карыстальніка</target>
+      </segment>
+    </unit>
+    <unit id="password">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Password</source>
+        <target>Пароль</target>
+      </segment>
+    </unit>
+    <unit id="login.button.submit">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:14,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Login</source>
+        <target>Увайсці</target>
+      </segment>
+    </unit>
+    <unit id="oidc_provider_label">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with</source>
+        <target>Увайсці праз</target>
+      </segment>
+    </unit>
+    <unit id="oidc_login_button">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with selected provider</source>
+        <target>Увайсці праз выбранага пастаўшчыка</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_loading">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Completing login, please wait...</source>
+        <target>Завяршэнне ўваходу, пачакайце...</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_missing_params">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
+      </notes>
+      <segment state="translated">
+        <source>Missing OIDC callback parameters.</source>
+        <target>Адсутнічаюць параметры зваротнага выкліку OIDC.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_state_mismatch">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
+      </notes>
+      <segment state="translated">
+        <source>Invalid OIDC state. Please try logging in again.</source>
+        <target>Няправільны стан OIDC. Паспрабуйце ўвайсці зноў.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_exchange_failed">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
+      </notes>
+      <segment state="translated">
+        <source>Login failed. Please try again.</source>
+        <target>Не ўдалося ўвайсці. Паспрабуйце зноў.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Access tokens</source>
+        <target>Токены доступу</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.description">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Токен доступу дазваляе кліенту, напрыклад праграме ConSurvViewer, дзейнічаць ад вашага імя без вашага імя карыстальніка і пароля. Ён можа чытаць даныя, якія не з'яўляюцца канфідэнцыйнымі, напрыклад выявы і відэа. Ці можа ён таксама змяняць канфідэнцыйныя даныя і атрымліваць іх, вызначаецца пры стварэнні, і пасля гэтага гэта нельга змяніць. Ён не можа ўваходзіць у сістэму, змяняць ваш уліковы запіс або кіраваць токенамі доступу.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Назва</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.validuntil">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Valid until</source>
+        <target>Дзейнічае да</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Дазволена змяняць</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Дазволена атрымліваць канфідэнцыйныя даныя</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generate">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Generate access token</source>
+        <target>Стварыць токен доступу</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generated">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
+      </notes>
+      <segment state="translated">
+        <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
+        <target>Скапіруйце новы токен доступу зараз. Ён больш не будзе паказаны. Запішыце таксама яго ID: спіс ніжэй ідэнтыфікуе токен толькі па ID.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>ID</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.value">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
+      </notes>
+      <segment state="translated">
+        <source>Access token</source>
+        <target>Токен доступу</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
+      </notes>
+      <segment state="translated">
+        <source>You have not generated an access token yet.</source>
+        <target>Вы яшчэ не стварылі токен доступу.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Назва</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>ID</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.expiredmoment">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
+      </notes>
+      <segment state="translated">
+        <source>Expires</source>
+        <target>Тэрмін дзеяння</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.never">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
+      </notes>
+      <segment state="translated">
+        <source>Never</source>
+        <target>Ніколі</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Дазволена змяняць</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>Так</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>Не</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Дазволена атрымліваць канфідэнцыйныя даныя</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Параметры</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.delete">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+      </notes>
+      <segment state="translated">
+        <source>Delete access token</source>
+        <target>Выдаліць токен доступу</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:2</note>
+      </notes>
+      <segment state="translated">
+        <source>preview</source>
+        <target>папярэдні прагляд</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt.large">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:5</note>
+      </notes>
+      <segment state="translated">
+        <source>large preview</source>
+        <target>вялікі папярэдні прагляд</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Запісы</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Адзнака часу</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Імя файла</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Працягласць</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Дзеянні</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Прагледзець запіс</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Спампаваць запіс</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Для гэтай камеры няма запісаў.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Запісаў на старонку</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Першая старонка</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Папярэдняя старонка</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Наступная старонка</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Апошняя старонка</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-up">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Move up</source>
+        <target>Перамясціць уверх</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-left">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+      </notes>
+      <segment state="translated">
+        <source>Move left</source>
+        <target>Перамясціць улева</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-right">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+      </notes>
+      <segment state="translated">
+        <source>Move right</source>
+        <target>Перамясціць управа</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-down">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Move down</source>
+        <target>Перамясціць уніз</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-in">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom in</source>
+        <target>Павялічыць</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-out">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom out</source>
+        <target>Паменшыць</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.preview">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Папярэдні прагляд</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:12</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>ID</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Назва</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:21,22</note>
+      </notes>
+      <segment state="translated">
+        <source>Mode</source>
+        <target>Рэжым</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.state">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:27,28</note>
+      </notes>
+      <segment state="translated">
+        <source>State</source>
+        <target>Стан</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:33,34</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Параметры</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.edit">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Рэдагаваць камеру</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.remove">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+      </notes>
+      <segment state="translated">
+        <source>Remove camera</source>
+        <target>Выдаліць камеру</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.add">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+      </notes>
+      <segment state="translated">
+        <source>Add camera</source>
+        <target>Дадаць камеру</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:1,3</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Рэдагаваць камеру</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Назва</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: Entrance-camera</source>
+        <target>Прыклад: камера ўваходу</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Stream-URL</source>
+        <target>URL патоку</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:11</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: rtsp://example.com</source>
+        <target>Прыклад: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Can receive ONVIF-commands.</source>
+        <target>Можа прымаць каманды ONVIF.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-URL</source>
+        <target>URL ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: http://192.168.1.100:8000</source>
+        <target>Прыклад: http://192.168.1.100:8000</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Username</source>
+        <target>Імя карыстальніка ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: admin</source>
+        <target>Прыклад: admin</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-password">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Password</source>
+        <target>Пароль ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.record-mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode</source>
+        <target>Рэжым запісу</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Без запісу</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Запісваць заўсёды</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Запісваць пры руху</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.cancel">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
+      </notes>
+      <segment state="translated">
+        <source>Cancel</source>
+        <target>Скасаваць</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.save">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
+      </notes>
+      <segment state="translated">
+        <source>Save</source>
+        <target>Захаваць</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Без запісу</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Запісваць заўсёды</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Запісваць пры руху</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode unknown</source>
+        <target>Невядомы рэжым запісу</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state not available</source>
+        <target>Стан запісу недаступны</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.currently-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>Currently recording</source>
+        <target>Ідзе запіс</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.idle">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Idle</source>
+        <target>Чаканне</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:8</note>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Not available</source>
+        <target>Недаступна</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state unknown</source>
+        <target>Невядомы стан запісу</target>
+      </segment>
+    </unit>
+    <unit id="user.menu.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-area-container/user-area-container.component.html:4,5</note>
+      </notes>
+      <segment state="translated">
+        <source>User-menu:</source>
+        <target>Меню карыстальніка:</target>
+      </segment>
+    </unit>
+    <unit id="user.dashboard.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Прывітанне</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Прывітанне</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.logout">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Logout</source>
+        <target>Выйсці</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.unset">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
+      </notes>
+      <segment state="translated">
+        <source>unset</source>
+        <target>не зададзена</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.notset">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
+      </notes>
+      <segment state="translated">
+        <source>Not set. Default:</source>
+        <target>Не зададзена. Па змаўчанні:</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>settings</source>
+        <target>налады</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Color scheme</source>
+        <target>Колеравая схема</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme.system">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>System</source>
+        <target>Сістэмная</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.language">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Language</source>
+        <target>Мова</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.timeformat">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14,15</note>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:17</note>
+      </notes>
+      <segment state="translated">
+        <source>Time format</source>
+        <target>Фармат часу</target>
+      </segment>
+    </unit>
+    <unit id="time_format_iso8601">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:19,21</note>
+      </notes>
+      <segment state="translated">
+        <source>ISO 8601</source>
+        <target>ISO 8601</target>
+      </segment>
+    </unit>
+    <unit id="time_format_american">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:25,27</note>
+      </notes>
+      <segment state="translated">
+        <source>American</source>
+        <target>Амерыканскі</target>
+      </segment>
+    </unit>
+    <unit id="time_format_european">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:31,33</note>
+      </notes>
+      <segment state="translated">
+        <source>European</source>
+        <target>Еўрапейскі</target>
+      </segment>
+    </unit>
+  </file>
 </xliff>

@@ -77,7 +77,7 @@ namespace ConSurvBackend.Core.Services
                 e.Configuration.WaitingState = new RunAsynchronously();
             }
             e.Run();
-            string message = $"Started background process \"{workingDirectory}>{program} {argument}\" (Purpose: {purpose}; Process-id: {processId}; Technical process-id: {e.ProcessId})";
+            string message = $"Started background process \"{workingDirectory}>{program} {Misc.Utilities.EscapeBasicAuthPasswords(argument)}\" (Purpose: {purpose}; Process-id: {processId}; Technical process-id: {e.ProcessId})";
             eLog.Log(message, Microsoft.Extensions.Logging.LogLevel.Debug);
             this._Log.Log(message, Microsoft.Extensions.Logging.LogLevel.Debug);
             if (this._Constants.Environment is Development)

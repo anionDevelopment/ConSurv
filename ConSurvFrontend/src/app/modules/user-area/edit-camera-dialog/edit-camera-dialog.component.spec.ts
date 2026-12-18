@@ -20,6 +20,7 @@ import { HomePageModule } from '../../home-page/home-page.module';
 import { CameraService } from '../../../generated/con-surv-backend';
 import { RecordModeIndicatorComponent } from '../record-mode-indicator/record-mode-indicator.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { of } from 'rxjs';
 
 describe('EditCameraDialogComponent', () => {
   let component: EditCameraDialogComponent;
@@ -66,7 +67,6 @@ describe('EditCameraDialogComponent', () => {
             camera: {
               name: "cameraname",
               videoInformationDTO: {
-                streamURL: "rtsp://example.com/stream",
                 supportsPTZViaONVIF: true,
               },
               recordModeDTO: {
@@ -85,5 +85,29 @@ describe('EditCameraDialogComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('does not show the secrets of the camera, because the server never sends them', () => {
+    expect(component.rtspstreamurlFormControl.value).toBe('');
+    expect(component.onvifUrlFormControl.value).toBe('');
+    expect(component.onvifPasswordFormControl.value).toBe('');
+  });
+
+  it('sends an empty secret as null, which makes the server keep the stored value', () => {
+    const update = vi.fn().mockReturnValue(of(undefined));
+    (component as any).cameraService = {
+      aPIV3CameraControllerUpdateCameraPut: update,
+      aPIV3CameraControllerCameraCameraIdGet: vi.fn().mockReturnValue(of({})),
+    };
+    (component as any).dialogRef = { close: vi.fn() };
+    (component as any).storageService = { getAccessToken: () => 'token' };
+    component.onvifPasswordFormControl.setValue('new-password');
+
+    component.save();
+
+    const sent = update.mock.calls[0][1];
+    expect(sent.videoInformationDTO.streamURL).toBeNull();
+    expect(sent.videoInformationDTO.onvifUrl).toBeNull();
+    expect(sent.videoInformationDTO.onvifPassword).toBe('new-password');
   });
 });

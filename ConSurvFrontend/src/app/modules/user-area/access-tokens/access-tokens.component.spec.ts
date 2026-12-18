@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { of } from 'rxjs';
@@ -24,18 +25,18 @@ describe('AccessTokensComponent', () => {
     aPIV3UserControllerDeleteAccessTokenAccessTokenIdDelete: Mock,
   };
   const existingAccessTokens: UserAccessTokenDTO[] = [
-    { id: 'id1', name: 'Phone', expiredMoment: '2027-01-01T00:00:00+00:00' },
-    { id: 'id2', name: null, expiredMoment: null },
+    { id: 'id1', name: 'Phone', expiredMoment: '2027-01-01T00:00:00+00:00', isAllowedToModify: true, isAllowedToRetrieveSensitiveData: false },
+    { id: 'id2', name: null, expiredMoment: null, isAllowedToModify: false, isAllowedToRetrieveSensitiveData: true },
   ];
 
   beforeEach(async () => {
     userService = {
       aPIV3UserControllerGetAccessTokensGet: vi.fn().mockReturnValue(of(existingAccessTokens)),
-      aPIV3UserControllerGenerateAccessTokenPost: vi.fn().mockReturnValue(of({ token: { id: 'id3', name: 'Tablet', expiredMoment: null }, value: 'consurv_0123' })),
+      aPIV3UserControllerGenerateAccessTokenPost: vi.fn().mockReturnValue(of({ token: { id: 'id3', name: 'Tablet', expiredMoment: null, isAllowedToModify: false, isAllowedToRetrieveSensitiveData: false }, value: 'consurv_0123' })),
       aPIV3UserControllerDeleteAccessTokenAccessTokenIdDelete: vi.fn().mockReturnValue(of(void 0)),
     };
     await TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatTableModule, MatTooltipModule],
+      imports: [CommonModule, FormsModule, MatButtonModule, MatCheckboxModule, MatFormFieldModule, MatIconModule, MatInputModule, MatTableModule, MatTooltipModule],
       declarations: [AccessTokensComponent, TimestampComponent],
       providers: [
         { provide: UserService, useValue: userService },
@@ -63,7 +64,7 @@ describe('AccessTokensComponent', () => {
     component.generateAccessToken();
 
     // assert
-    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: 'Tablet', expiredMoment: null });
+    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: 'Tablet', expiredMoment: null, isAllowedToModify: false, isAllowedToRetrieveSensitiveData: false });
     expect(component.generatedAccessToken?.value).toBe('consurv_0123');
     expect(component.accessTokens.map(accessToken => accessToken.id)).toEqual(['id1', 'id2', 'id3']);
     expect(component.name).toBe('');
@@ -80,12 +81,34 @@ describe('AccessTokensComponent', () => {
     expect(element.querySelector<HTMLInputElement>('.generated-access-token-value input')?.value).toBe('consurv_0123');
   });
 
+  it('should generate an access-token with the chosen permissions and reset the choice afterwards', () => {
+    // arrange
+    component.isAllowedToModify = true;
+    component.isAllowedToRetrieveSensitiveData = true;
+
+    // act
+    component.generateAccessToken();
+
+    // assert
+    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: null, expiredMoment: null, isAllowedToModify: true, isAllowedToRetrieveSensitiveData: true });
+    expect(component.isAllowedToModify).toBe(false);
+    expect(component.isAllowedToRetrieveSensitiveData).toBe(false);
+  });
+
+  it('should show the permissions of every access-token in the list', () => {
+    // act
+    const rows: string[] = Array.from((fixture.nativeElement as HTMLElement).querySelectorAll('tr.mat-mdc-row')).map(row => Array.from(row.querySelectorAll('td')).map(cell => cell.textContent?.trim()).slice(3, 5).join(','));
+
+    // assert
+    expect(rows).toEqual(['Yes,No', 'No,Yes']);
+  });
+
   it('should generate an access-token without a name if the name is empty', () => {
     component.name = ' ';
 
     component.generateAccessToken();
 
-    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: null, expiredMoment: null });
+    expect(userService.aPIV3UserControllerGenerateAccessTokenPost).toHaveBeenCalledExactlyOnceWith('at1', { name: null, expiredMoment: null, isAllowedToModify: false, isAllowedToRetrieveSensitiveData: false });
   });
 
   it('should delete an access-token', () => {

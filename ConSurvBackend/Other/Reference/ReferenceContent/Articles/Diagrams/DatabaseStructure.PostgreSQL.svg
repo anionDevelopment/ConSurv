@@ -1,272 +1,320 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="CLASS" style="width:3338px;height:578px;background:#FFFFFF;" width="3338px" height="578px" viewBox="0 0 3338 578" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="CLASS" style="width:4180px;height:529px;background:#FFFFFF;" width="4180px" height="529px" viewBox="0 0 4180 529" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">
   <defs />
   <g font-family="sans-serif" lengthAdjust="spacing">
     <g class="title" data-source-line="1">
-      <text x="1459.954" y="22.995" fill="#000" font-size="14" textLength="411.243" font-weight="700" font-family="DejaVu Sans">ConSurvBackend - Database structure (PostgreSQL)</text>
+      <text x="1880.971" y="22.995" fill="#000" font-size="14" textLength="411.243" font-weight="700" font-family="DejaVu Sans">ConSurvBackend - Database structure (PostgreSQL)</text>
     </g>
     <g class="entity" data-qualified-name="AccessToken" id="ent0001" data-source-line="5">
-      <rect x="634.24" y="101.337" width="412.032" height="91.188" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="794.814" y="119.332" fill="#000" font-size="14" textLength="90.884" font-family="DejaVu Sans">AccessToken</text>
-      <line x1="635.24" y1="127.634" x2="1045.272" y2="127.634" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="7" y="76.887" width="412.032" height="91.188" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="167.574" y="94.882" fill="#000" font-size="14" textLength="90.884" font-family="DejaVu Sans">AccessToken</text>
+      <line x1="8" y1="103.184" x2="418.032" y2="103.184" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="645.24" cy="141.282" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="18" cy="116.832" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="654.24" y="144.629" fill="#000" font-size="14" textLength="216.398" font-family="DejaVu Sans">Value : character varying «PK»</text>
-      <line x1="635.24" y1="151.931" x2="1045.272" y2="151.931" style="stroke:#181818;stroke-width:1;" />
-      <text x="640.24" y="168.926" fill="#000" font-size="14" textLength="400.032" font-family="DejaVu Sans">ExpiredMoment : timestamp with time zone «NOT NULL»</text>
-      <text x="640.24" y="185.223" fill="#000" font-size="14" textLength="274.982" font-family="DejaVu Sans">UserId : character varying «NOT NULL»</text>
+      <text x="27" y="120.179" fill="#000" font-size="14" textLength="216.398" font-family="DejaVu Sans">Value : character varying «PK»</text>
+      <line x1="8" y1="127.481" x2="418.032" y2="127.481" style="stroke:#181818;stroke-width:1;" />
+      <text x="13" y="144.476" fill="#000" font-size="14" textLength="400.032" font-family="DejaVu Sans">ExpiredMoment : timestamp with time zone «NOT NULL»</text>
+      <text x="13" y="160.773" fill="#000" font-size="14" textLength="274.982" font-family="DejaVu Sans">UserId : character varying «NOT NULL»</text>
     </g>
     <g class="entity" data-qualified-name="Cameras" id="ent0002" data-source-line="12">
-      <rect x="7" y="44.297" width="328.504" height="205.266" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="140.135" y="62.292" fill="#000" font-size="14" textLength="62.234" font-family="DejaVu Sans">Cameras</text>
-      <line x1="8" y1="70.594" x2="334.504" y2="70.594" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="3185.29" y="276.967" width="357.454" height="221.563" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="3332.9" y="294.962" fill="#000" font-size="14" textLength="62.234" font-family="DejaVu Sans">Cameras</text>
+      <line x1="3186.29" y1="303.264" x2="3541.744" y2="303.264" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="18" cy="84.242" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="3196.29" cy="316.912" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="27" y="87.589" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
-      <line x1="8" y1="94.891" x2="334.504" y2="94.891" style="stroke:#181818;stroke-width:1;" />
-      <text x="13" y="111.886" fill="#000" font-size="14" textLength="210.383" font-family="DejaVu Sans">Certificate : character varying</text>
-      <text x="13" y="128.183" fill="#000" font-size="14" textLength="218.559" font-family="DejaVu Sans">Enabled : boolean «NOT NULL»</text>
-      <text x="13" y="144.479" fill="#000" font-size="14" textLength="271.359" font-family="DejaVu Sans">Name : character varying «NOT NULL»</text>
-      <text x="13" y="160.776" fill="#000" font-size="14" textLength="247.181" font-family="DejaVu Sans">ONVIFPassword : character varying</text>
-      <text x="13" y="177.073" fill="#000" font-size="14" textLength="200.806" font-family="DejaVu Sans">ONVIFUrl : character varying</text>
-      <text x="13" y="193.37" fill="#000" font-size="14" textLength="252.526" font-family="DejaVu Sans">ONVIFUsername : character varying</text>
-      <text x="13" y="209.667" fill="#000" font-size="14" textLength="248.944" font-family="DejaVu Sans">RecordMode : smallint «NOT NULL»</text>
-      <text x="13" y="225.964" fill="#000" font-size="14" textLength="308.793" font-family="DejaVu Sans">StreamURL : character varying «NOT NULL»</text>
-      <text x="13" y="242.261" fill="#000" font-size="14" textLength="316.504" font-family="DejaVu Sans">SupportsPTZViaONVIF : boolean «NOT NULL»</text>
+      <text x="3205.29" y="320.259" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
+      <line x1="3186.29" y1="327.561" x2="3541.744" y2="327.561" style="stroke:#181818;stroke-width:1;" />
+      <text x="3191.29" y="344.556" fill="#000" font-size="14" textLength="210.383" font-family="DejaVu Sans">Certificate : character varying</text>
+      <text x="3191.29" y="360.853" fill="#000" font-size="14" textLength="218.559" font-family="DejaVu Sans">Enabled : boolean «NOT NULL»</text>
+      <text x="3191.29" y="377.149" fill="#000" font-size="14" textLength="345.454" font-family="DejaVu Sans">MotionDetectionIsEnabled : boolean «NOT NULL»</text>
+      <text x="3191.29" y="393.446" fill="#000" font-size="14" textLength="271.359" font-family="DejaVu Sans">Name : character varying «NOT NULL»</text>
+      <text x="3191.29" y="409.743" fill="#000" font-size="14" textLength="247.181" font-family="DejaVu Sans">ONVIFPassword : character varying</text>
+      <text x="3191.29" y="426.04" fill="#000" font-size="14" textLength="200.806" font-family="DejaVu Sans">ONVIFUrl : character varying</text>
+      <text x="3191.29" y="442.337" fill="#000" font-size="14" textLength="252.526" font-family="DejaVu Sans">ONVIFUsername : character varying</text>
+      <text x="3191.29" y="458.634" fill="#000" font-size="14" textLength="248.944" font-family="DejaVu Sans">RecordMode : smallint «NOT NULL»</text>
+      <text x="3191.29" y="474.931" fill="#000" font-size="14" textLength="308.793" font-family="DejaVu Sans">StreamURL : character varying «NOT NULL»</text>
+      <text x="3191.29" y="491.228" fill="#000" font-size="14" textLength="316.504" font-family="DejaVu Sans">SupportsPTZViaONVIF : boolean «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="RefreshToken" id="ent0003" data-source-line="26">
-      <rect x="1081.24" y="101.337" width="412.032" height="91.188" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="1238.998" y="119.332" fill="#000" font-size="14" textLength="96.517" font-family="DejaVu Sans">RefreshToken</text>
-      <line x1="1082.24" y1="127.634" x2="1492.272" y2="127.634" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="MotionDetections" id="ent0003" data-source-line="27">
+      <rect x="3152.49" y="76.887" width="423.052" height="91.188" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="3302.633" y="94.882" fill="#000" font-size="14" textLength="122.767" font-family="DejaVu Sans">MotionDetections</text>
+      <line x1="3153.49" y1="103.184" x2="3574.542" y2="103.184" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="1092.24" cy="141.282" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="3163.49" cy="116.832" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="1101.24" y="144.629" fill="#000" font-size="14" textLength="216.398" font-family="DejaVu Sans">Value : character varying «PK»</text>
-      <line x1="1082.24" y1="151.931" x2="1492.272" y2="151.931" style="stroke:#181818;stroke-width:1;" />
-      <text x="1087.24" y="168.926" fill="#000" font-size="14" textLength="400.032" font-family="DejaVu Sans">ExpiredMoment : timestamp with time zone «NOT NULL»</text>
-      <text x="1087.24" y="185.223" fill="#000" font-size="14" textLength="274.982" font-family="DejaVu Sans">UserId : character varying «NOT NULL»</text>
+      <text x="3172.49" y="120.179" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
+      <line x1="3153.49" y1="127.481" x2="3574.542" y2="127.481" style="stroke:#181818;stroke-width:1;" />
+      <text x="3158.49" y="144.476" fill="#000" font-size="14" textLength="298.013" font-family="DejaVu Sans">CameraId : character varying «NOT NULL»</text>
+      <text x="3158.49" y="160.773" fill="#000" font-size="14" textLength="411.052" font-family="DejaVu Sans">DetectedMoment : timestamp with time zone «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="Role_InheritedRoles" id="ent0004" data-source-line="33">
-      <rect x="3013.35" y="109.487" width="309.801" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="3098.746" y="127.482" fill="#000" font-size="14" textLength="139.009" font-family="DejaVu Sans">Role_InheritedRoles</text>
-      <line x1="3014.35" y1="135.784" x2="3322.151" y2="135.784" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="RefreshToken" id="ent0004" data-source-line="34">
+      <rect x="454" y="76.887" width="412.032" height="91.188" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="611.758" y="94.882" fill="#000" font-size="14" textLength="96.517" font-family="DejaVu Sans">RefreshToken</text>
+      <line x1="455" y1="103.184" x2="865.032" y2="103.184" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="3024.35" cy="149.432" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="465" cy="116.832" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="3033.35" y="152.779" fill="#000" font-size="14" textLength="283.801" font-family="DejaVu Sans">InheritedRoleId : character varying «PK»</text>
+      <text x="474" y="120.179" fill="#000" font-size="14" textLength="216.398" font-family="DejaVu Sans">Value : character varying «PK»</text>
+      <line x1="455" y1="127.481" x2="865.032" y2="127.481" style="stroke:#181818;stroke-width:1;" />
+      <text x="460" y="144.476" fill="#000" font-size="14" textLength="400.032" font-family="DejaVu Sans">ExpiredMoment : timestamp with time zone «NOT NULL»</text>
+      <text x="460" y="160.773" fill="#000" font-size="14" textLength="274.982" font-family="DejaVu Sans">UserId : character varying «NOT NULL»</text>
+    </g>
+    <g class="entity" data-qualified-name="Role_InheritedRoles" id="ent0005" data-source-line="41">
+      <rect x="2808.12" y="85.037" width="309.801" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="2893.516" y="103.032" fill="#000" font-size="14" textLength="139.009" font-family="DejaVu Sans">Role_InheritedRoles</text>
+      <line x1="2809.12" y1="111.334" x2="3116.921" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="3024.35" cy="165.729" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="2819.12" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="3033.35" y="169.076" fill="#000" font-size="14" textLength="220.678" font-family="DejaVu Sans">RoleId : character varying «PK»</text>
-      <line x1="3014.35" y1="176.377" x2="3322.151" y2="176.377" style="stroke:#181818;stroke-width:0.5;" />
-    </g>
-    <g class="entity" data-qualified-name="Roles" id="ent0005" data-source-line="38">
-      <rect x="3026.57" y="399.197" width="283.359" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="3149.205" y="417.192" fill="#000" font-size="14" textLength="38.09" font-family="DejaVu Sans">Roles</text>
-      <line x1="3027.57" y1="425.494" x2="3308.929" y2="425.494" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="2828.12" y="128.329" fill="#000" font-size="14" textLength="283.801" font-family="DejaVu Sans">InheritedRoleId : character varying «PK»</text>
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="3037.57" cy="439.142" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="2819.12" cy="141.279" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="3046.57" y="442.489" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
-      <line x1="3027.57" y1="449.791" x2="3308.929" y2="449.791" style="stroke:#181818;stroke-width:1;" />
-      <text x="3032.57" y="466.786" fill="#000" font-size="14" textLength="271.359" font-family="DejaVu Sans">Name : character varying «NOT NULL»</text>
+      <text x="2828.12" y="144.626" fill="#000" font-size="14" textLength="220.678" font-family="DejaVu Sans">RoleId : character varying «PK»</text>
+      <line x1="2809.12" y1="151.927" x2="3116.921" y2="151.927" style="stroke:#181818;stroke-width:0.5;" />
     </g>
-    <g class="entity" data-qualified-name="Settings" id="ent0006" data-source-line="44">
-      <rect x="370.78" y="109.487" width="228.945" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="456.542" y="127.482" fill="#000" font-size="14" textLength="57.422" font-family="DejaVu Sans">Settings</text>
-      <line x1="371.78" y1="135.784" x2="598.725" y2="135.784" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="Roles" id="ent0006" data-source-line="46">
+      <rect x="2821.34" y="350.307" width="283.359" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="2943.975" y="368.302" fill="#000" font-size="14" textLength="38.09" font-family="DejaVu Sans">Roles</text>
+      <line x1="2822.34" y1="376.604" x2="3103.699" y2="376.604" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="381.78" cy="149.432" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="2832.34" cy="390.252" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="390.78" y="152.779" fill="#000" font-size="14" textLength="202.945" font-family="DejaVu Sans">Key : character varying «PK»</text>
-      <line x1="371.78" y1="160.081" x2="598.725" y2="160.081" style="stroke:#181818;stroke-width:1;" />
-      <text x="376.78" y="177.076" fill="#000" font-size="14" textLength="173.421" font-family="DejaVu Sans">Value : text «NOT NULL»</text>
+      <text x="2841.34" y="393.599" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
+      <line x1="2822.34" y1="400.901" x2="3103.699" y2="400.901" style="stroke:#181818;stroke-width:1;" />
+      <text x="2827.34" y="417.896" fill="#000" font-size="14" textLength="271.359" font-family="DejaVu Sans">Name : character varying «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="UserAccessTokens" id="ent0007" data-source-line="50">
-      <rect x="1528.43" y="85.037" width="319.638" height="123.781" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="1623.205" y="103.032" fill="#000" font-size="14" textLength="130.088" font-family="DejaVu Sans">UserAccessTokens</text>
-      <line x1="1529.43" y1="111.334" x2="1847.068" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="Settings" id="ent0007" data-source-line="52">
+      <rect x="3610.54" y="85.037" width="228.945" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="3696.302" y="103.032" fill="#000" font-size="14" textLength="57.422" font-family="DejaVu Sans">Settings</text>
+      <line x1="3611.54" y1="111.334" x2="3838.485" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="1539.43" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="3621.54" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="1548.43" y="128.329" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
-      <line x1="1529.43" y1="135.631" x2="1847.068" y2="135.631" style="stroke:#181818;stroke-width:1;" />
-      <text x="1534.43" y="152.626" fill="#000" font-size="14" textLength="307.638" font-family="DejaVu Sans">ExpiredMoment : timestamp with time zone</text>
-      <text x="1534.43" y="168.923" fill="#000" font-size="14" textLength="178.965" font-family="DejaVu Sans">Name : character varying</text>
-      <text x="1534.43" y="185.219" fill="#000" font-size="14" textLength="274.982" font-family="DejaVu Sans">UserId : character varying «NOT NULL»</text>
-      <text x="1534.43" y="201.516" fill="#000" font-size="14" textLength="304.862" font-family="DejaVu Sans">ValueHash : character varying «NOT NULL»</text>
+      <text x="3630.54" y="128.329" fill="#000" font-size="14" textLength="202.945" font-family="DejaVu Sans">Key : character varying «PK»</text>
+      <line x1="3611.54" y1="135.631" x2="3838.485" y2="135.631" style="stroke:#181818;stroke-width:1;" />
+      <text x="3616.54" y="152.626" fill="#000" font-size="14" textLength="173.421" font-family="DejaVu Sans">Value : text «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="UserProfilePictures" id="ent0008" data-source-line="59">
-      <rect x="1882.81" y="93.187" width="450.874" height="107.484" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="2042.222" y="111.182" fill="#000" font-size="14" textLength="132.05" font-family="DejaVu Sans">UserProfilePictures</text>
-      <line x1="1883.81" y1="119.484" x2="2332.684" y2="119.484" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="UserAccessTokens" id="ent0008" data-source-line="58">
+      <rect x="901.19" y="44.297" width="413.646" height="156.375" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="1042.969" y="62.292" fill="#000" font-size="14" textLength="130.088" font-family="DejaVu Sans">UserAccessTokens</text>
+      <line x1="902.19" y1="70.594" x2="1313.836" y2="70.594" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="1893.81" cy="133.132" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="912.19" cy="84.242" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="1902.81" y="136.479" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
-      <line x1="1883.81" y1="143.781" x2="2332.684" y2="143.781" style="stroke:#181818;stroke-width:1;" />
-      <text x="1888.81" y="160.776" fill="#000" font-size="14" textLength="438.874" font-family="DejaVu Sans">LastRetrievalMoment : timestamp with time zone «NOT NULL»</text>
-      <text x="1888.81" y="177.073" fill="#000" font-size="14" textLength="210.219" font-family="DejaVu Sans">MimeType : character varying</text>
-      <text x="1888.81" y="193.369" fill="#000" font-size="14" textLength="159.031" font-family="DejaVu Sans">PictureAsBase64 : text</text>
+      <text x="921.19" y="87.589" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
+      <line x1="902.19" y1="94.891" x2="1313.836" y2="94.891" style="stroke:#181818;stroke-width:1;" />
+      <text x="907.19" y="111.886" fill="#000" font-size="14" textLength="307.638" font-family="DejaVu Sans">ExpiredMoment : timestamp with time zone</text>
+      <text x="907.19" y="128.183" fill="#000" font-size="14" textLength="292.031" font-family="DejaVu Sans">IsAllowedToModify : boolean «NOT NULL»</text>
+      <text x="907.19" y="144.479" fill="#000" font-size="14" textLength="401.646" font-family="DejaVu Sans">IsAllowedToRetrieveSensitiveData : boolean «NOT NULL»</text>
+      <text x="907.19" y="160.776" fill="#000" font-size="14" textLength="178.965" font-family="DejaVu Sans">Name : character varying</text>
+      <text x="907.19" y="177.073" fill="#000" font-size="14" textLength="274.982" font-family="DejaVu Sans">UserId : character varying «NOT NULL»</text>
+      <text x="907.19" y="193.37" fill="#000" font-size="14" textLength="304.862" font-family="DejaVu Sans">ValueHash : character varying «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="UserSettingsTheme" id="ent0009" data-source-line="67">
-      <rect x="26.08" y="399.197" width="290.346" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="102.442" y="417.192" fill="#000" font-size="14" textLength="137.621" font-family="DejaVu Sans">UserSettingsTheme</text>
-      <line x1="27.08" y1="425.494" x2="315.426" y2="425.494" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="UserProfilePictures" id="ent0009" data-source-line="69">
+      <rect x="1349.58" y="68.737" width="450.874" height="107.484" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="1508.992" y="86.732" fill="#000" font-size="14" textLength="132.05" font-family="DejaVu Sans">UserProfilePictures</text>
+      <line x1="1350.58" y1="95.034" x2="1799.454" y2="95.034" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="37.08" cy="439.142" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="1360.58" cy="108.682" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="46.08" y="442.489" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
-      <line x1="27.08" y1="449.791" x2="315.426" y2="449.791" style="stroke:#181818;stroke-width:1;" />
-      <text x="32.08" y="466.786" fill="#000" font-size="14" textLength="278.346" font-family="DejaVu Sans">Theme : character varying «NOT NULL»</text>
+      <text x="1369.58" y="112.029" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
+      <line x1="1350.58" y1="119.331" x2="1799.454" y2="119.331" style="stroke:#181818;stroke-width:1;" />
+      <text x="1355.58" y="136.326" fill="#000" font-size="14" textLength="438.874" font-family="DejaVu Sans">LastRetrievalMoment : timestamp with time zone «NOT NULL»</text>
+      <text x="1355.58" y="152.623" fill="#000" font-size="14" textLength="210.219" font-family="DejaVu Sans">MimeType : character varying</text>
+      <text x="1355.58" y="168.919" fill="#000" font-size="14" textLength="159.031" font-family="DejaVu Sans">PictureAsBase64 : text</text>
     </g>
-    <g class="entity" data-qualified-name="UserSettingsTimeFormat" id="ent0010" data-source-line="73">
-      <rect x="2368.84" y="109.487" width="326.829" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="2445.202" y="127.482" fill="#000" font-size="14" textLength="174.104" font-family="DejaVu Sans">UserSettingsTimeFormat</text>
-      <line x1="2369.84" y1="135.784" x2="2694.669" y2="135.784" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="UserSettingsCulture" id="ent0010" data-source-line="77">
+      <rect x="1835.35" y="85.037" width="293.326" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="1911.712" y="103.032" fill="#000" font-size="14" textLength="140.602" font-family="DejaVu Sans">UserSettingsCulture</text>
+      <line x1="1836.35" y1="111.334" x2="2127.676" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="2379.84" cy="149.432" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="1846.35" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="2388.84" y="152.779" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
-      <line x1="2369.84" y1="160.081" x2="2694.669" y2="160.081" style="stroke:#181818;stroke-width:1;" />
-      <text x="2374.84" y="177.076" fill="#000" font-size="14" textLength="314.829" font-family="DejaVu Sans">TimeFormat : character varying «NOT NULL»</text>
+      <text x="1855.35" y="128.329" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
+      <line x1="1836.35" y1="135.631" x2="2127.676" y2="135.631" style="stroke:#181818;stroke-width:1;" />
+      <text x="1841.35" y="152.626" fill="#000" font-size="14" textLength="281.326" font-family="DejaVu Sans">Culture : character varying «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="User_Roles" id="ent0011" data-source-line="79">
-      <rect x="2730.36" y="109.487" width="247.792" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="2815.756" y="127.482" fill="#000" font-size="14" textLength="77" font-family="DejaVu Sans">User_Roles</text>
-      <line x1="2731.36" y1="135.784" x2="2977.152" y2="135.784" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="UserSettingsTheme" id="ent0011" data-source-line="83">
+      <rect x="3874.84" y="85.037" width="290.346" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="3951.202" y="103.032" fill="#000" font-size="14" textLength="137.621" font-family="DejaVu Sans">UserSettingsTheme</text>
+      <line x1="3875.84" y1="111.334" x2="4164.186" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="2741.36" cy="149.432" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="3885.84" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="2750.36" y="152.779" fill="#000" font-size="14" textLength="220.678" font-family="DejaVu Sans">RoleId : character varying «PK»</text>
+      <text x="3894.84" y="128.329" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
+      <line x1="3875.84" y1="135.631" x2="4164.186" y2="135.631" style="stroke:#181818;stroke-width:1;" />
+      <text x="3880.84" y="152.626" fill="#000" font-size="14" textLength="278.346" font-family="DejaVu Sans">Theme : character varying «NOT NULL»</text>
+    </g>
+    <g class="entity" data-qualified-name="UserSettingsTimeFormat" id="ent0012" data-source-line="89">
+      <rect x="2163.6" y="85.037" width="326.829" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="2239.962" y="103.032" fill="#000" font-size="14" textLength="174.104" font-family="DejaVu Sans">UserSettingsTimeFormat</text>
+      <line x1="2164.6" y1="111.334" x2="2489.429" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="2741.36" cy="165.729" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="2174.6" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="2750.36" y="169.076" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
-      <line x1="2731.36" y1="176.377" x2="2977.152" y2="176.377" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="2183.6" y="128.329" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
+      <line x1="2164.6" y1="135.631" x2="2489.429" y2="135.631" style="stroke:#181818;stroke-width:1;" />
+      <text x="2169.6" y="152.626" fill="#000" font-size="14" textLength="314.829" font-family="DejaVu Sans">TimeFormat : character varying «NOT NULL»</text>
     </g>
-    <g class="entity" data-qualified-name="Users" id="ent0012" data-source-line="84">
-      <rect x="1676.29" y="309.557" width="443.922" height="254.156" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
-      <text x="1878.649" y="327.552" fill="#000" font-size="14" textLength="39.204" font-family="DejaVu Sans">Users</text>
-      <line x1="1677.29" y1="335.854" x2="2119.212" y2="335.854" style="stroke:#181818;stroke-width:0.5;" />
+    <g class="entity" data-qualified-name="User_Roles" id="ent0013" data-source-line="95">
+      <rect x="2525.12" y="85.037" width="247.792" height="74.891" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="2610.516" y="103.032" fill="#000" font-size="14" textLength="77" font-family="DejaVu Sans">User_Roles</text>
+      <line x1="2526.12" y1="111.334" x2="2771.912" y2="111.334" style="stroke:#181818;stroke-width:0.5;" />
       <g data-visibility-modifier="IE_MANDATORY">
-        <ellipse cx="1687.29" cy="349.502" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+        <ellipse cx="2536.12" cy="124.982" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
       </g>
-      <text x="1696.29" y="352.849" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
-      <line x1="1677.29" y1="360.151" x2="2119.212" y2="360.151" style="stroke:#181818;stroke-width:1;" />
-      <text x="1682.29" y="377.146" fill="#000" font-size="14" textLength="231.253" font-family="DejaVu Sans">EMailAddress : character varying</text>
-      <text x="1682.29" y="393.443" fill="#000" font-size="14" textLength="292.202" font-family="DejaVu Sans">ExternalLoginProvider : character varying</text>
-      <text x="1682.29" y="409.739" fill="#000" font-size="14" textLength="286.344" font-family="DejaVu Sans">ExternalLoginSubject : character varying</text>
-      <text x="1682.29" y="426.036" fill="#000" font-size="14" textLength="225.299" font-family="DejaVu Sans">FamilyName : character varying</text>
-      <text x="1682.29" y="442.333" fill="#000" font-size="14" textLength="219.475" font-family="DejaVu Sans">GivenName : character varying</text>
-      <text x="1682.29" y="458.63" fill="#000" font-size="14" textLength="271.359" font-family="DejaVu Sans">Name : character varying «NOT NULL»</text>
-      <text x="1682.29" y="474.927" fill="#000" font-size="14" textLength="239.203" font-family="DejaVu Sans">PasswordHash : character varying</text>
-      <text x="1682.29" y="491.224" fill="#000" font-size="14" textLength="431.922" font-family="DejaVu Sans">RegistrationMoment : timestamp with time zone «NOT NULL»</text>
-      <text x="1682.29" y="507.521" fill="#000" font-size="14" textLength="172.662" font-family="DejaVu Sans">TOTPActivated : boolean</text>
-      <text x="1682.29" y="523.818" fill="#000" font-size="14" textLength="245.362" font-family="DejaVu Sans">TOTPSecretKey : character varying</text>
-      <text x="1682.29" y="540.114" fill="#000" font-size="14" textLength="271.824" font-family="DejaVu Sans">UserIsActivated : boolean «NOT NULL»</text>
-      <text x="1682.29" y="556.411" fill="#000" font-size="14" textLength="254.987" font-family="DejaVu Sans">UserIsLocked : boolean «NOT NULL»</text>
+      <text x="2545.12" y="128.329" fill="#000" font-size="14" textLength="220.678" font-family="DejaVu Sans">RoleId : character varying «PK»</text>
+      <g data-visibility-modifier="IE_MANDATORY">
+        <ellipse cx="2536.12" cy="141.279" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+      </g>
+      <text x="2545.12" y="144.626" fill="#000" font-size="14" textLength="221.792" font-family="DejaVu Sans">UserId : character varying «PK»</text>
+      <line x1="2526.12" y1="151.927" x2="2771.912" y2="151.927" style="stroke:#181818;stroke-width:0.5;" />
     </g>
-    <g class="link" data-entity-1="ent0001" data-entity-2="ent0012" id="lnk13" data-source-line="101" data-link-type="crowfoot">
-      <path d="M840.25,210.817 C840.25,276.037 840.25,369.717 840.25,369.717 C840.25,369.717 1357.49,369.717 1667.82,369.717" style="stroke:#181818;stroke-width:1;" fill="none" id="AccessToken-Users" codeLine="101" />
-      <line x1="840.25" y1="200.817" x2="834.25" y2="192.817" style="stroke:#181818;stroke-width:1;" />
-      <line x1="840.25" y1="200.817" x2="846.25" y2="192.817" style="stroke:#181818;stroke-width:1;" />
-      <line x1="840.25" y1="200.817" x2="840.25" y2="192.817" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="840.25" cy="206.817" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1671.82" y1="365.717" x2="1671.82" y2="373.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1668.82" y1="365.717" x2="1668.82" y2="373.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1667.82" y1="369.717" x2="1675.82" y2="369.717" style="stroke:#181818;stroke-width:1;" />
-      <text x="1127.59" y="365.784" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    <g class="entity" data-qualified-name="Users" id="ent0014" data-source-line="100">
+      <rect x="1353.06" y="260.667" width="443.922" height="254.156" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <text x="1555.419" y="278.662" fill="#000" font-size="14" textLength="39.204" font-family="DejaVu Sans">Users</text>
+      <line x1="1354.06" y1="286.964" x2="1795.982" y2="286.964" style="stroke:#181818;stroke-width:0.5;" />
+      <g data-visibility-modifier="IE_MANDATORY">
+        <ellipse cx="1364.06" cy="300.612" rx="3" ry="3" fill="#000" style="stroke:#000;stroke-width:1;" />
+      </g>
+      <text x="1373.06" y="303.959" fill="#000" font-size="14" textLength="189.882" font-family="DejaVu Sans">Id : character varying «PK»</text>
+      <line x1="1354.06" y1="311.261" x2="1795.982" y2="311.261" style="stroke:#181818;stroke-width:1;" />
+      <text x="1359.06" y="328.256" fill="#000" font-size="14" textLength="231.253" font-family="DejaVu Sans">EMailAddress : character varying</text>
+      <text x="1359.06" y="344.553" fill="#000" font-size="14" textLength="292.202" font-family="DejaVu Sans">ExternalLoginProvider : character varying</text>
+      <text x="1359.06" y="360.849" fill="#000" font-size="14" textLength="286.344" font-family="DejaVu Sans">ExternalLoginSubject : character varying</text>
+      <text x="1359.06" y="377.146" fill="#000" font-size="14" textLength="225.299" font-family="DejaVu Sans">FamilyName : character varying</text>
+      <text x="1359.06" y="393.443" fill="#000" font-size="14" textLength="219.475" font-family="DejaVu Sans">GivenName : character varying</text>
+      <text x="1359.06" y="409.74" fill="#000" font-size="14" textLength="271.359" font-family="DejaVu Sans">Name : character varying «NOT NULL»</text>
+      <text x="1359.06" y="426.037" fill="#000" font-size="14" textLength="239.203" font-family="DejaVu Sans">PasswordHash : character varying</text>
+      <text x="1359.06" y="442.334" fill="#000" font-size="14" textLength="431.922" font-family="DejaVu Sans">RegistrationMoment : timestamp with time zone «NOT NULL»</text>
+      <text x="1359.06" y="458.631" fill="#000" font-size="14" textLength="172.662" font-family="DejaVu Sans">TOTPActivated : boolean</text>
+      <text x="1359.06" y="474.928" fill="#000" font-size="14" textLength="245.362" font-family="DejaVu Sans">TOTPSecretKey : character varying</text>
+      <text x="1359.06" y="491.224" fill="#000" font-size="14" textLength="271.824" font-family="DejaVu Sans">UserIsActivated : boolean «NOT NULL»</text>
+      <text x="1359.06" y="507.521" fill="#000" font-size="14" textLength="254.987" font-family="DejaVu Sans">UserIsLocked : boolean «NOT NULL»</text>
     </g>
-    <g class="link" data-entity-1="ent0003" data-entity-2="ent0012" id="lnk14" data-source-line="102" data-link-type="crowfoot">
-      <path d="M1287.25,210.617 C1287.25,267.627 1287.25,339.717 1287.25,339.717 C1287.25,339.717 1493.24,339.717 1667.94,339.717" style="stroke:#181818;stroke-width:1;" fill="none" id="RefreshToken-Users" codeLine="102" />
-      <line x1="1287.25" y1="200.617" x2="1281.25" y2="192.617" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1287.25" y1="200.617" x2="1293.25" y2="192.617" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1287.25" y1="200.617" x2="1287.25" y2="192.617" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="1287.25" cy="206.617" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1671.94" y1="335.717" x2="1671.94" y2="343.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1668.94" y1="335.717" x2="1668.94" y2="343.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1667.94" y1="339.717" x2="1675.94" y2="339.717" style="stroke:#181818;stroke-width:1;" />
-      <text x="1366.04" y="335.784" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    <g class="link" data-entity-1="ent0001" data-entity-2="ent0014" id="lnk15" data-source-line="117" data-link-type="crowfoot">
+      <path d="M213.02,186.497 C213.02,272.237 213.02,429.827 213.02,429.827 C213.02,429.827 958.72,429.827 1344.78,429.827" style="stroke:#181818;stroke-width:1;" fill="none" id="AccessToken-Users" codeLine="117" />
+      <line x1="213.02" y1="176.497" x2="207.02" y2="168.497" style="stroke:#181818;stroke-width:1;" />
+      <line x1="213.02" y1="176.497" x2="219.02" y2="168.497" style="stroke:#181818;stroke-width:1;" />
+      <line x1="213.02" y1="176.497" x2="213.02" y2="168.497" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="213.02" cy="182.497" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1348.78" y1="425.827" x2="1348.78" y2="433.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1345.78" y1="425.827" x2="1345.78" y2="433.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1344.78" y1="429.827" x2="1352.78" y2="429.827" style="stroke:#181818;stroke-width:1;" />
+      <text x="610.23" y="425.894" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0005" id="lnk15" data-source-line="103" data-link-type="crowfoot">
-      <path d="M3121.03,202.807 C3121.03,258.327 3121.03,335.227 3121.03,390.757" style="stroke:#181818;stroke-width:1;" fill="none" id="Role_InheritedRoles-Roles" codeLine="103" />
-      <line x1="3121.03" y1="192.807" x2="3115.03" y2="184.807" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3121.03" y1="192.807" x2="3127.03" y2="184.807" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3121.03" y1="192.807" x2="3121.03" y2="184.807" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="3121.03" cy="198.807" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3125.03" y1="394.757" x2="3117.03" y2="394.757" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3125.03" y1="391.757" x2="3117.03" y2="391.757" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3121.03" y1="390.757" x2="3121.03" y2="398.757" style="stroke:#181818;stroke-width:1;" />
-      <text x="3021.03" y="287.844" fill="#000" font-size="13" textLength="99.296" font-family="DejaVu Sans">InheritedRoleId</text>
+    <g class="link" data-entity-1="ent0003" data-entity-2="ent0002" id="lnk16" data-source-line="118" data-link-type="crowfoot">
+      <path d="M3364.02,186.387 C3364.02,216.267 3364.02,230.607 3364.02,268.537" style="stroke:#181818;stroke-width:1;" fill="none" id="MotionDetections-Cameras" codeLine="118" />
+      <line x1="3364.02" y1="176.387" x2="3358.02" y2="168.387" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3364.02" y1="176.387" x2="3370.02" y2="168.387" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3364.02" y1="176.387" x2="3364.02" y2="168.387" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="3364.02" cy="182.387" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3368.02" y1="272.537" x2="3360.02" y2="272.537" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3368.02" y1="269.537" x2="3360.02" y2="269.537" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3364.02" y1="268.537" x2="3364.02" y2="276.537" style="stroke:#181818;stroke-width:1;" />
+      <text x="3300.02" y="218.534" fill="#000" font-size="13" textLength="63.102" font-family="DejaVu Sans">CameraId</text>
     </g>
-    <g class="link" data-entity-1="ent0004" data-entity-2="ent0005" id="lnk16" data-source-line="104" data-link-type="crowfoot">
-      <path d="M3215.48,202.807 C3215.48,258.327 3215.48,335.227 3215.48,390.757" style="stroke:#181818;stroke-width:1;" fill="none" id="Role_InheritedRoles-Roles-1" codeLine="104" />
-      <line x1="3215.48" y1="192.807" x2="3209.48" y2="184.807" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3215.48" y1="192.807" x2="3221.48" y2="184.807" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3215.48" y1="192.807" x2="3215.48" y2="184.807" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="3215.48" cy="198.807" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3219.48" y1="394.757" x2="3211.48" y2="394.757" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3219.48" y1="391.757" x2="3211.48" y2="391.757" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3215.48" y1="390.757" x2="3215.48" y2="398.757" style="stroke:#181818;stroke-width:1;" />
-      <text x="3174.48" y="287.844" fill="#000" font-size="13" textLength="40.682" font-family="DejaVu Sans">RoleId</text>
+    <g class="link" data-entity-1="ent0004" data-entity-2="ent0014" id="lnk17" data-source-line="119" data-link-type="crowfoot">
+      <path d="M660.02,186.487 C660.02,251.867 660.02,345.827 660.02,345.827 C660.02,345.827 1073.81,345.827 1344.64,345.827" style="stroke:#181818;stroke-width:1;" fill="none" id="RefreshToken-Users" codeLine="119" />
+      <line x1="660.02" y1="176.487" x2="654.02" y2="168.487" style="stroke:#181818;stroke-width:1;" />
+      <line x1="660.02" y1="176.487" x2="666.02" y2="168.487" style="stroke:#181818;stroke-width:1;" />
+      <line x1="660.02" y1="176.487" x2="660.02" y2="168.487" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="660.02" cy="182.487" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1348.64" y1="341.827" x2="1348.64" y2="349.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1345.64" y1="341.827" x2="1345.64" y2="349.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1344.64" y1="345.827" x2="1352.64" y2="345.827" style="stroke:#181818;stroke-width:1;" />
+      <text x="875.66" y="341.894" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
     </g>
-    <g class="link" data-entity-1="ent0007" data-entity-2="ent0012" id="lnk17" data-source-line="105" data-link-type="crowfoot">
-      <path d="M1762.18,227.077 C1762.18,256.337 1762.18,266.377 1762.18,301.067" style="stroke:#181818;stroke-width:1;" fill="none" id="UserAccessTokens-Users" codeLine="105" />
-      <line x1="1762.18" y1="217.077" x2="1756.18" y2="209.077" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1762.18" y1="217.077" x2="1768.18" y2="209.077" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1762.18" y1="217.077" x2="1762.18" y2="209.077" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="1762.18" cy="223.077" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1766.18" y1="305.067" x2="1758.18" y2="305.067" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1766.18" y1="302.067" x2="1758.18" y2="302.067" style="stroke:#181818;stroke-width:1;" />
-      <line x1="1762.18" y1="301.067" x2="1762.18" y2="309.067" style="stroke:#181818;stroke-width:1;" />
-      <text x="1720.18" y="255.144" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0006" id="lnk18" data-source-line="120" data-link-type="crowfoot">
+      <path d="M2915.79,178.207 C2915.79,228.697 2915.79,291.727 2915.79,342.157" style="stroke:#181818;stroke-width:1;" fill="none" id="Role_InheritedRoles-Roles" codeLine="120" />
+      <line x1="2915.79" y1="168.207" x2="2909.79" y2="160.207" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2915.79" y1="168.207" x2="2921.79" y2="160.207" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2915.79" y1="168.207" x2="2915.79" y2="160.207" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="2915.79" cy="174.207" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2919.79" y1="346.157" x2="2911.79" y2="346.157" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2919.79" y1="343.157" x2="2911.79" y2="343.157" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2915.79" y1="342.157" x2="2915.79" y2="350.157" style="stroke:#181818;stroke-width:1;" />
+      <text x="2815.79" y="251.244" fill="#000" font-size="13" textLength="99.296" font-family="DejaVu Sans">InheritedRoleId</text>
     </g>
-    <g class="link" data-entity-1="ent0008" data-entity-2="ent0012" id="lnk18" data-source-line="106" data-link-type="crowfoot">
-      <path d="M2001.51,219.077 C2001.51,249.627 2001.51,263.167 2001.51,301.107" style="stroke:#181818;stroke-width:1;" fill="none" id="UserProfilePictures-Users" codeLine="106" />
-      <line x1="2001.51" y1="209.077" x2="1995.51" y2="201.077" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2001.51" y1="209.077" x2="2007.51" y2="201.077" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2001.51" y1="209.077" x2="2001.51" y2="201.077" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="2001.51" cy="215.077" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2005.51" y1="305.107" x2="1997.51" y2="305.107" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2005.51" y1="302.107" x2="1997.51" y2="302.107" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2001.51" y1="301.107" x2="2001.51" y2="309.107" style="stroke:#181818;stroke-width:1;" />
-      <text x="1959.51" y="251.164" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    <g class="link" data-entity-1="ent0005" data-entity-2="ent0006" id="lnk19" data-source-line="121" data-link-type="crowfoot">
+      <path d="M3010.24,178.207 C3010.24,228.697 3010.24,291.727 3010.24,342.157" style="stroke:#181818;stroke-width:1;" fill="none" id="Role_InheritedRoles-Roles-1" codeLine="121" />
+      <line x1="3010.24" y1="168.207" x2="3004.24" y2="160.207" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3010.24" y1="168.207" x2="3016.24" y2="160.207" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3010.24" y1="168.207" x2="3010.24" y2="160.207" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="3010.24" cy="174.207" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3014.24" y1="346.157" x2="3006.24" y2="346.157" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3014.24" y1="343.157" x2="3006.24" y2="343.157" style="stroke:#181818;stroke-width:1;" />
+      <line x1="3010.24" y1="342.157" x2="3010.24" y2="350.157" style="stroke:#181818;stroke-width:1;" />
+      <text x="2969.24" y="251.244" fill="#000" font-size="13" textLength="40.682" font-family="DejaVu Sans">RoleId</text>
     </g>
-    <g class="link" data-entity-1="ent0010" data-entity-2="ent0012" id="lnk19" data-source-line="107" data-link-type="crowfoot">
-      <path d="M2532.25,202.557 C2532.25,258.667 2532.25,339.717 2532.25,339.717 C2532.25,339.717 2311.19,339.717 2128.44,339.717" style="stroke:#181818;stroke-width:1;" fill="none" id="UserSettingsTimeFormat-Users" codeLine="107" />
-      <line x1="2532.25" y1="192.557" x2="2526.25" y2="184.557" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2532.25" y1="192.557" x2="2538.25" y2="184.557" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2532.25" y1="192.557" x2="2532.25" y2="184.557" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="2532.25" cy="198.557" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2124.44" y1="343.717" x2="2124.44" y2="335.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2127.44" y1="343.717" x2="2127.44" y2="335.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2128.44" y1="339.717" x2="2120.44" y2="339.717" style="stroke:#181818;stroke-width:1;" />
-      <text x="2361.93" y="335.784" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    <g class="link" data-entity-1="ent0008" data-entity-2="ent0014" id="lnk20" data-source-line="122" data-link-type="crowfoot">
+      <path d="M1333.17,188.827 C1427.75,188.827 1501.03,188.827 1501.03,188.827 C1501.03,188.827 1501.03,213.497 1501.03,252.357" style="stroke:#181818;stroke-width:1;" fill="none" id="UserAccessTokens-Users" codeLine="122" />
+      <line x1="1323.17" y1="188.827" x2="1315.17" y2="194.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1323.17" y1="188.827" x2="1315.17" y2="182.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1323.17" y1="188.827" x2="1315.17" y2="188.827" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="1329.17" cy="188.827" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1505.03" y1="256.357" x2="1497.03" y2="256.357" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1505.03" y1="253.357" x2="1497.03" y2="253.357" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1501.03" y1="252.357" x2="1501.03" y2="260.357" style="stroke:#181818;stroke-width:1;" />
+      <text x="1401.87" y="201.894" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
     </g>
-    <g class="link" data-entity-1="ent0011" data-entity-2="ent0005" id="lnk20" data-source-line="108" data-link-type="crowfoot">
-      <path d="M2895.55,202.817 C2895.55,281.367 2895.55,436.717 2895.55,436.717 C2895.55,436.717 2952.05,436.717 3018.31,436.717" style="stroke:#181818;stroke-width:1;" fill="none" id="User_Roles-Roles" codeLine="108" />
-      <line x1="2895.55" y1="192.817" x2="2889.55" y2="184.817" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2895.55" y1="192.817" x2="2901.55" y2="184.817" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2895.55" y1="192.817" x2="2895.55" y2="184.817" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="2895.55" cy="198.817" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3022.31" y1="432.717" x2="3022.31" y2="440.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3019.31" y1="432.717" x2="3019.31" y2="440.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="3018.31" y1="436.717" x2="3026.31" y2="436.717" style="stroke:#181818;stroke-width:1;" />
-      <text x="2854.55" y="372.214" fill="#000" font-size="13" textLength="40.682" font-family="DejaVu Sans">RoleId</text>
+    <g class="link" data-entity-1="ent0009" data-entity-2="ent0014" id="lnk21" data-source-line="123" data-link-type="crowfoot">
+      <path d="M1649,194.487 C1649,218.877 1649,222.817 1649,252.407" style="stroke:#181818;stroke-width:1;" fill="none" id="UserProfilePictures-Users" codeLine="123" />
+      <line x1="1649" y1="184.487" x2="1643" y2="176.487" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1649" y1="184.487" x2="1655" y2="176.487" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1649" y1="184.487" x2="1649" y2="176.487" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="1649" cy="190.487" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1653" y1="256.407" x2="1645" y2="256.407" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1653" y1="253.407" x2="1645" y2="253.407" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1649" y1="252.407" x2="1649" y2="260.407" style="stroke:#181818;stroke-width:1;" />
+      <text x="1607" y="214.514" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
     </g>
-    <g class="link" data-entity-1="ent0011" data-entity-2="ent0012" id="lnk21" data-source-line="109" data-link-type="crowfoot">
-      <path d="M2812.95,202.717 C2812.95,266.287 2812.95,369.717 2812.95,369.717 C2812.95,369.717 2399.29,369.717 2128.55,369.717" style="stroke:#181818;stroke-width:1;" fill="none" id="User_Roles-Users" codeLine="109" />
-      <line x1="2812.95" y1="192.717" x2="2806.95" y2="184.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2812.95" y1="192.717" x2="2818.95" y2="184.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2812.95" y1="192.717" x2="2812.95" y2="184.717" style="stroke:#181818;stroke-width:1;" />
-      <ellipse cx="2812.95" cy="198.717" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2124.55" y1="373.717" x2="2124.55" y2="365.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2127.55" y1="373.717" x2="2127.55" y2="365.717" style="stroke:#181818;stroke-width:1;" />
-      <line x1="2128.55" y1="369.717" x2="2120.55" y2="369.717" style="stroke:#181818;stroke-width:1;" />
-      <text x="2517.25" y="365.784" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    <g class="link" data-entity-1="ent0010" data-entity-2="ent0014" id="lnk22" data-source-line="124" data-link-type="crowfoot">
+      <path d="M1982.02,178.257 C1982.02,220.427 1982.02,264.827 1982.02,264.827 C1982.02,264.827 1900.4,264.827 1805.27,264.827" style="stroke:#181818;stroke-width:1;" fill="none" id="UserSettingsCulture-Users" codeLine="124" />
+      <line x1="1982.02" y1="168.257" x2="1976.02" y2="160.257" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1982.02" y1="168.257" x2="1988.02" y2="160.257" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1982.02" y1="168.257" x2="1982.02" y2="160.257" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="1982.02" cy="174.257" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1801.27" y1="268.827" x2="1801.27" y2="260.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1804.27" y1="268.827" x2="1804.27" y2="260.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1805.27" y1="264.827" x2="1797.27" y2="264.827" style="stroke:#181818;stroke-width:1;" />
+      <text x="1899.93" y="260.894" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    </g>
+    <g class="link" data-entity-1="ent0012" data-entity-2="ent0014" id="lnk23" data-source-line="125" data-link-type="crowfoot">
+      <path d="M2327.02,178.167 C2327.02,221.527 2327.02,268.827 2327.02,268.827 C2327.02,268.827 2027.1,268.827 1805.33,268.827" style="stroke:#181818;stroke-width:1;" fill="none" id="UserSettingsTimeFormat-Users" codeLine="125" />
+      <line x1="2327.02" y1="168.167" x2="2321.02" y2="160.167" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2327.02" y1="168.167" x2="2333.02" y2="160.167" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2327.02" y1="168.167" x2="2327.02" y2="160.167" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="2327.02" cy="174.167" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1801.33" y1="272.827" x2="1801.33" y2="264.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1804.33" y1="272.827" x2="1804.33" y2="264.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1805.33" y1="268.827" x2="1797.33" y2="268.827" style="stroke:#181818;stroke-width:1;" />
+      <text x="2074.5" y="264.894" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
+    </g>
+    <g class="link" data-entity-1="ent0013" data-entity-2="ent0006" id="lnk24" data-source-line="126" data-link-type="crowfoot">
+      <path d="M2690.31,178.217 C2690.31,251.477 2690.31,387.827 2690.31,387.827 C2690.31,387.827 2746.81,387.827 2813.07,387.827" style="stroke:#181818;stroke-width:1;" fill="none" id="User_Roles-Roles" codeLine="126" />
+      <line x1="2690.31" y1="168.217" x2="2684.31" y2="160.217" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2690.31" y1="168.217" x2="2696.31" y2="160.217" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2690.31" y1="168.217" x2="2690.31" y2="160.217" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="2690.31" cy="174.217" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2817.07" y1="383.827" x2="2817.07" y2="391.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2814.07" y1="383.827" x2="2814.07" y2="391.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2813.07" y1="387.827" x2="2821.07" y2="387.827" style="stroke:#181818;stroke-width:1;" />
+      <text x="2649.31" y="335.474" fill="#000" font-size="13" textLength="40.682" font-family="DejaVu Sans">RoleId</text>
+    </g>
+    <g class="link" data-entity-1="ent0013" data-entity-2="ent0014" id="lnk25" data-source-line="127" data-link-type="crowfoot">
+      <path d="M2607.72,178.417 C2607.72,222.957 2607.72,272.827 2607.72,272.827 C2607.72,272.827 2108.7,272.827 1805.19,272.827" style="stroke:#181818;stroke-width:1;" fill="none" id="User_Roles-Users" codeLine="127" />
+      <line x1="2607.72" y1="168.417" x2="2601.72" y2="160.417" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2607.72" y1="168.417" x2="2613.72" y2="160.417" style="stroke:#181818;stroke-width:1;" />
+      <line x1="2607.72" y1="168.417" x2="2607.72" y2="160.417" style="stroke:#181818;stroke-width:1;" />
+      <ellipse cx="2607.72" cy="174.417" rx="4" ry="4" fill="none" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1801.19" y1="276.827" x2="1801.19" y2="268.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1804.19" y1="276.827" x2="1804.19" y2="268.827" style="stroke:#181818;stroke-width:1;" />
+      <line x1="1805.19" y1="272.827" x2="1797.19" y2="272.827" style="stroke:#181818;stroke-width:1;" />
+      <text x="2216.66" y="268.894" fill="#000" font-size="13" textLength="41.717" font-family="DejaVu Sans">UserId</text>
     </g>
   </g>
 </svg>

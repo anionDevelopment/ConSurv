@@ -1,5 +1,5 @@
 /**
- * ConSurvBackend v3.0.43 API documentation
+ * ConSurvBackend v3.0.44 API documentation
  *
  * 
  *
@@ -21,5 +21,13 @@ export interface GenerateUserAccessTokenDTO {
      * The optional moment from which on the token is rejected. It must be in the future.
      */
     expiredMoment?: string | null;
+    /**
+     * Whether the access-token can be used for operations which modify data. It can not be changed after the token was generated.
+     */
+    isAllowedToModify?: boolean;
+    /**
+     * Whether the access-token can be used for operations which return sensitive data. It can not be changed after the token was generated.
+     */
+    isAllowedToRetrieveSensitiveData?: boolean;
 }
 

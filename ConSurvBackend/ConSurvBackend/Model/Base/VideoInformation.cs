@@ -17,18 +17,16 @@ namespace ConSurvBackend.Core.Model.Base
 
         /// <summary>
         /// Projects this instance into a <see cref="VideoInformationDTO"/> for client transfer.
-        /// Sensitive fields (e.g. <see cref="Certificate"/>) are intentionally excluded from the DTO.
+        /// The secrets (<see cref="StreamURL"/>, <see cref="Certificate"/>, <see cref="ONVIFUrl"/> and
+        /// <see cref="ONVIFPassword"/>) are intentionally excluded from the DTO, which has no property for them.
         /// </summary>
-        /// <returns>A DTO containing the publicly shareable video information.</returns>
+        /// <returns>A DTO containing the video information which can be shared with a client.</returns>
         public VideoInformationDTO ToDTO()
         {
             VideoInformationDTO result = new VideoInformationDTO()
             {
-                StreamURL = this.StreamURL,
                 SupportsPTZViaONVIF = this.SupportsPTZViaONVIF,
-                ONVIFUrl = this.ONVIFUrl,
                 ONVIFUsername = this.ONVIFUsername,
-                ONVIFPassword = this.ONVIFPassword,
             };
             return result;
         }

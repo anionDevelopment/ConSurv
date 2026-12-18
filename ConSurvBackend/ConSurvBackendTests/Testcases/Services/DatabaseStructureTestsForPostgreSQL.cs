@@ -59,7 +59,7 @@ namespace ConSurvBackend.Tests.Testcases.Services
                 //assert
                 Assert.IsTrue(plantUml.Contains("@startuml"));
                 Assert.IsTrue(plantUml.Contains("@enduml"));
-                foreach (string expectedTable in new[] { "Users", "AccessToken", "RefreshToken", "Roles", "User_Roles", "Role_InheritedRoles", "Cameras", "UserSettingsTheme", "UserSettingsTimeFormat", "Settings", "UserProfilePictures", "UserAccessTokens" })
+                foreach (string expectedTable in new[] { "Users", "AccessToken", "RefreshToken", "Roles", "User_Roles", "Role_InheritedRoles", "Cameras", "UserSettingsTheme", "UserSettingsTimeFormat", "UserSettingsCulture", "Settings", "UserProfilePictures", "UserAccessTokens", "MotionDetections" })
                 {
                     Assert.IsTrue(plantUml.Contains($"entity \"{expectedTable}\""));
                 }

@@ -1,3 +1,4 @@
+using GRYLibrary.Core.APIServer.Utilities;
 using ConSurvBackend.Core.Model.Base;
 using ConSurvBackend.Core.Model.BusinessTypes;
 using ConSurvBackend.Core.Model.DTOs;
@@ -8,6 +9,7 @@ using GRYLibrary.Core.APIServer.CommonDBTypes;
 using User = ConSurvBackend.Core.Model.BusinessTypes.User;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Net;
 
 namespace ConSurvBackend.Core.Services
@@ -18,8 +20,9 @@ namespace ConSurvBackend.Core.Services
         /// <param name="userId">The id of the user.</param>
         /// <param name="name">The optional name of the token. It is trimmed; an empty name is treated as no name.</param>
         /// <param name="expiredMoment">The optional moment from which on the token is rejected. It must be in the future.</param>
+        /// <param name="permissions">The permissions of the token. They can not be changed afterwards.</param>
         /// <returns>The stored token and its value, which is available only now.</returns>
-        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment);
+        public GeneratedUserAccessToken GenerateUserAccessToken(string userId, string? name, DateTimeOffset? expiredMoment, AccessTokenPermissions permissions);
 
         /// <summary>Returns all access-tokens which the given user generated, including the expired ones.</summary>
         /// <param name="userId">The id of the user.</param>
@@ -39,23 +42,39 @@ namespace ConSurvBackend.Core.Services
 
         /// <summary>Returns the color-scheme the given user chose.</summary>
         /// <param name="userId">The id of the user.</param>
-        /// <returns>"system", "light" or "dark". A user who did not choose a color-scheme yet gets "system", which follows the setting of the operating-system of that user.</returns>
-        public string GetThemeOfUser(string userId);
+        /// <returns>"system", "light" or "dark", or <see langword="null"/> if the user did not choose a color-scheme.</returns>
+        public string? GetThemeOfUser(string userId);
 
         /// <summary>Sets the color-scheme of the given user.</summary>
         /// <param name="userId">The id of the user.</param>
-        /// <param name="theme">"system", "light" or "dark".</param>
-        public void SetThemeOfUser(string userId, string theme);
+        /// <param name="theme">"system", "light" or "dark", or <see langword="null"/> to remove the choice of the user.</param>
+        public void SetThemeOfUser(string userId, string? theme);
 
         /// <summary>Returns the format in which the given user wants timestamps to be shown.</summary>
         /// <param name="userId">The id of the user.</param>
-        /// <returns>The chosen time-format. A user who did not choose one gets <see cref="TimeFormat.Iso8601"/>.</returns>
-        public TimeFormat GetTimeFormatOfUser(string userId);
+        /// <returns>The chosen time-format, or <see langword="null"/> if the user did not choose one.</returns>
+        public TimeFormat? GetTimeFormatOfUser(string userId);
 
         /// <summary>Sets the format in which the given user wants timestamps to be shown.</summary>
         /// <param name="userId">The id of the user.</param>
-        /// <param name="timeFormat">The name of a value of <see cref="TimeFormat"/>: "Iso8601", "American" or "European".</param>
-        public void SetTimeFormatOfUser(string userId, string timeFormat);
+        /// <param name="timeFormat">The name of a value of <see cref="TimeFormat"/>: "Iso8601", "American" or "European", or <see langword="null"/> to remove the choice of the user.</param>
+        public void SetTimeFormatOfUser(string userId, string? timeFormat);
+
+        /// <summary>Returns the culture which the given user chose as the language of the user-interface.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <returns>The chosen culture-identifier (for example "en" or "de-AT"), or <see langword="null"/> if the user did not choose one.</returns>
+        public string? GetCultureOfUser(string userId);
+
+        /// <summary>Sets the culture which the given user chose as the language of the user-interface.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="culture">A culture-identifier (for example "en" or "de-AT"), or <see langword="null"/> to remove the choice of the user.</param>
+        public void SetCultureOfUser(string userId, string? culture);
+
+        /// <summary>Sets all preferences of the given user at once. If one of the values is refused then none of them is stored.</summary>
+        /// <param name="userId">The id of the user.</param>
+        /// <param name="timeFormat">See <see cref="SetTimeFormatOfUser"/>.</param>
+        /// <param name="culture">See <see cref="SetCultureOfUser"/>.</param>
+        public void SetPreferencesOfUser(string userId, string? timeFormat, string? culture);
 
         /// <summary>
         /// Creates a new camera with the given name and stream URL.
@@ -106,6 +125,25 @@ namespace ConSurvBackend.Core.Services
         /// <returns>The <see cref="Camera"/> with the specified id.</returns>
         /// <exception cref="System.Collections.Generic.KeyNotFoundException">Thrown when no camera with the given id exists.</exception>
         public Camera GetCameraById(string cameraId);
+
+        /// <summary>Sets whether motion is detected for a camera.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="motionDetectionIsEnabled">Whether motion is detected for the camera.</param>
+        /// <exception cref="KeyNotFoundException">If no camera with the given id exists.</exception>
+        public void SetMotionDetectionIsEnabled(string cameraId, bool motionDetectionIsEnabled);
+
+        /// <summary>Stores that motion was detected for a camera.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="detectedMoment">The moment at which the motion was detected.</param>
+        public void AddMotionDetection(string cameraId, DateTimeOffset detectedMoment);
+
+        /// <summary>Returns the moments at which motion was detected for a camera, in ascending order.</summary>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <param name="fromMoment">The first moment of the time-frame (inclusive), or <see langword="null"/> for no lower bound.</param>
+        /// <param name="untilMoment">The last moment of the time-frame (inclusive), or <see langword="null"/> for no upper bound.</param>
+        /// <exception cref="KeyNotFoundException">If no camera with the given id exists.</exception>
+        /// <exception cref="BadRequestException">If the time-frame ends before it begins.</exception>
+        public IList<DateTimeOffset> GetMotionDetections(string cameraId, DateTimeOffset? fromMoment, DateTimeOffset? untilMoment);
 
         /// <summary>
         /// Returns the amount of defined cameras which currently provide a stream.
@@ -215,6 +253,17 @@ namespace ConSurvBackend.Core.Services
         public IDictionary<string, IList<string>> GetVideos();
 
         /// <summary>
+        /// Returns the recorded videos of a camera, the newest one first. They are read directly from the filesystem.
+        /// </summary>
+        /// <remarks>
+        /// The recording which is currently being written is not contained, because it is not playable until it is finished.
+        /// </remarks>
+        /// <param name="cameraId">The id of the camera.</param>
+        /// <returns>The recorded videos with the moment at which each of them was started and their duration.</returns>
+        /// <exception cref="KeyNotFoundException">Thrown when the camera does not exist.</exception>
+        public IList<VideoFileDTO> GetVideosOfCamera(string cameraId);
+
+        /// <summary>
         /// Deletes a specific recorded video for a camera.
         /// </summary>
         /// <param name="cameraId">The id of the camera that owns the video.</param>
@@ -231,12 +280,13 @@ namespace ConSurvBackend.Core.Services
         byte[] GetPreviewOfVideo(string cameraId, string filename);
 
         /// <summary>
-        /// Returns the raw bytes of the specified recorded video file.
+        /// Opens the specified recorded video file. The caller has to dispose the returned stream.
         /// </summary>
         /// <param name="cameraId">The id of the camera that owns the video.</param>
         /// <param name="filename">The filename of the video to retrieve.</param>
-        /// <returns>A byte array containing the video file content.</returns>
-        /// <exception cref="GRYLibrary.Core.Exceptions.BadRequestException">Thrown when the specified file does not exist.</exception>
-        byte[] GetVideo(string cameraId, string filename);
+        /// <returns>A seekable stream with the content of the video file.</returns>
+        /// <exception cref="KeyNotFoundException">Thrown when the camera or the specified file does not exist.</exception>
+        /// <exception cref="GRYLibrary.Core.Exceptions.BadRequestException">Thrown when the filename is not a plain filename.</exception>
+        Stream GetVideo(string cameraId, string filename);
     }
 }

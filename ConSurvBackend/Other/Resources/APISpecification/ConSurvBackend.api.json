@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.4",
   "info": {
-    "title": "ConSurvBackend v3.0.43 API documentation",
+    "title": "ConSurvBackend v3.0.44 API documentation",
     "description": "ConSurvBackend is the backend for ConSurv.",
     "termsOfService": "https://consurvbackend.test.local:443/API/Other/Resources/Information/TermsOfService",
     "contact": {
@@ -12,7 +12,7 @@
       "name": "License",
       "url": "https://consurvbackend.test.local:443/API/Other/Resources/Information/License"
     },
-    "version": "v3.0.43"
+    "version": "v3.0.44"
   },
   "paths": {
     "/API/v3/CameraController/GetPreview/{cameraId}": {
@@ -256,6 +256,257 @@
         }
       }
     },
+    "/API/v3/CameraController/GetMotionDetectionIsEnabled/{cameraId}": {
+      "get": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Returns whether motion is detected for a camera.",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/CameraController/SetMotionDetectionIsEnabled/{cameraId}": {
+      "put": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Sets whether motion is detected for a camera. While it is enabled, every detected motion is stored (see M:ConSurvBackend.Core.Controller.CameraController.GetMotionDetections(System.String,System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset})).",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enabled",
+            "in": "header",
+            "description": "true to detect motion for the camera.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/API/v3/CameraController/GetMotionDetections/{cameraId}": {
+      "get": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Returns the moments at which motion was detected for a camera, in ascending order.",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "description": "The first moment of the time-frame (inclusive). Without it the time-frame has no lower bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "until",
+            "in": "query",
+            "description": "The last moment of the time-frame (inclusive). Without it the time-frame has no upper bound.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/API/v3/CameraController/Cameras": {
       "get": {
         "tags": [
@@ -383,6 +634,85 @@
         }
       }
     },
+    "/API/v3/CameraController/ListVideosOfCamera/{cameraId}": {
+      "get": {
+        "tags": [
+          "Camera"
+        ],
+        "summary": "Returns the recorded videos of a camera with their duration and the moment at which each of them was started, the newest one first.\nThe recording which is currently being written is not contained.",
+        "parameters": [
+          {
+            "name": "cameraId",
+            "in": "path",
+            "description": "The unique identifier of the camera.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-AccessToken",
+            "in": "header",
+            "description": "Access Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoFileDTO"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoFileDTO"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VideoFileDTO"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/API/v3/CameraController/GetPreviewOfVideo{cameraId}/{filename}": {
       "get": {
         "tags": [
@@ -462,7 +792,55 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         }
       }
@@ -1013,17 +1391,17 @@
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/StringValueDTO"
+                  "$ref": "#/components/schemas/OptionalStringValueDTO"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StringValueDTO"
+                  "$ref": "#/components/schemas/OptionalStringValueDTO"
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StringValueDTO"
+                  "$ref": "#/components/schemas/OptionalStringValueDTO"
                 }
               }
             }
@@ -1049,21 +1427,21 @@
           }
         ],
         "requestBody": {
-          "description": "The color-scheme to store: \"system\", \"light\" or \"dark\".",
+          "description": "The color-scheme to store: \"system\", \"light\" or \"dark\". Without a value the color-scheme of the user is removed, so that the user has not chosen one anymore.",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/StringValueDTO"
+                "$ref": "#/components/schemas/OptionalStringValueDTO"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/StringValueDTO"
+                "$ref": "#/components/schemas/OptionalStringValueDTO"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/StringValueDTO"
+                "$ref": "#/components/schemas/OptionalStringValueDTO"
               }
             }
           }
@@ -1134,7 +1512,7 @@
           }
         ],
         "requestBody": {
-          "description": "The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\".",
+          "description": "The preferences to store. The time-format is \"Iso8601\", \"American\" or \"European\". The culture is a culture-identifier like \"en\" or \"de-AT\". A preference which is null is removed, so that the user has not chosen a value for it anymore.",
           "content": {
             "application/json": {
               "schema": {
@@ -1625,6 +2003,14 @@
             "description": "The optional moment from which on the token is rejected. It must be in the future.",
             "format": "date-time",
             "nullable": true
+          },
+          "isAllowedToModify": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which modify data. It can not be changed after the token was generated."
+          },
+          "isAllowedToRetrieveSensitiveData": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which return sensitive data. It can not be changed after the token was generated."
           }
         },
         "additionalProperties": false,
@@ -1716,6 +2102,18 @@
         "additionalProperties": false,
         "description": "Data transfer object used to deserialize an ONVIF PTZ command received from a client.\nThe ConSurvBackend.Core.Model.DTOs.ONVIFCommandDTO.CommandType discriminator selects the concrete ConSurvBackend.Core.Model.SpecialFunctions.ONVIF.Commands.ONVIFCommand subtype."
       },
+      "OptionalStringValueDTO": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "description": "The transported value, or null if there is none.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data transfer object for an operation whose payload is a single string-value which is optional."
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -1782,18 +2180,6 @@
         "additionalProperties": false,
         "description": "Data transfer object that encodes the current ConSurvBackend.Core.Model.RecordStates.RecordState of a camera\nas its type name for transport over the API."
       },
-      "StringValueDTO": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "string",
-            "description": "The transported value.",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "description": "Data transfer object for an operation whose payload is a single string-value."
-      },
       "UpdateCameraDTO": {
         "type": "object",
         "properties": {
@@ -1806,7 +2192,7 @@
             "nullable": true
           },
           "videoInformationDTO": {
-            "$ref": "#/components/schemas/VideoInformationDTO"
+            "$ref": "#/components/schemas/UpdateVideoInformationDTO"
           },
           "recordModeDTO": {
             "$ref": "#/components/schemas/RecordModeDTO"
@@ -1814,6 +2200,32 @@
         },
         "additionalProperties": false,
         "description": "Data transfer object that carries the fields a client wishes to update for an existing camera."
+      },
+      "UpdateVideoInformationDTO": {
+        "type": "object",
+        "properties": {
+          "streamURL": {
+            "type": "string",
+            "nullable": true
+          },
+          "supportsPTZViaONVIF": {
+            "type": "boolean"
+          },
+          "onvifUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "onvifUsername": {
+            "type": "string",
+            "nullable": true
+          },
+          "onvifPassword": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data transfer object with which a client changes the video-source configuration of a camera. It is only ever\nreceived by the server and never sent, because the stream-URL, the ONVIF-address and the ONVIF-password must\nnot leave the server (see ConSurvBackend.Core.Model.DTOs.VideoInformationDTO).\nA client can not read the current values, so a secret which is null or empty is not changed."
       },
       "UserAccessTokenDTO": {
         "type": "object",
@@ -1833,6 +2245,14 @@
             "description": "The moment from which on the token is rejected, or null if it never expires.",
             "format": "date-time",
             "nullable": true
+          },
+          "isAllowedToModify": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which modify data."
+          },
+          "isAllowedToRetrieveSensitiveData": {
+            "type": "boolean",
+            "description": "Whether the access-token can be used for operations which return sensitive data."
           }
         },
         "additionalProperties": false,
@@ -1874,38 +2294,54 @@
         "properties": {
           "timeFormat": {
             "type": "string",
-            "description": "The format in which timestamps are shown: \"Iso8601\", \"American\" or \"European\".",
+            "description": "The format in which timestamps are shown: \"Iso8601\", \"American\" or \"European\", or null if the user did not choose one.",
+            "nullable": true
+          },
+          "culture": {
+            "type": "string",
+            "description": "The culture-identifier (for example \"en\" or \"de-AT\") of the language of the user-interface, or null if the user did not choose one.",
             "nullable": true
           }
         },
         "additionalProperties": false,
-        "description": "Data transfer object for the preferences which a user chose for themselves."
+        "description": "Data transfer object for the preferences which a user chose for themselves. Every preference is optional: null states that the user did not choose a value."
+      },
+      "VideoFileDTO": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "description": "The plain file-name of the recording.",
+            "nullable": true
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "The moment at which the recording was started.",
+            "format": "date-time"
+          },
+          "durationInSeconds": {
+            "type": "number",
+            "description": "The duration of the recording in seconds, or null if it is unknown because the recording was not finished properly.",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Data transfer object for a recorded video-file of a camera."
       },
       "VideoInformationDTO": {
         "type": "object",
         "properties": {
-          "streamURL": {
-            "type": "string",
-            "nullable": true
-          },
           "supportsPTZViaONVIF": {
             "type": "boolean"
           },
-          "onvifUrl": {
-            "type": "string",
-            "nullable": true
-          },
           "onvifUsername": {
-            "type": "string",
-            "nullable": true
-          },
-          "onvifPassword": {
             "type": "string",
             "nullable": true
           }
         },
         "additionalProperties": false,
-        "description": "Data transfer object for the video-source configuration of a camera,\ncarrying only the fields that are safe to expose over the API."
+        "description": "Data transfer object for the video-source configuration of a camera which is sent to clients.\nIt carries only what a client needs to know and deliberately has no property for the stream-URL (it can contain a\nusername and a password), the ONVIF-address or the ONVIF-password: those are secrets of the camera which the\nserver must never send to a client under any circumstances (see the specification \"security-architecture\").\nA client sets them with ConSurvBackend.Core.Model.DTOs.UpdateVideoInformationDTO."
       }
     }
   },

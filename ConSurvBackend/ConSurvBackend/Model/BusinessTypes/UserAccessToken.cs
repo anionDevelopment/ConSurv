@@ -1,9 +1,10 @@
+using GRYLibrary.Core.APIServer.Utilities;
 using System;
 
 namespace ConSurvBackend.Core.Model.BusinessTypes
 {
     /// <summary>
-    /// An access-token which a user generated. A client which sends its value can do everything the user can do, except the actions of the user-controller.
+    /// An access-token which a user generated. A client which sends its value can do what the user can do within the permissions of the token (see <see cref="Permissions"/>), except the actions of the user-controller.
     /// Only the hash of the value is stored (see <see cref="ValueHash"/>), the value itself is known only to the user.
     /// </summary>
     public class UserAccessToken
@@ -23,19 +24,24 @@ namespace ConSurvBackend.Core.Model.BusinessTypes
         /// <summary>The moment from which on the token is rejected, or <see langword="null"/> if it never expires.</summary>
         public DateTimeOffset? ExpiredMoment { get; }
 
+        /// <summary>The permissions of the token. They are chosen when the token is generated and can not be changed afterwards.</summary>
+        public AccessTokenPermissions Permissions { get; }
+
         /// <summary>Initializes a new instance of <see cref="UserAccessToken"/>.</summary>
         /// <param name="id">The id of the token.</param>
         /// <param name="userId">The id of the user the token belongs to.</param>
         /// <param name="name">The name of the token, or <see langword="null"/>.</param>
         /// <param name="valueHash">The hex-encoded sha256-hash of the value of the token.</param>
         /// <param name="expiredMoment">The moment from which on the token is rejected, or <see langword="null"/> if it never expires.</param>
-        public UserAccessToken(string id, string userId, string? name, string valueHash, DateTimeOffset? expiredMoment)
+        /// <param name="permissions">The permissions of the token.</param>
+        public UserAccessToken(string id, string userId, string? name, string valueHash, DateTimeOffset? expiredMoment, AccessTokenPermissions permissions)
         {
             this.Id = id;
             this.UserId = userId;
             this.Name = name;
             this.ValueHash = valueHash;
             this.ExpiredMoment = expiredMoment;
+            this.Permissions = permissions;
         }
 
         /// <summary>Returns whether the token is expired at the given moment.</summary>

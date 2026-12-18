@@ -1,0 +1,1023 @@
+<?xml version='1.0' encoding='utf-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="ku">
+  <file id="ngi18n" original="ng.template">
+    <unit id="admin.menu.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-area-container/admin-area-container.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin-menu:</source>
+        <target>Menuya rêveberiyê:</target>
+      </segment>
+    </unit>
+    <unit id="admindashobardtitle">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin dashboard</source>
+        <target>Daşbordê rêveberiyê</target>
+      </segment>
+    </unit>
+    <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Use the profile-pictures of the users from Gravatar when available</source>
+        <target>Gava hebin, wêneyên profîlê yên bikarhêneran ji Gravatar bi kar bîne</target>
+      </segment>
+    </unit>
+    <unit id="admin.settings.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-settings/admin-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Settings</source>
+        <target>Mîheng</target>
+      </segment>
+    </unit>
+    <unit id="admin.user.works">
+      <notes>
+        <note category="location">src/app/modules/admin-area/user/user.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>user works!</source>
+        <target>bikarhêner dixebite!</target>
+      </segment>
+    </unit>
+    <unit id="admin.users-list.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/users-list/users-list.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>users</source>
+        <target>bikarhêner</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authenticated.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authenticated/hint-not-authenticated.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You must be authenticated for this action.</source>
+        <target>Ji bo vê çalakiyê divê tu têketî bî.</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authorized.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authorized/hint-not-authorized.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You are not authorized for this action.</source>
+        <target>Ji bo vê çalakiyê destûra te tune ye.</target>
+      </segment>
+    </unit>
+    <unit id="siteNotFound">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-found/hint-not-found.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Site not found</source>
+        <target>Malper nehat dîtin</target>
+      </segment>
+    </unit>
+    <unit id="logingreeting">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:2,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Welcome back, please login</source>
+        <target>Bi xêr hatî, ji kerema xwe têkeve</target>
+      </segment>
+    </unit>
+    <unit id="username">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Username</source>
+        <target>Navê bikarhêner</target>
+      </segment>
+    </unit>
+    <unit id="password">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Password</source>
+        <target>Şîfre</target>
+      </segment>
+    </unit>
+    <unit id="login.button.submit">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:14,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Login</source>
+        <target>Têkeve</target>
+      </segment>
+    </unit>
+    <unit id="oidc_provider_label">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with</source>
+        <target>Têkeve bi</target>
+      </segment>
+    </unit>
+    <unit id="oidc_login_button">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with selected provider</source>
+        <target>Bi pêşkêşkarê hilbijartî têkeve</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_loading">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Completing login, please wait...</source>
+        <target>Têketin diqede, ji kerema xwe bisekine...</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_missing_params">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
+      </notes>
+      <segment state="translated">
+        <source>Missing OIDC callback parameters.</source>
+        <target>Parametreyên vegerandina OIDC kêm in.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_state_mismatch">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
+      </notes>
+      <segment state="translated">
+        <source>Invalid OIDC state. Please try logging in again.</source>
+        <target>Rewşa OIDC nederbasdar e. Ji kerema xwe dîsa biceribîne têkevî.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_exchange_failed">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
+      </notes>
+      <segment state="translated">
+        <source>Login failed. Please try again.</source>
+        <target>Têketin têk çû. Ji kerema xwe dîsa biceribîne.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Access tokens</source>
+        <target>Nîşanên gihîştinê</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.description">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Nîşana gihîştinê dihêle ku muşteriyek mîna sepana ConSurvViewer bê navê bikarhêner û şîfreya te li ser navê te tevbigere. Dikare daneyên ne hesas bixwîne, mînak wêne û vîdyoyan. Ka dikare daneyên hesas jî biguherîne û bistîne, di dema çêkirinê de tê hilbijartin û paşê nayê guhertin. Nikare têkeve, hesabê te biguherîne an nîşanên gihîştinê birêve bibe.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nav</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.validuntil">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Valid until</source>
+        <target>Derbasdar heta</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Destûra guhertinê heye</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Destûra standina daneyên hesas heye</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generate">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:14,17</note>
+      </notes>
+      <segment state="translated">
+        <source>Generate access token</source>
+        <target>Nîşana gihîştinê çêke</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generated">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
+        <target>Nîşana gihîştinê ya nû niha kopî bike. Ew dîsa nayê nîşandan. ID-ya wê jî binivîse, lîsteya jêrîn nîşanê tenê bi ID-yê dinasîne.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:20,21</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>ID</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.value">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:24,25</note>
+      </notes>
+      <segment state="translated">
+        <source>Access token</source>
+        <target>Nîşana gihîştinê</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:29,31</note>
+      </notes>
+      <segment state="translated">
+        <source>You have not generated an access token yet.</source>
+        <target>Te hê nîşana gihîştinê çênekiriye.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:33,34</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nav</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:38</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>ID</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.expiredmoment">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:41,43</note>
+      </notes>
+      <segment state="translated">
+        <source>Expires</source>
+        <target>Diqede</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.never">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:46,50</note>
+      </notes>
+      <segment state="translated">
+        <source>Never</source>
+        <target>Qet</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Destûra guhertinê heye</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>Erê</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>Na</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Destûra standina daneyên hesas heye</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:71,73</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Vebijêrk</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.delete">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:73</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:73</note>
+      </notes>
+      <segment state="translated">
+        <source>Delete access token</source>
+        <target>Nîşana gihîştinê jê bibe</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:2</note>
+      </notes>
+      <segment state="translated">
+        <source>preview</source>
+        <target>pêşdîtin</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt.large">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:5</note>
+      </notes>
+      <segment state="translated">
+        <source>large preview</source>
+        <target>pêşdîtina mezin</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Tomar</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Demjimêr</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Navê pelê</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Dem</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Çalakî</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Tomarê bibîne</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Tomarê daxe</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Ji vê kamerayê tu tomar tune ne.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Tomar di her rûpelê de</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Rûpela yekem</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Rûpela berê</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Rûpela paşê</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Rûpela dawî</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-up">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Move up</source>
+        <target>Bilind bike</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-left">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+      </notes>
+      <segment state="translated">
+        <source>Move left</source>
+        <target>Bibe çepê</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-right">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+      </notes>
+      <segment state="translated">
+        <source>Move right</source>
+        <target>Bibe rastê</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-down">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Move down</source>
+        <target>Nizm bike</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-in">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom in</source>
+        <target>Nêzîk bike</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-out">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom out</source>
+        <target>Dûr bike</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.preview">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Pêşdîtin</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:12</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>ID</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nav</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:21,22</note>
+      </notes>
+      <segment state="translated">
+        <source>Mode</source>
+        <target>Awa</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.state">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:27,28</note>
+      </notes>
+      <segment state="translated">
+        <source>State</source>
+        <target>Rewş</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:33,34</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Vebijêrk</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.edit">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Kamerayê biguherîne</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.remove">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+      </notes>
+      <segment state="translated">
+        <source>Remove camera</source>
+        <target>Kamerayê rake</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.add">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+      </notes>
+      <segment state="translated">
+        <source>Add camera</source>
+        <target>Kamera zêde bike</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:1,3</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Kamerayê biguherîne</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Nav</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: Entrance-camera</source>
+        <target>Mînak: Kamera ya deriyê</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Stream-URL</source>
+        <target>URL ya weşanê</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:11</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: rtsp://example.com</source>
+        <target>Mînak: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Can receive ONVIF-commands.</source>
+        <target>Dikare fermanên ONVIF bistîne.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-URL</source>
+        <target>URL ya ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: http://192.168.1.100:8000</source>
+        <target>Mînak: http://192.168.1.100:8000</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Username</source>
+        <target>Navê bikarhêner ê ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: admin</source>
+        <target>Mînak: admin</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-password">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Password</source>
+        <target>Şîfreya ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.record-mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode</source>
+        <target>Awayê tomarkirinê</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Bê tomarkirin</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Her dem tomar bike</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Di dema livînê de tomar bike</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.cancel">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
+      </notes>
+      <segment state="translated">
+        <source>Cancel</source>
+        <target>Betal bike</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.save">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
+      </notes>
+      <segment state="translated">
+        <source>Save</source>
+        <target>Tomar bike</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Bê tomarkirin</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Her dem tomar bike</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Di dema livînê de tomar bike</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode unknown</source>
+        <target>Awayê tomarkirinê nenas e</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state not available</source>
+        <target>Rewşa tomarkirinê ne berdest e</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.currently-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>Currently recording</source>
+        <target>Niha tomar dike</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.idle">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Idle</source>
+        <target>Bêkar</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:8</note>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Not available</source>
+        <target>Ne berdest e</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state unknown</source>
+        <target>Rewşa tomarkirinê nenas e</target>
+      </segment>
+    </unit>
+    <unit id="user.menu.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-area-container/user-area-container.component.html:4,5</note>
+      </notes>
+      <segment state="translated">
+        <source>User-menu:</source>
+        <target>Menuya bikarhêner:</target>
+      </segment>
+    </unit>
+    <unit id="user.dashboard.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Silav</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Silav</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.logout">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Logout</source>
+        <target>Derkeve</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.unset">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
+      </notes>
+      <segment state="translated">
+        <source>unset</source>
+        <target>nehatiye danîn</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.notset">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
+      </notes>
+      <segment state="translated">
+        <source>Not set. Default:</source>
+        <target>Nehatiye danîn. Standard:</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>settings</source>
+        <target>mîheng</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>Color scheme</source>
+        <target>Nexşeya rengan</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme.system">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>System</source>
+        <target>Pergal</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.language">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:7</note>
+      </notes>
+      <segment state="translated">
+        <source>Language</source>
+        <target>Ziman</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.timeformat">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:11</note>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14</note>
+      </notes>
+      <segment state="translated">
+        <source>Time format</source>
+        <target>Formata demê</target>
+      </segment>
+    </unit>
+    <unit id="time_format_iso8601">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:11</note>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:16,18</note>
+      </notes>
+      <segment state="translated">
+        <source>ISO 8601</source>
+        <target>ISO 8601</target>
+      </segment>
+    </unit>
+    <unit id="time_format_american">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:22,24</note>
+      </notes>
+      <segment state="translated">
+        <source>American</source>
+        <target>Amerîkî</target>
+      </segment>
+    </unit>
+    <unit id="time_format_european">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:28,30</note>
+      </notes>
+      <segment state="translated">
+        <source>European</source>
+        <target>Ewropî</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

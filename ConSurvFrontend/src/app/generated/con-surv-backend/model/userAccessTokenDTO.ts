@@ -1,5 +1,5 @@
 /**
- * ConSurvBackend v3.0.43 API documentation
+ * ConSurvBackend v3.0.44 API documentation
  *
  * 
  *
@@ -25,5 +25,13 @@ export interface UserAccessTokenDTO {
      * The moment from which on the token is rejected, or null if it never expires.
      */
     expiredMoment?: string | null;
+    /**
+     * Whether the access-token can be used for operations which modify data.
+     */
+    isAllowedToModify?: boolean;
+    /**
+     * Whether the access-token can be used for operations which return sensitive data.
+     */
+    isAllowedToRetrieveSensitiveData?: boolean;
 }
 

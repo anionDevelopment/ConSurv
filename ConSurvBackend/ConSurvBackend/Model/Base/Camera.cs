@@ -13,6 +13,8 @@ namespace ConSurvBackend.Core.Model.Base
         public VideoInformation VideoInformation { get; internal set; }
         public RecordMode RecordMode { get; internal set; }
         public bool Enabled { get; internal set; }
+        /// <summary>Whether motion is detected for the camera. The detected motions are stored, see <see cref="Services.IBusinessLogicService.GetMotionDetections"/>.</summary>
+        public bool MotionDetectionIsEnabled { get; internal set; } = true;
         public TimeZoneInfo TimeZone { get; internal set; } = TimeZoneInfo.Local;//TODO make this configurable
         public Overlay Overlay { get; internal set; } = new Overlay();
 

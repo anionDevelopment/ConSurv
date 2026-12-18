@@ -2,160 +2,177 @@ using ConSurvBackend.Core.Model.Base;
 using ConSurvBackend.Core.Model.DTOs;
 using ConSurvBackend.Core.Model.RecordModes;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System.Linq;
 
 namespace ConSurvBackend.Tests.Testcases.Model
 {
     [TestClass]
     public class VideoInformationTests
     {
+        private const string StreamUrlWithPassword = "rtsp://tpuser:StreamSecret123@cam.example.com/stream";
+        private const string OnvifUrl = "http://cam.example.com:2020";
+        private const string OnvifPassword = "OnvifSecret456";
+
         [TestMethod]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
-        public void ToDTO_MapsAllPublicFields()
+        public void ToDTO_MapsTheFieldsWhichCanBeShared()
         {
             // arrange
             VideoInformation videoInformation = new VideoInformation
             {
-                StreamURL = "rtsp://cam.example.com/stream",
-                Certificate = "secret-cert",
+                StreamURL = StreamUrlWithPassword,
                 SupportsPTZViaONVIF = true,
-                ONVIFUrl = "http://cam.example.com/onvif",
+                ONVIFUrl = OnvifUrl,
                 ONVIFUsername = "admin",
-                ONVIFPassword = "secret",
+                ONVIFPassword = OnvifPassword,
             };
 
             // act
             VideoInformationDTO result = videoInformation.ToDTO();
 
             // assert
-            Assert.AreEqual(videoInformation.StreamURL, result.StreamURL);
-            Assert.AreEqual(videoInformation.SupportsPTZViaONVIF, result.SupportsPTZViaONVIF);
-            Assert.AreEqual(videoInformation.ONVIFUrl, result.ONVIFUrl);
-            Assert.AreEqual(videoInformation.ONVIFUsername, result.ONVIFUsername);
-            Assert.AreEqual(videoInformation.ONVIFPassword, result.ONVIFPassword);
+            Assert.IsTrue(result.SupportsPTZViaONVIF);
+            Assert.AreEqual("admin", result.ONVIFUsername);
         }
 
         [TestMethod]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
-        public void ToDTO_DoesNotExposesCertificate()
+        public void ToDTO_NeverContainsASecretOfTheCamera()
         {
             // arrange
             VideoInformation videoInformation = new VideoInformation
             {
-                StreamURL = "rtsp://cam.example.com/stream",
+                StreamURL = StreamUrlWithPassword,
                 Certificate = "this-must-not-leak",
-                SupportsPTZViaONVIF = false,
-            };
-
-            // act
-            VideoInformationDTO result = videoInformation.ToDTO();
-
-            // assert — VideoInformationDTO has no Certificate field by design
-            Assert.IsNotNull(result);
-            Assert.AreEqual(videoInformation.StreamURL, result.StreamURL);
-        }
-
-        [TestMethod]
-        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
-        public void ToDTO_WithNullOptionalFields_PreservesNulls()
-        {
-            // arrange
-            VideoInformation videoInformation = new VideoInformation
-            {
-                StreamURL = "rtsp://cam.example.com/stream",
-                SupportsPTZViaONVIF = false,
-                ONVIFUrl = null,
-                ONVIFUsername = null,
-                ONVIFPassword = null,
-            };
-
-            // act
-            VideoInformationDTO result = videoInformation.ToDTO();
-
-            // assert
-            Assert.IsNull(result.ONVIFUrl);
-            Assert.IsNull(result.ONVIFUsername);
-            Assert.IsNull(result.ONVIFPassword);
-        }
-
-        [TestMethod]
-        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
-        public void VideoInformationDTO_ToVideoInformation_MapsAllFields()
-        {
-            // arrange
-            VideoInformationDTO dto = new VideoInformationDTO
-            {
-                StreamURL = "rtsp://cam.example.com/stream",
                 SupportsPTZViaONVIF = true,
-                ONVIFUrl = "http://cam.example.com/onvif",
+                ONVIFUrl = OnvifUrl,
                 ONVIFUsername = "admin",
-                ONVIFPassword = "secret",
+                ONVIFPassword = OnvifPassword,
             };
 
             // act
-            VideoInformation result = dto.ToVideoInformation();
+            string json = System.Text.Json.JsonSerializer.Serialize(videoInformation.ToDTO());
 
             // assert
-            Assert.AreEqual(dto.StreamURL, result.StreamURL);
-            Assert.AreEqual(dto.SupportsPTZViaONVIF, result.SupportsPTZViaONVIF);
-            Assert.AreEqual(dto.ONVIFUrl, result.ONVIFUrl);
-            Assert.AreEqual(dto.ONVIFUsername, result.ONVIFUsername);
-            Assert.AreEqual(dto.ONVIFPassword, result.ONVIFPassword);
+            foreach (string secret in new string[] { StreamUrlWithPassword, "StreamSecret123", "cam.example.com", "this-must-not-leak", OnvifUrl, OnvifPassword })
+            {
+                Assert.IsFalse(json.Contains(secret), $"The serialized DTO contains \"{secret}\": {json}");
+            }
+            Assert.IsFalse(typeof(VideoInformationDTO).GetProperties().Any(property => property.Name is "StreamURL" or "ONVIFUrl" or "ONVIFPassword" or "Certificate"));
         }
 
         [TestMethod]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
-        public void VideoInformationDTO_ToVideoInformation_WithNullOptionalFields_PreservesNulls()
+        public void CameraDTO_NeverContainsASecretOfTheCamera()
         {
             // arrange
-            VideoInformationDTO dto = new VideoInformationDTO
+            CameraDTO cameraDTO = new CameraDTO()
             {
-                StreamURL = "rtsp://cam.example.com/stream",
-                SupportsPTZViaONVIF = false,
-                ONVIFUrl = null,
-                ONVIFUsername = null,
-                ONVIFPassword = null,
+                CameraId = "cam-001",
+                Name = "Entrance cam",
+                VideoInformationDTO = new VideoInformation
+                {
+                    StreamURL = StreamUrlWithPassword,
+                    ONVIFUrl = OnvifUrl,
+                    ONVIFPassword = OnvifPassword,
+                }.ToDTO(),
             };
 
             // act
-            VideoInformation result = dto.ToVideoInformation();
+            string json = System.Text.Json.JsonSerializer.Serialize(cameraDTO);
 
             // assert
-            Assert.IsNull(result.ONVIFUrl);
-            Assert.IsNull(result.ONVIFUsername);
-            Assert.IsNull(result.ONVIFPassword);
+            foreach (string secret in new string[] { "StreamSecret123", "rtsp://", OnvifUrl, OnvifPassword })
+            {
+                Assert.IsFalse(json.Contains(secret), $"The serialized DTO contains \"{secret}\": {json}");
+            }
         }
 
         [TestMethod]
         [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
-        public void UpdateCameraDTO_ToCamera_MapsAllFields()
+        public void UpdateVideoInformationDTO_ApplyTo_TakesTheProvidedValues()
+        {
+            // arrange
+            VideoInformation current = new VideoInformation { StreamURL = "rtsp://old", ONVIFUrl = "http://old", ONVIFUsername = "old", ONVIFPassword = "old", Certificate = "certificate" };
+            UpdateVideoInformationDTO dto = new UpdateVideoInformationDTO
+            {
+                StreamURL = StreamUrlWithPassword,
+                SupportsPTZViaONVIF = true,
+                ONVIFUrl = OnvifUrl,
+                ONVIFUsername = "admin",
+                ONVIFPassword = OnvifPassword,
+            };
+
+            // act
+            VideoInformation result = dto.ApplyTo(current);
+
+            // assert
+            Assert.AreEqual(StreamUrlWithPassword, result.StreamURL);
+            Assert.IsTrue(result.SupportsPTZViaONVIF);
+            Assert.AreEqual(OnvifUrl, result.ONVIFUrl);
+            Assert.AreEqual("admin", result.ONVIFUsername);
+            Assert.AreEqual(OnvifPassword, result.ONVIFPassword);
+            Assert.AreEqual("certificate", result.Certificate);
+            Assert.AreEqual("rtsp://old", current.StreamURL);
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        [DataRow(null)]
+        [DataRow("")]
+        public void UpdateVideoInformationDTO_ApplyTo_KeepsTheSecretsWhichAreNotProvided(string? notProvided)
+        {
+            // arrange
+            VideoInformation current = new VideoInformation { StreamURL = StreamUrlWithPassword, ONVIFUrl = OnvifUrl, ONVIFPassword = OnvifPassword };
+            UpdateVideoInformationDTO dto = new UpdateVideoInformationDTO
+            {
+                StreamURL = notProvided,
+                SupportsPTZViaONVIF = true,
+                ONVIFUrl = notProvided,
+                ONVIFUsername = "admin",
+                ONVIFPassword = notProvided,
+            };
+
+            // act
+            VideoInformation result = dto.ApplyTo(current);
+
+            // assert
+            Assert.AreEqual(StreamUrlWithPassword, result.StreamURL);
+            Assert.AreEqual(OnvifUrl, result.ONVIFUrl);
+            Assert.AreEqual(OnvifPassword, result.ONVIFPassword);
+            Assert.AreEqual("admin", result.ONVIFUsername);
+        }
+
+        [TestMethod]
+        [TestProperty(nameof(GRYLibrary.Core.Misc.TestKind), nameof(GRYLibrary.Core.Misc.TestKind.UnitTest))]
+        public void UpdateCameraDTO_ToCamera_MapsAllFieldsAndKeepsTheSecretsWhichAreNotProvided()
         {
             // arrange
             string cameraId = "cam-001";
+            Camera current = new Camera(cameraId, "Old name");
+            current.VideoInformation.StreamURL = StreamUrlWithPassword;
             UpdateCameraDTO dto = new UpdateCameraDTO
             {
                 CameraId = cameraId,
                 Name = "Entrance cam",
-                VideoInformationDTO = new VideoInformationDTO
+                VideoInformationDTO = new UpdateVideoInformationDTO
                 {
-                    StreamURL = "rtsp://entrance.example.com/stream",
                     SupportsPTZViaONVIF = true,
-                    ONVIFUrl = "http://entrance.example.com/onvif",
-                    ONVIFUsername = "admin",
-                    ONVIFPassword = "secret",
+                    ONVIFUrl = OnvifUrl,
                 },
                 RecordModeDTO = new RecordModeDTO { RecordMode = nameof(RecordAlways) },
             };
 
             // act
-            Camera result = dto.ToCamera();
+            Camera result = dto.ToCamera(current);
 
             // assert
             Assert.AreEqual(cameraId, result.Id);
             Assert.AreEqual("Entrance cam", result.Name);
             Assert.IsInstanceOfType(result.RecordMode, typeof(RecordAlways));
-            Assert.AreEqual(dto.VideoInformationDTO.StreamURL, result.VideoInformation.StreamURL);
-            Assert.AreEqual(dto.VideoInformationDTO.SupportsPTZViaONVIF, result.VideoInformation.SupportsPTZViaONVIF);
-            Assert.AreEqual(dto.VideoInformationDTO.ONVIFUrl, result.VideoInformation.ONVIFUrl);
+            Assert.AreEqual(StreamUrlWithPassword, result.VideoInformation.StreamURL);
+            Assert.IsTrue(result.VideoInformation.SupportsPTZViaONVIF);
+            Assert.AreEqual(OnvifUrl, result.VideoInformation.ONVIFUrl);
         }
     }
 }

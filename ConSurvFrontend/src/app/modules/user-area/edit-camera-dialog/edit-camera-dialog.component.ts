@@ -31,11 +31,12 @@ export class EditCameraDialogComponent {
     const data: any = inject<CameraDTO>(MAT_DIALOG_DATA);
     this.cameraData = data.camera;
     this.nameFormControl = new FormControl<any>(this.cameraData.name!);
-    this.rtspstreamurlFormControl = new FormControl<any>(this.cameraData.videoInformationDTO!.streamURL!);
+    // The server never sends the stream-URL, the ONVIF-URL and the ONVIF-password. These fields start empty and an empty field keeps the stored value.
+    this.rtspstreamurlFormControl = new FormControl<any>('');
     this.supportsPTZViaONVIFFormControl = new FormControl<any>(this.cameraData.videoInformationDTO!.supportsPTZViaONVIF!);
-    this.onvifUrlFormControl = new FormControl<any>(this.cameraData.videoInformationDTO!.onvifUrl ?? null);
+    this.onvifUrlFormControl = new FormControl<any>('');
     this.onvifUsernameFormControl = new FormControl<any>(this.cameraData.videoInformationDTO!.onvifUsername ?? null);
-    this.onvifPasswordFormControl = new FormControl<any>(this.cameraData.videoInformationDTO!.onvifPassword ?? null);
+    this.onvifPasswordFormControl = new FormControl<any>('');
     this.recordmodeFormControl = new FormControl<any>(this.cameraData.recordModeDTO!);
     this.recordmodeSelectFormControl = new FormControl<any>(this.cameraData.recordModeDTO!.recordMode);
     this.form = new FormGroup({
@@ -61,11 +62,11 @@ export class EditCameraDialogComponent {
       name: this.form.get('name')!.value,
       recordModeDTO: this.form.get('recordmode')!.value,
       videoInformationDTO: {
-        streamURL: this.form.get('rtspstreamurl')!.value,
+        streamURL: this.valueOrNull('rtspstreamurl'),
         supportsPTZViaONVIF: this.form.get('supportsPTZViaONVIF')!.value,
-        onvifUrl: this.form.get('onvifUrl')!.value,
+        onvifUrl: this.valueOrNull('onvifUrl'),
         onvifUsername: this.form.get('onvifUsername')!.value,
-        onvifPassword: this.form.get('onvifPassword')!.value,
+        onvifPassword: this.valueOrNull('onvifPassword'),
       },
     };
     this.cameraService.aPIV3CameraControllerUpdateCameraPut(this.storageService.getAccessToken(), updated).pipe(
@@ -76,6 +77,12 @@ export class EditCameraDialogComponent {
     ).subscribe((cameraDTO: CameraDTO) => {
       this.dialogRef.close(cameraDTO);
     });
+  }
+
+  /** An empty field is sent as null, which makes the server keep the stored value (the server does not send these values, so they can not be shown). */
+  private valueOrNull(controlName: string): string | null {
+    const value: string | null = this.form.get(controlName)!.value;
+    return value === null || value === '' ? null : value;
   }
 
   cancel() {

@@ -7,5 +7,6 @@ select `Id`,
 	`Enabled`,
 	`ONVIFUrl`,
 	`ONVIFUsername`,
-	`ONVIFPassword`
+	`ONVIFPassword`,
+	`MotionDetectionIsEnabled`
 from `Cameras`;

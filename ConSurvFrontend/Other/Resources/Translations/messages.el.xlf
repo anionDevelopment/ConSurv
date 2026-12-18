@@ -1,4 +1,1022 @@
 <?xml version='1.0' encoding='utf-8'?>
 <xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="el">
-  <file id="ngi18n" original="ng.template" />
+  <file id="ngi18n" original="ng.template">
+    <unit id="admin.menu.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-area-container/admin-area-container.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin-menu:</source>
+        <target>Μενού διαχειριστή:</target>
+      </segment>
+    </unit>
+    <unit id="admindashobardtitle">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Admin dashboard</source>
+        <target>Πίνακας διαχείρισης</target>
+      </segment>
+    </unit>
+    <unit id="admin.dashboard.setting.profile-pictures-from-gravatar">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-dashboard/admin-dashboard.component.html:5,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Use the profile-pictures of the users from Gravatar when available</source>
+        <target>Χρήση των εικόνων προφίλ των χρηστών από το Gravatar, όταν είναι διαθέσιμες</target>
+      </segment>
+    </unit>
+    <unit id="admin.settings.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/admin-settings/admin-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Settings</source>
+        <target>Ρυθμίσεις</target>
+      </segment>
+    </unit>
+    <unit id="admin.user.works">
+      <notes>
+        <note category="location">src/app/modules/admin-area/user/user.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>user works!</source>
+        <target>ο χρήστης λειτουργεί!</target>
+      </segment>
+    </unit>
+    <unit id="admin.users-list.title">
+      <notes>
+        <note category="location">src/app/modules/admin-area/users-list/users-list.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>users</source>
+        <target>χρήστες</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authenticated.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authenticated/hint-not-authenticated.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You must be authenticated for this action.</source>
+        <target>Πρέπει να έχετε πιστοποιηθεί για αυτή την ενέργεια.</target>
+      </segment>
+    </unit>
+    <unit id="hint.not-authorized.message">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-authorized/hint-not-authorized.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>You are not authorized for this action.</source>
+        <target>Δεν έχετε εξουσιοδότηση για αυτή την ενέργεια.</target>
+      </segment>
+    </unit>
+    <unit id="siteNotFound">
+      <notes>
+        <note category="location">src/app/modules/home-page/hint-not-found/hint-not-found.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Site not found</source>
+        <target>Η σελίδα δεν βρέθηκε</target>
+      </segment>
+    </unit>
+    <unit id="logingreeting">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:2,4</note>
+      </notes>
+      <segment state="translated">
+        <source>Welcome back, please login</source>
+        <target>Καλώς ήρθατε ξανά, παρακαλώ συνδεθείτε</target>
+      </segment>
+    </unit>
+    <unit id="username">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Username</source>
+        <target>Όνομα χρήστη</target>
+      </segment>
+    </unit>
+    <unit id="password">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Password</source>
+        <target>Κωδικός πρόσβασης</target>
+      </segment>
+    </unit>
+    <unit id="login.button.submit">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:14,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Login</source>
+        <target>Σύνδεση</target>
+      </segment>
+    </unit>
+    <unit id="oidc_provider_label">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with</source>
+        <target>Σύνδεση με</target>
+      </segment>
+    </unit>
+    <unit id="oidc_login_button">
+      <notes>
+        <note category="location">src/app/modules/home-page/login-form/login-form.component.html:25,26</note>
+      </notes>
+      <segment state="translated">
+        <source>Login with selected provider</source>
+        <target>Σύνδεση με τον επιλεγμένο πάροχο</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_loading">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.html:3,5</note>
+      </notes>
+      <segment state="translated">
+        <source>Completing login, please wait...</source>
+        <target>Ολοκλήρωση σύνδεσης, παρακαλώ περιμένετε...</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_missing_params">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:34</note>
+      </notes>
+      <segment state="translated">
+        <source>Missing OIDC callback parameters.</source>
+        <target>Λείπουν παράμετροι επανάκλησης OIDC.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_state_mismatch">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:39</note>
+      </notes>
+      <segment state="translated">
+        <source>Invalid OIDC state. Please try logging in again.</source>
+        <target>Μη έγκυρη κατάσταση OIDC. Παρακαλώ προσπαθήστε να συνδεθείτε ξανά.</target>
+      </segment>
+    </unit>
+    <unit id="oidc_callback_exchange_failed">
+      <notes>
+        <note category="location">src/app/modules/home-page/oidc-callback/oidc-callback.component.ts:56</note>
+      </notes>
+      <segment state="translated">
+        <source>Login failed. Please try again.</source>
+        <target>Η σύνδεση απέτυχε. Παρακαλώ προσπαθήστε ξανά.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Access tokens</source>
+        <target>Διακριτικά πρόσβασης</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.description">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:2,3</note>
+      </notes>
+      <segment state="translated">
+        <source>An access token lets a client like the app ConSurvViewer act on your behalf without your username and your password. It can read data which is not sensitive, for example pictures and videos. Whether it can also modify and retrieve sensitive data is chosen when it is generated and can not be changed afterwards. It can not log in, change your account or manage access tokens.</source>
+        <target>Ένα διακριτικό πρόσβασης επιτρέπει σε έναν πελάτη, όπως η εφαρμογή ConSurvViewer, να ενεργεί εκ μέρους σας χωρίς το όνομα χρήστη και τον κωδικό πρόσβασής σας. Μπορεί να διαβάζει δεδομένα που δεν είναι ευαίσθητα, για παράδειγμα εικόνες και βίντεο. Το αν μπορεί επίσης να τροποποιεί και να ανακτά ευαίσθητα δεδομένα επιλέγεται κατά τη δημιουργία του και δεν μπορεί να αλλάξει αργότερα. Δεν μπορεί να συνδεθεί, να αλλάξει τον λογαριασμό σας ή να διαχειριστεί διακριτικά πρόσβασης.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Όνομα</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.validuntil">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Valid until</source>
+        <target>Ισχύει έως</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,13</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Επιτρέπεται η τροποποίηση</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:13,14</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Επιτρέπεται η ανάκτηση ευαίσθητων δεδομένων</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generate">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:12,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Generate access token</source>
+        <target>Δημιουργία διακριτικού πρόσβασης</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.generated">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:16,17</note>
+      </notes>
+      <segment state="translated">
+        <source>Copy the new access token now. It is not shown again. Note its id as well, the list below identifies the token only by its id.</source>
+        <target>Αντιγράψτε τώρα το νέο διακριτικό πρόσβασης. Δεν θα εμφανιστεί ξανά. Σημειώστε και το αναγνωριστικό του, καθώς η παρακάτω λίστα αναγνωρίζει το διακριτικό μόνο από το αναγνωριστικό.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>Αναγνωριστικό</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.value">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:22,23</note>
+      </notes>
+      <segment state="translated">
+        <source>Access token</source>
+        <target>Διακριτικό πρόσβασης</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:27,29</note>
+      </notes>
+      <segment state="translated">
+        <source>You have not generated an access token yet.</source>
+        <target>Δεν έχετε δημιουργήσει ακόμα διακριτικό πρόσβασης.</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:31,32</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Όνομα</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:36</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>Αναγνωριστικό</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.expiredmoment">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:39,41</note>
+      </notes>
+      <segment state="translated">
+        <source>Expires</source>
+        <target>Λήγει</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.never">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:44,48</note>
+      </notes>
+      <segment state="translated">
+        <source>Never</source>
+        <target>Ποτέ</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtomodify">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51,53</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to modify</source>
+        <target>Επιτρέπεται η τροποποίηση</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.yes">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:54,56</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:64,66</note>
+      </notes>
+      <segment state="translated">
+        <source>Yes</source>
+        <target>Ναι</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.no">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:56,60</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:66,70</note>
+      </notes>
+      <segment state="translated">
+        <source>No</source>
+        <target>Όχι</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.isallowedtoretrievesensitivedata">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:61,63</note>
+      </notes>
+      <segment state="translated">
+        <source>Allowed to retrieve sensitive data</source>
+        <target>Επιτρέπεται η ανάκτηση ευαίσθητων δεδομένων</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:49,51</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Επιλογές</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.accesstokens.delete">
+      <notes>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+        <note category="location">src/app/modules/user-area/access-tokens/access-tokens.component.html:51</note>
+      </notes>
+      <segment state="translated">
+        <source>Delete access token</source>
+        <target>Διαγραφή διακριτικού πρόσβασης</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:2</note>
+      </notes>
+      <segment state="translated">
+        <source>preview</source>
+        <target>προεπισκόπηση</target>
+      </segment>
+    </unit>
+    <unit id="camera-preview.img.alt.large">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-preview/camera-preview.component.html:5</note>
+      </notes>
+      <segment state="translated">
+        <source>large preview</source>
+        <target>μεγάλη προεπισκόπηση</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:1,2</note>
+      </notes>
+      <segment state="translated">
+        <source>Recordings</source>
+        <target>Εγγραφές</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.timestamp">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Timestamp</source>
+        <target>Χρονική σήμανση</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.filename">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:11,12</note>
+      </notes>
+      <segment state="translated">
+        <source>Filename</source>
+        <target>Όνομα αρχείου</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.duration">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Duration</source>
+        <target>Διάρκεια</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.header.actions">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:19,20</note>
+      </notes>
+      <segment state="translated">
+        <source>Actions</source>
+        <target>Ενέργειες</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.view">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:21</note>
+      </notes>
+      <segment state="translated">
+        <source>View recording</source>
+        <target>Προβολή εγγραφής</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.button.download">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Download recording</source>
+        <target>Λήψη εγγραφής</target>
+      </segment>
+    </unit>
+    <unit id="camera-recordings.none">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/camera-recordings.component.html:34,36</note>
+      </notes>
+      <segment state="translated">
+        <source>There are no recordings of this camera.</source>
+        <target>Δεν υπάρχουν εγγραφές αυτής της κάμερας.</target>
+      </segment>
+    </unit>
+    <unit id="paginator.items-per-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Entries per page</source>
+        <target>Καταχωρίσεις ανά σελίδα</target>
+      </segment>
+    </unit>
+    <unit id="paginator.first-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:7</note>
+      </notes>
+      <segment state="translated">
+        <source>First page</source>
+        <target>Πρώτη σελίδα</target>
+      </segment>
+    </unit>
+    <unit id="paginator.previous-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Previous page</source>
+        <target>Προηγούμενη σελίδα</target>
+      </segment>
+    </unit>
+    <unit id="paginator.next-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:9</note>
+      </notes>
+      <segment state="translated">
+        <source>Next page</source>
+        <target>Επόμενη σελίδα</target>
+      </segment>
+    </unit>
+    <unit id="paginator.last-page">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera-recordings/paginator-texts.ts:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Last page</source>
+        <target>Τελευταία σελίδα</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-up">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Move up</source>
+        <target>Μετακίνηση πάνω</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-left">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:13</note>
+      </notes>
+      <segment state="translated">
+        <source>Move left</source>
+        <target>Μετακίνηση αριστερά</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-right">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:16</note>
+      </notes>
+      <segment state="translated">
+        <source>Move right</source>
+        <target>Μετακίνηση δεξιά</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.move-down">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Move down</source>
+        <target>Μετακίνηση κάτω</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-in">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom in</source>
+        <target>Μεγέθυνση</target>
+      </segment>
+    </unit>
+    <unit id="camera.button.zoom-out">
+      <notes>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+        <note category="location">src/app/modules/user-area/camera/camera.component.html:27</note>
+      </notes>
+      <segment state="translated">
+        <source>Zoom out</source>
+        <target>Σμίκρυνση</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.preview">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Preview</source>
+        <target>Προεπισκόπηση</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.id">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:12</note>
+      </notes>
+      <segment state="translated">
+        <source>Id</source>
+        <target>Αναγνωριστικό</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:15,16</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Όνομα</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:21,22</note>
+      </notes>
+      <segment state="translated">
+        <source>Mode</source>
+        <target>Λειτουργία</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.state">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:27,28</note>
+      </notes>
+      <segment state="translated">
+        <source>State</source>
+        <target>Κατάσταση</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.header.options">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:33,34</note>
+      </notes>
+      <segment state="translated">
+        <source>Options</source>
+        <target>Επιλογές</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.edit">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:35</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Επεξεργασία κάμερας</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.remove">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:38</note>
+      </notes>
+      <segment state="translated">
+        <source>Remove camera</source>
+        <target>Αφαίρεση κάμερας</target>
+      </segment>
+    </unit>
+    <unit id="cameras-list.button.add">
+      <notes>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+        <note category="location">src/app/modules/user-area/cameras-list/cameras-list.component.html:48</note>
+      </notes>
+      <segment state="translated">
+        <source>Add camera</source>
+        <target>Προσθήκη κάμερας</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:1,3</note>
+      </notes>
+      <segment state="translated">
+        <source>Edit camera</source>
+        <target>Επεξεργασία κάμερας</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Name</source>
+        <target>Όνομα</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.name.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: Entrance-camera</source>
+        <target>Παράδειγμα: Κάμερα εισόδου</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Stream-URL</source>
+        <target>URL ροής</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.stream-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:11</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: rtsp://example.com</source>
+        <target>Παράδειγμα: rtsp://example.com</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.keep-hint">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:12,15</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:21,24</note>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:32,36</note>
+      </notes>
+      <segment state="initial" subState="sc:fallback">
+        <source>Leave empty to keep the stored value. It is never shown.</source>
+        <target>Leave empty to keep the stored value. It is never shown.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:14,15</note>
+      </notes>
+      <segment state="translated">
+        <source>Can receive ONVIF-commands.</source>
+        <target>Μπορεί να λαμβάνει εντολές ONVIF.</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:18,19</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-URL</source>
+        <target>URL ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-url.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:19</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: http://192.168.1.100:8000</source>
+        <target>Παράδειγμα: http://192.168.1.100:8000</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:23,24</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Username</source>
+        <target>Όνομα χρήστη ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-username.placeholder">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:24</note>
+      </notes>
+      <segment state="translated">
+        <source>Example: admin</source>
+        <target>Παράδειγμα: admin</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.onvif-password">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:28,29</note>
+      </notes>
+      <segment state="translated">
+        <source>ONVIF-Password</source>
+        <target>Κωδικός πρόσβασης ONVIF</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.field.record-mode">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:35,36</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode</source>
+        <target>Λειτουργία εγγραφής</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:37,38</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Χωρίς εγγραφή</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:38,39</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Συνεχής εγγραφή</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.record-mode.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:39,42</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Εγγραφή σε κίνηση</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.cancel">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:45,46</note>
+      </notes>
+      <segment state="translated">
+        <source>Cancel</source>
+        <target>Ακύρωση</target>
+      </segment>
+    </unit>
+    <unit id="edit-camera-dialog.button.save">
+      <notes>
+        <note category="location">src/app/modules/user-area/edit-camera-dialog/edit-camera-dialog.component.html:46,47</note>
+      </notes>
+      <segment state="translated">
+        <source>Save</source>
+        <target>Αποθήκευση</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.no-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>No recording</source>
+        <target>Χωρίς εγγραφή</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-always">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Record always</source>
+        <target>Συνεχής εγγραφή</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.record-on-movements">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:8</note>
+      </notes>
+      <segment state="translated">
+        <source>Record on movements</source>
+        <target>Εγγραφή σε κίνηση</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-mode unknown</source>
+        <target>Άγνωστη λειτουργία εγγραφής</target>
+      </segment>
+    </unit>
+    <unit id="record-mode-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-mode-indicator/record-mode-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state not available</source>
+        <target>Η κατάσταση εγγραφής δεν είναι διαθέσιμη</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.currently-recording">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>Currently recording</source>
+        <target>Εγγραφή σε εξέλιξη</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.idle">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:6</note>
+      </notes>
+      <segment state="translated">
+        <source>Idle</source>
+        <target>Αδράνεια</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.not-available">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:8</note>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:15</note>
+      </notes>
+      <segment state="translated">
+        <source>Not available</source>
+        <target>Μη διαθέσιμη</target>
+      </segment>
+    </unit>
+    <unit id="record-state-indicator.tooltip.unknown">
+      <notes>
+        <note category="location">src/app/modules/user-area/record-state-indicator/record-state-indicator.component.html:10</note>
+      </notes>
+      <segment state="translated">
+        <source>Record-state unknown</source>
+        <target>Άγνωστη κατάσταση εγγραφής</target>
+      </segment>
+    </unit>
+    <unit id="user.menu.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-area-container/user-area-container.component.html:4,5</note>
+      </notes>
+      <segment state="translated">
+        <source>User-menu:</source>
+        <target>Μενού χρήστη:</target>
+      </segment>
+    </unit>
+    <unit id="user.dashboard.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-dashboard/user-dashboard.component.html:4,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Γεια σας</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.greeting">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:6,8</note>
+      </notes>
+      <segment state="translated">
+        <source>Hello</source>
+        <target>Γεια σας</target>
+      </segment>
+    </unit>
+    <unit id="user.icon.menu.logout">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-icon/user-icon.component.html:10,11</note>
+      </notes>
+      <segment state="translated">
+        <source>Logout</source>
+        <target>Αποσύνδεση</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.unset">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:5,7</note>
+      </notes>
+      <segment state="translated">
+        <source>unset</source>
+        <target>μη ορισμένο</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.notset">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-setting/user-setting.component.html:8,9</note>
+      </notes>
+      <segment state="translated">
+        <source>Not set. Default:</source>
+        <target>Δεν έχει οριστεί. Προεπιλογή:</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.title">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:3,4</note>
+      </notes>
+      <segment state="translated">
+        <source>settings</source>
+        <target>ρυθμίσεις</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:5,6</note>
+      </notes>
+      <segment state="translated">
+        <source>Color scheme</source>
+        <target>Χρωματικό σχήμα</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.colorscheme.system">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:4</note>
+      </notes>
+      <segment state="translated">
+        <source>System</source>
+        <target>Σύστημα</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.language">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:9,10</note>
+      </notes>
+      <segment state="translated">
+        <source>Language</source>
+        <target>Γλώσσα</target>
+      </segment>
+    </unit>
+    <unit id="user.settings.timeformat">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:14,15</note>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:17</note>
+      </notes>
+      <segment state="translated">
+        <source>Time format</source>
+        <target>Μορφή ώρας</target>
+      </segment>
+    </unit>
+    <unit id="time_format_iso8601">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:19,21</note>
+      </notes>
+      <segment state="translated">
+        <source>ISO 8601</source>
+        <target>ISO 8601</target>
+      </segment>
+    </unit>
+    <unit id="time_format_american">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:25,27</note>
+      </notes>
+      <segment state="translated">
+        <source>American</source>
+        <target>Αμερικανική</target>
+      </segment>
+    </unit>
+    <unit id="time_format_european">
+      <notes>
+        <note category="location">src/app/modules/user-area/user-settings/user-settings.component.html:31,33</note>
+      </notes>
+      <segment state="translated">
+        <source>European</source>
+        <target>Ευρωπαϊκή</target>
+      </segment>
+    </unit>
+  </file>
 </xliff>

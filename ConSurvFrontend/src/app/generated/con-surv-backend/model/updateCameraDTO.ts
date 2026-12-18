@@ -1,5 +1,5 @@
 /**
- * ConSurvBackend v3.0.43 API documentation
+ * ConSurvBackend v3.0.44 API documentation
  *
  * 
  *
@@ -8,7 +8,7 @@
  * Do not edit the class manually.
  */
 import { RecordModeDTO } from './recordModeDTO';
-import { VideoInformationDTO } from './videoInformationDTO';
+import { UpdateVideoInformationDTO } from './updateVideoInformationDTO';
 
 
 /**
@@ -17,7 +17,7 @@ import { VideoInformationDTO } from './videoInformationDTO';
 export interface UpdateCameraDTO { 
     cameraId?: string | null;
     name?: string | null;
-    videoInformationDTO?: VideoInformationDTO;
+    videoInformationDTO?: UpdateVideoInformationDTO;
     recordModeDTO?: RecordModeDTO;
 }
 

@@ -120,6 +120,11 @@ namespace ConSurvBackend.Core.Miscellaneous
             return this.LoadSQLScript("SetThemeOfUser");
         }
 
+        public string GetScriptRemoveThemeOfUser()
+        {
+            return this.LoadSQLScript("RemoveThemeOfUser");
+        }
+
         public string GetScriptGetTimeFormatOfUser()
         {
             return this.LoadSQLScript("GetTimeFormatOfUser");
@@ -128,6 +133,26 @@ namespace ConSurvBackend.Core.Miscellaneous
         public string GetScriptSetTimeFormatOfUser()
         {
             return this.LoadSQLScript("SetTimeFormatOfUser");
+        }
+
+        public string GetScriptRemoveTimeFormatOfUser()
+        {
+            return this.LoadSQLScript("RemoveTimeFormatOfUser");
+        }
+
+        public string GetScriptGetCultureOfUser()
+        {
+            return this.LoadSQLScript("GetCultureOfUser");
+        }
+
+        public string GetScriptSetCultureOfUser()
+        {
+            return this.LoadSQLScript("SetCultureOfUser");
+        }
+
+        public string GetScriptRemoveCultureOfUser()
+        {
+            return this.LoadSQLScript("RemoveCultureOfUser");
         }
 
         public string GetScriptGetSetting()
@@ -168,6 +193,21 @@ namespace ConSurvBackend.Core.Miscellaneous
         public string GetScriptDeleteUserAccessToken()
         {
             return this.LoadSQLScript("DeleteUserAccessToken");
+        }
+
+        public string GetScriptSetMotionDetectionIsEnabledOfCamera()
+        {
+            return this.LoadSQLScript("SetMotionDetectionIsEnabledOfCamera");
+        }
+
+        public string GetScriptAddMotionDetection()
+        {
+            return this.LoadSQLScript("AddMotionDetection");
+        }
+
+        public string GetScriptGetMotionDetectionsOfCamera()
+        {
+            return this.LoadSQLScript("GetMotionDetectionsOfCamera");
         }
 
         public string GetScriptSetNameOfPersonOfUser()

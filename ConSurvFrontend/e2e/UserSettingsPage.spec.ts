@@ -8,8 +8,8 @@ import { respondWith } from './support/SimulatedBackend';
  * table shows every variant of its cells.
  */
 const accessTokensOfTheSimulatedUser = [
-    { id: '3f1c9a7e0b2d4c6e8a1b3d5f7092e4c6', name: 'ConSurvViewer on my phone', expiredMoment: '2027-06-30T22:00:00+00:00' },
-    { id: '9b8a7c6d5e4f30211203f4e5d6c7b8a9', name: null, expiredMoment: null },
+    { id: '3f1c9a7e0b2d4c6e8a1b3d5f7092e4c6', name: 'ConSurvViewer on my phone', expiredMoment: '2027-06-30T22:00:00+00:00', isAllowedToModify: true, isAllowedToRetrieveSensitiveData: false },
+    { id: '9b8a7c6d5e4f30211203f4e5d6c7b8a9', name: null, expiredMoment: null, isAllowedToModify: false, isAllowedToRetrieveSensitiveData: true },
 ];
 
 test.describe('User-settings-page', () => {
