@@ -543,7 +543,9 @@ paths:
             string videoEncoderArgument = useGpuAcceleration ? _GpuVideoEncoderArgument : _CpuVideoEncoderArgument;
             string ffmpegArgument = GetInputHardwareAccelerationArgument(useGpuAcceleration) + "-fflags +genpts -rtsp_transport tcp -use_wallclock_as_timestamps 1  -i \"" + camera.VideoInformation.StreamURL + "\" -loop 1 -i \"" + overlayFile + "\"";
             ffmpegArgument = ffmpegArgument + " -filter_complex \"[0:v][1:v]overlay=0:0:format=auto,drawtext=fontfile='" + this.GetFontFileOfTheOverlayText() + "':fontsize=60:fontcolor=white:text='" + camera.Name + " (" + camera.Id + ") %{localtime\\:%Y-%m-%d %H\\\\\\:%M\\\\\\:%S}':box=1:boxcolor=black@0.5:boxborderw=10:x=(w-text_w):y=(h-text_h)\"";//TODO consider camera-timezone in timestamp
-            ffmpegArgument = ffmpegArgument + " " + videoEncoderArgument + " -c:a aac -avoid_negative_ts make_zero -vsync vfr -fflags nobuffer -metadata title=\"Camera-" + camera.Id + "\" -f rtsp \"" + url + "\"";//ffmpeg takes the stream and redirects it to mediamtx
+            // The pixel-format is fixed to yuv420p because the overlay-filter would otherwise hand a 4:4:4-format to the encoder, which
+            // then writes the H.264-profile "High 4:4:4 Predictive" which hardware-decoders of mobile devices (and thus the Android-app) can not play.
+            ffmpegArgument = ffmpegArgument + " " + videoEncoderArgument + " -pix_fmt yuv420p -c:a aac -avoid_negative_ts make_zero -vsync vfr -fflags nobuffer -metadata title=\"Camera-" + camera.Id + "\" -f rtsp \"" + url + "\"";//ffmpeg takes the stream and redirects it to mediamtx
             return this._ProcessManager.GetBackgroundProcess("ffmpeg", ffmpegArgument, null, null, $"Send stream of camera {camera.Id} to media-hub", purpose, false);
         }
 
