@@ -20,13 +20,20 @@ def write_commit_id_file(codeunit_folder: str) -> None:
     with open(os.path.join(codeunit_folder, COMMIT_ID_FILE), "w", encoding="utf-8", newline="\n") as file:
         file.write("\n".join(lines))
 
-def common_tasks():
-    tf:TFCPS_CodeUnitSpecific_NodeJS_Functions=TFCPS_CodeUnitSpecific_NodeJS_CLI.parse(__file__)
+def generate_not_committed_files_of_application(tf:TFCPS_CodeUnitSpecific_NodeJS_Functions) -> None:
+    """Generates the files which the application requires to be compiled and displayed correctly but which are not
+    committed. These files do not depend on the artifacts of another codeunit, so this function also works in a
+    repository whose codeunits were not built yet. Everything which starts the application without building the
+    codeunits before has to call it, see Other/QualityCheck/UpdateVisualRegressionBaselines.py."""
     tf.do_common_tasks(tf.get_version_of_project())#codeunit-version should always be the same as project-version
     codeunit_folder = tf.get_codeunit_folder()
     tf.tfcps_Tools_General.copy_product_resource_to_codeunit_resource_folder(codeunit_folder, "Logo")#the logo is delivered with the application, see the "assets"-section of angular.json
-    tf.tfcps_Tools_General.generate_api_client_from_dependent_codeunit(codeunit_folder,"ConSurvBackend","src/app/generated/con-surv-backend", "typescript-angular",tf.use_cache(),["apis","models","supportingFiles"])
     write_commit_id_file(codeunit_folder)
+
+def common_tasks():
+    tf:TFCPS_CodeUnitSpecific_NodeJS_Functions=TFCPS_CodeUnitSpecific_NodeJS_CLI.parse(__file__)
+    generate_not_committed_files_of_application(tf)
+    tf.tfcps_Tools_General.generate_api_client_from_dependent_codeunit(tf.get_codeunit_folder(),"ConSurvBackend","src/app/generated/con-surv-backend", "typescript-angular",tf.use_cache(),["apis","models","supportingFiles"])
     tf.organize_translations(GeneralUtilities.get_common_supported_ui_languages_for_angular(True))
 
 if __name__ == "__main__":
