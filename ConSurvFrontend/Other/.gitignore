@@ -13,3 +13,4 @@ Resources/Constants/CurrentTimestamp.*
 Resources/OpenAPIGenerator
 Resources/Logo
 !Reference/ReferenceContent/api/index.md
+__pycache__
